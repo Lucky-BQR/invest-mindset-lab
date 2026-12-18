@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知行 · 投资认知实验室</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-mark">知</div>
+        <div class="brand-text">
+          <span class="brand-title">知行 · 投资认知实验室</span>
+          <span class="brand-sub">源自 ima 书库的长期主义修炼场 · v1.0</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="主导航">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">认知路线图</button>
+        <button class="nav-btn" data-view="lesson1" onclick="switchView('lesson1')">第一课：复利与底线</button>
+        <button class="nav-btn" data-view="lesson2" onclick="switchView('lesson2')">第二课：买公司思维</button>
+        <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记与 ima 书库</button>
+      </nav>
+
+      <div class="progress-pill">
+        <span class="progress-dot"></span>
+        <span id="progressText">已修习 0 / 6 课</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 视图 1：首页 / 认知路线图 ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">不急着下场交易 · 先把底层认知长在骨子里</div>
+          <h1 class="hero-title">用生动的图文与实验，<br />把投资理念练成本能</h1>
+          <p class="hero-desc">
+            这里不是教你追热点、看 K 线赚快钱的地方。所有内容均精读提炼自你的 <strong>ima 知识库</strong>（《大道：段永平投资问答录》《复利的智慧》《穷查理宝典》《投资至简》等），把抽象的大师思想拆解成<strong>直觉故事、交互实验、正反案例与深度思考</strong>，并随着你的成长持续迭代。
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="switchView('lesson1')">开始第一课：复利的魔法 →</button>
+            <button class="btn btn-secondary" onclick="switchView('lesson2')">直达第二课：买公司思维</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/hero-growth.jpg" alt="长期主义与认知成长视野插画" />
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">六大投资认知基石 · 成长地图</h2>
+          <p class="section-sub">先立骨架，逐课精雕细琢。每学透一课，我们就继续迭代点亮下一座里程碑。</p>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <!-- Lesson 1 -->
+        <article class="course-card available" onclick="switchView('lesson1')">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 01</span>
+              <span class="badge badge-live" id="badge-lesson1">已上线 · 可精读</span>
+            </div>
+            <h3>财富的真相与复利的魔法</h3>
+            <p>为什么丹纳赫创始人说“10年后才真正开始收获复利”？亲手做一次滚雪球与回撤实验，彻底理解“不亏大钱”的铁律。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《复利的智慧》《大道》</span>
+            <strong>进入学习 →</strong>
+          </div>
+        </article>
+
+        <!-- Lesson 2 -->
+        <article class="course-card available" onclick="switchView('lesson2')">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 02</span>
+              <span class="badge badge-live" id="badge-lesson2">已上线 · 可精读</span>
+            </div>
+            <h3>买股票就是买公司</h3>
+            <p>穿透红绿跳动的股价迷雾，用“合伙开一家街角咖啡馆”的真实情景演练，把段永平与巴菲特的第一性原理刻进直觉。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《大道：段永平投资问答录》</span>
+            <strong>进入学习 →</strong>
+          </div>
+        </article>
+
+        <!-- Lesson 3 -->
+        <article class="course-card upcoming">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 03</span>
+              <span class="badge badge-soon">v1.1 即将迭代</span>
+            </div>
+            <h3>能力圈与“不懂不做”</h3>
+            <p>承认无知不是懦弱，而是强者的边界。学习如何画出自己的能力圈、建立“不为清单（Stop Doing List）”。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《大道》《投资至简》</span>
+            <span>待解锁</span>
+          </div>
+        </article>
+
+        <!-- Lesson 4 -->
+        <article class="course-card upcoming">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 04</span>
+              <span class="badge badge-soon">v1.2 即将迭代</span>
+            </div>
+            <h3>市场先生与安全边际</h3>
+            <p>为什么好公司也会暴跌？学会把喜怒无常的“市场先生”当成你的仆人而不是老师，为每一次判断留足安全垫。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《穿过迷雾》《投资至简》</span>
+            <span>待解锁</span>
+          </div>
+        </article>
+
+        <!-- Lesson 5 -->
+        <article class="course-card upcoming">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 05</span>
+              <span class="badge badge-soon">v1.3 即将迭代</span>
+            </div>
+            <h3>好生意的标准与护城河</h3>
+            <p>什么生意能长青十年？拆解商业模式、经常性收入、自由现金流与“本分”的企业文化。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《大道》《复利的智慧》</span>
+            <span>待解锁</span>
+          </div>
+        </article>
+
+        <!-- Lesson 6 -->
+        <article class="course-card upcoming">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 06</span>
+              <span class="badge badge-soon">v1.4 即将迭代</span>
+            </div>
+            <h3>逆向思考与人性弱点</h3>
+            <p>走进查理·芒格的“人类误判心理学”实验室：识破从众、确认偏误、沉没成本与过度自信。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《穷查理宝典》</span>
+            <span>待解锁</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- 持续迭代日志 -->
+      <div class="changelog-box">
+        <div>
+          <span class="eyebrow">活的知识花园 · 持续进化</span>
+          <h3>为什么我们要不断迭代它？</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted);">
+            真正的认知成长像滚雪球一样，不是一次性灌输，而是<strong>“阅读 → 可视化实验 → 写下思考 → 辩论复盘 → 沉淀新版本”</strong>的循环。每次我们读完一本新书、拆解一个新案例，都会把精华长进这个网站里。
+          </p>
+        </div>
+        <ul class="changelog-list">
+          <li>
+            <span class="ver-tag">v1.0</span>
+            <span>搭建认知成长总蓝图；精读 ima 书库《复利的智慧》《大道》，上线第 1、2 课图文讲解 + 3 个交互实验室 + 本地笔记系统。</span>
+          </li>
+          <li>
+            <span class="ver-tag">v1.1</span>
+            <span>计划精读《投资至简》与《大道》能力圈章节，上线第 3 课「能力圈与不为清单」及自测工具。</span>
+          </li>
+          <li>
+            <span class="ver-tag">v1.2+</span>
+            <span>逐步融入《穷查理宝典》《穿过迷雾》《货币未来》及你的个人复盘案例库。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 2：第一课 ==================== -->
+    <section id="view-lesson1" class="view">
+      <div class="lesson-wrapper">
+        <div class="lesson-header">
+          <button class="back-link" onclick="switchView('home')">← 返回认知路线图</button>
+          <div class="eyebrow">LESSON 01 · 取材自 ima 书库《复利的智慧》《大道：段永平投资问答录》</div>
+          <h1 class="lesson-title">财富的真相与复利的魔法</h1>
+          <p class="lesson-lead">
+            几乎每个人都听过“复利”，但绝大多数人从未真正“看见”过它——尤其是它最反直觉的两面：<strong>前十年的漫长平淡</strong>，以及<strong>一次大亏就能让十年白干的残酷</strong>。
+          </p>
+          <div class="lesson-banner">
+            <img src="assets/lesson1-compounding.jpg" alt="复利雪球与避开悬崖概念插画" />
+          </div>
+          <p class="img-caption">图解隐喻：真正的复利是一条“长而湿的雪坡”，重点从来不是滚得多快，而是别滚进旁边的悬崖。</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-block">
+          <div class="step-label">STEP 01 · 直觉故事</div>
+          <h2>为什么“第 10 年之后”才真正开始收获？</h2>
+          <p>
+            在你 ima 书库里的《复利的智慧》中，记录了工业与生命科学巨头<strong>丹纳赫（Danaher）</strong>联合创始人米切尔·雷尔斯（Mitch Rales）的深度访谈。他在 40 年里把公司做成了超千亿美元市值、创造了 <strong>1800 倍</strong> 的长期回报（年化约 21%）。
+          </p>
+          <p>
+            当被问及秘密时，他并没有谈什么神秘预测，而是说了一句极度反直觉的话：<strong>“直到第十年后，你才真正开始收获复利的价值。”</strong>
+          </p>
+          <div class="highlight-box">
+            <strong>反直觉真相：</strong>如果把 40 年的复利增长画成一条曲线，前 10 年它看起来像一条几乎贴着地面的缓坡；真正的惊涛骇浪全部发生在第 15 年、第 25 年、第 35 年。而大多数人每 3~5 年就因为焦虑、换赛道或追热点把雪球推倒重来——<strong>他们一辈子都在最辛苦、回报最薄的前 5 年里原地打转。</strong>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-block">
+          <div class="step-label">STEP 02 · 图文拆解与交互实验室</div>
+          <h2>复利的三大引擎：时间 × 稳定 × 不中断</h2>
+
+          <!-- SVG 信息图 -->
+          <div class="infographic">
+            <svg viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="复利三要素结构图">
+              <rect x="10" y="18" width="215" height="138" rx="14" fill="#FFFFFF" stroke="#D6C9B8" stroke-width="1.5"/>
+              <text x="117" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#C5935B">引擎一</text>
+              <text x="117" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#1B4332">足够长的时间</text>
+              <text x="117" y="112" text-anchor="middle" font-size="12.5" fill="#5A635D">以 10~30 年为尺度思考</text>
+              <text x="117" y="132" text-anchor="middle" font-size="12.5" fill="#5A635D">熬过前期的平缓蓄力期</text>
+
+              <text x="247" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#C5935B">×</text>
+
+              <rect x="270" y="18" width="215" height="138" rx="14" fill="#FFFFFF" stroke="#D6C9B8" stroke-width="1.5"/>
+              <text x="377" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#C5935B">引擎二</text>
+              <text x="377" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#1B4332">可持续的回报</text>
+              <text x="377" y="112" text-anchor="middle" font-size="12.5" fill="#5A635D">不追求一年翻倍的暴利</text>
+              <text x="377" y="132" text-anchor="middle" font-size="12.5" fill="#5A635D">依靠抗周期的优质资产</text>
+
+              <text x="507" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#C5935B">×</text>
+
+              <rect x="530" y="18" width="220" height="138" rx="14" fill="#FCEEE8" stroke="#C85A32" stroke-width="1.5"/>
+              <text x="640" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#C85A32">生死底线</text>
+              <text x="640" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#C85A32">绝不中断 / 不大亏</text>
+              <text x="640" y="112" text-anchor="middle" font-size="12.5" fill="#5A635D">乘数里只要出现一次 0</text>
+              <text x="640" y="132" text-anchor="middle" font-size="12.5" fill="#5A635D">前面所有积累瞬间归零</text>
+            </svg>
+          </div>
+
+          <!-- 交互实验室 1：复利滚雪球 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ①：复利滚雪球模拟器</div>
+              <span class="lab-tag">拖动滑块亲身感受</span>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-muted); margin-bottom: 16px;">
+              试着把年限从 5 年拉到 30 年，观察曲线后半段的陡峭程度；再勾选下方的“中途大亏一次”，看看复利被打断的代价。
+            </p>
+
+            <div class="controls-grid">
+              <div class="control-item">
+                <div class="control-top"><span>初始本金</span><span class="control-val" id="valPrincipal">10 万</span></div>
+                <input type="range" id="inPrincipal" min="1" max="100" step="1" value="10" />
+              </div>
+              <div class="control-item">
+                <div class="control-top"><span>年化收益率</span><span class="control-val" id="valRate">15%</span></div>
+                <input type="range" id="inRate" min="4" max="25" step="1" value="15" />
+              </div>
+              <div class="control-item">
+                <div class="control-top"><span>复利年限</span><span class="control-val" id="valYears">25 年</span></div>
+                <input type="range" id="inYears" min="5" max="40" step="1" value="25" />
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-card">
+                <div class="metric-label">期末总资产（不中断）</div>
+                <div class="metric-value" id="outFinal">329.2 万</div>
+                <div class="metric-sub" id="outMultiple">累计 32.9 倍</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">前 10 年贡献的收益占比</div>
+                <div class="metric-value" id="outFirst10">9.5%</div>
+                <div class="metric-sub">绝大部分财富都在后期爆发</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label" id="outCompareLabel">如果中途踩雷腰斩 (-50%)</div>
+                <div class="metric-value danger" id="outShock">164.6 万</div>
+                <div class="metric-sub" id="outShockLoss">永久蒸发 164.6 万</div>
+              </div>
+            </div>
+
+            <div class="chart-stage">
+              <svg id="compoundChart" viewBox="0 0 720 230" preserveAspectRatio="none"></svg>
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="toggleShock" checked />
+              <span>同时显示<strong>红色虚线</strong>：假设在第 10 年因为加杠杆/碰不懂的东西，不幸腰斩（-50%）后的轨迹</span>
+            </label>
+          </div>
+
+          <!-- 交互实验室 2：回撤杀伤力 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ②：回撤杀伤力计算器</div>
+              <span class="lab-tag">为什么“不亏钱”是第一铁律</span>
+            </div>
+            <div class="control-item" style="margin-bottom: 14px;">
+              <div class="control-top">
+                <span>假设一次错误决策导致本金亏损</span>
+                <span class="control-val" style="color: var(--danger);" id="valDrawdown">-50%</span>
+              </div>
+              <input type="range" id="inDrawdown" min="10" max="90" step="5" value="50" />
+            </div>
+
+            <div class="drawdown-bars">
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>亏损幅度</span>
+                  <strong style="color: var(--danger);" id="ddLossText">-50%（100万 变成 50万）</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill loss" id="ddLossBar" style="width: 50%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>回本需要上涨的幅度</span>
+                  <strong style="color: var(--primary);" id="ddNeedText">+100%（需要翻 1 倍才回到起点！）</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill need" id="ddNeedBar" style="width: 50%;"></div></div>
+              </div>
+            </div>
+            <p id="ddInsight" style="font-size: 13.8px; color: var(--text-muted); margin-top: 14px;"></p>
+          </div>
+
+          <!-- 原书金句 -->
+          <h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 28px;">来自你 ima 书库的原书金句</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <div class="quote-text">这40年的复利效应，并且是免税的复利，正是我所称的“世界第八大奇迹”。事实上，直到十年后，你才真正开始收获其价值。如果对方是个目光仅局限于3-5年的人，或许能在短期内带来不错的回报，但我仍不想参与其中。</div>
+              <div class="quote-source">
+                <span>—— 米切尔·雷尔斯（丹纳赫联合创始人）</span>
+                <span>出自 ima 书库：《复利的智慧.pdf》· 标杆管理</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">老调重弹：不做空、不用margin（杠杆），不做不懂的东西。什么时候明白都不晚，不过真的明白恐怕都是在付出大代价之后。</div>
+              <div class="quote-source">
+                <span>—— 段永平（2012-03-14）</span>
+                <span>出自 ima 书库：《大道：段永平投资问答录.pdf》· 第一章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">懂投资的人不需要用margin，不懂投资的人更不应该用margin。</div>
+              <div class="quote-source">
+                <span>—— 段永平（2011-09-08）</span>
+                <span>出自 ima 书库：《大道：段永平投资问答录.pdf》· 第一章</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-block">
+          <div class="step-label">STEP 03 · 正反案例对照</div>
+          <h2>复利思维 vs 伪复利陷阱</h2>
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>✅ 真正的复利思维（丹纳赫与段永平）</h4>
+              <ul>
+                <li><strong>先立“不为清单”</strong>：不做空、不加杠杆、不懂不碰，确保永远不下牌桌。</li>
+                <li><strong>看重抗周期韧性</strong>：丹纳赫刻意寻找经常性收入占 70%~80% 的医疗耗材业务，经济衰退时也无需伤筋动骨。</li>
+                <li><strong>慢就是快</strong>：不追求一年翻倍，只追求未来 10~20 年高确定性的持续增长。</li>
+              </ul>
+            </div>
+            <div class="compare-card bad">
+              <h4>❌ 常见的伪复利陷阱</h4>
+              <ul>
+                <li><strong>迷恋高波动暴利</strong>：今年赚 80%，明年碰不懂的热点亏 60%，两年下来其实亏了 28%。</li>
+                <li><strong>融资加杠杆</strong>：平时看起来加速赚钱，只要遇到一次黑天鹅直接强平出局，复利乘以 0。</li>
+                <li><strong>3年一换赛道</strong>：刚熬过学习期就忍不住追新风口，永远停留在复利曲线最平缓的起点。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-block">
+          <div class="step-label">STEP 04 · 认知内化与复盘</div>
+          <h2>带走这 3 个问题，写下你的真实想法</h2>
+          <div class="question-list">
+            <div class="question-item"><strong>思考 1：</strong>回想你过去的学习、工作或理财经历，有没有哪件事是因为“坚持超过一定年限”才突然出现复利爆发的？</div>
+            <div class="question-item"><strong>思考 2：</strong>如果现在让你给自己写一张个人专属的<strong>“不为清单（Stop Doing List）”</strong>（未来绝对不碰的 3 条红线），你会写哪三条？</div>
+            <div class="question-item"><strong>思考 3：</strong>既然亏 50% 需要涨 100% 才能回本，那“追求高收益”和“控制大回撤”，你觉得在普通人的认知里为什么总是前者更诱人？</div>
+          </div>
+          <textarea id="note-lesson1" class="note-area" placeholder="在这里写下你的思考（自动保存在浏览器本地，也可以一键复制发给我，我们一起深度讨论）..."></textarea>
+          <div class="lesson-footer-actions">
+            <span class="save-hint" id="saveHint-lesson1">笔记会自动保存在本机</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-gold" onclick="copyNote('lesson1')">复制笔记去和 AI 讨论</button>
+              <button class="btn btn-primary" id="doneBtn-lesson1" onclick="toggleLessonDone('lesson1')">✓ 打卡完成第一课</button>
+              <button class="btn btn-secondary" onclick="switchView('lesson2')">继续第二课 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 3：第二课 ==================== -->
+    <section id="view-lesson2" class="view">
+      <div class="lesson-wrapper">
+        <div class="lesson-header">
+          <button class="back-link" onclick="switchView('home')">← 返回认知路线图</button>
+          <div class="eyebrow">LESSON 02 · 取材自 ima 书库《大道：段永平投资问答录》</div>
+          <h1 class="lesson-title">买股票就是买公司</h1>
+          <p class="lesson-lead">
+            这句话听起来像一句废话，却是整个价值投资大厦的<strong>第一性原理</strong>。90% 的人在市场里焦虑、追涨杀跌，根本原因就是他们买的是“会跳动的代码”，而不是“楼下那家实实在在赚钱的生意”。
+          </p>
+          <div class="lesson-banner">
+            <img src="assets/lesson2-business.jpg" alt="穿透K线看见实体生意插画" />
+          </div>
+          <p class="img-caption">图解隐喻：剥开左侧令人焦躁的红绿折线，放大镜后面其实是一家热气腾腾、客流不断的实体生意。</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-block">
+          <div class="step-label">STEP 01 · 直觉故事</div>
+          <h2>假设你买下了楼下那家年赚 20 万的咖啡馆</h2>
+          <p>
+            忘掉股市、K 线和涨停板。想象一下：你和朋友合伙，花了 <strong>100 万元</strong>买下了小区门口一家口碑极佳的精品咖啡馆。店里每天排队，扣除房租、人工和豆子成本，<strong>每年稳稳净赚 20 万元</strong>（相当于 20% 的年回报，5 年收回本钱）。
+          </p>
+          <p>
+            现在问题来了：如果第二天早上，路边一个情绪不太稳定的路人跑进来对你说：“我觉得今天天气不好，你这店只值 60 万，卖给我吧！”——<strong>你会吓得赶紧把店 60 万贱卖掉吗？</strong>
+          </p>
+          <div class="highlight-box">
+            <strong>一秒顿悟：</strong>你肯定觉得他疯了！因为你清楚店里每天的客流、回头客和 20 万的年利润。但在股市里，每天屏幕上的价格跳动，本质上就是那个路人在不停给你报价——<strong>只要你心里装着“这是我的咖啡馆”，你就不会轻易被情绪牵着鼻子走。</strong>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-block">
+          <div class="step-label">STEP 02 · 图文拆解与情景演练</div>
+          <h2>看懂一家公司的两个抓手：商业模式 × 企业文化</h2>
+
+          <!-- SVG 信息图：两双眼睛 -->
+          <div class="infographic">
+            <svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="看懂公司的两个核心维度">
+              <rect x="16" y="16" width="346" height="172" rx="14" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.6"/>
+              <text x="189" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#C5935B">抓手一 · 看骨架</text>
+              <text x="189" y="80" text-anchor="middle" font-size="20" font-weight="700" fill="#1B4332">商业模式（好生意）</text>
+              <text x="42" y="114" font-size="13.5" fill="#5A635D">• 赚钱是不是很“轻松”且有差异化？</text>
+              <text x="42" y="140" font-size="13.5" fill="#5A635D">• 能不能产生实实在在的自由现金流？</text>
+              <text x="42" y="166" font-size="13.5" fill="#5A635D">• 10 年后这个产品还会被用户需要吗？</text>
+
+              <rect x="398" y="16" width="346" height="172" rx="14" fill="#FFFFFF" stroke="#C5935B" stroke-width="1.6"/>
+              <text x="571" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#C5935B">抓手二 · 看灵魂</text>
+              <text x="571" y="80" text-anchor="middle" font-size="20" font-weight="700" fill="#1B4332">企业文化（本分）</text>
+              <text x="424" y="114" font-size="13.5" fill="#5A635D">• 是否“做对的事情，把事情做对”？</text>
+              <text x="424" y="140" font-size="13.5" fill="#5A635D">• 是否真正用户导向，有“利润之上的追求”？</text>
+              <text x="424" y="166" font-size="13.5" fill="#5A635D">• 管理层是不是能托付十年的正直伙伴？</text>
+            </svg>
+          </div>
+
+          <!-- 交互实验室 3：咖啡馆报价情景演练 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ③：「街角咖啡馆」股东心态演练</div>
+              <span class="lab-tag">4 个真实商业情景</span>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-muted); margin-bottom: 16px;">
+              背景：你用 100 万买下了这家年赚 20 万、老客复购率极高的咖啡馆。每天门口都会有“市场先生”来报价或传消息，请凭你的直觉做选择：
+            </p>
+
+            <div class="scenario-card">
+              <div class="scenario-progress">
+                <span id="scCounter">情景 1 / 4</span>
+                <span id="scBadge" style="color: var(--primary); font-weight: 600;">当前身份：咖啡馆大股东</span>
+              </div>
+              <div class="scenario-quote" id="scText"></div>
+              <div class="scenario-options" id="scOptions"></div>
+              <div class="scenario-feedback" id="scFeedback"></div>
+              <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+                <button class="btn btn-secondary" id="scPrevBtn" onclick="moveScenario(-1)" style="padding: 8px 14px; font-size: 13px;">上一情景</button>
+                <button class="btn btn-primary" id="scNextBtn" onclick="moveScenario(1)" style="padding: 8px 14px; font-size: 13px;">下一情景 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 原书金句 -->
+          <h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 28px;">来自你 ima 书库的原书金句</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <div class="quote-text">如果有这么一句话，可能就是“买股票就是买公司”。我曾对巴菲特讲这是我从他那里学到的最重要的一句话，然后他说，这正是他从格雷厄姆那儿学到的最重要的一句话。</div>
+              <div class="quote-source">
+                <span>—— 段永平（2010-05-23）</span>
+                <span>出自 ima 书库：《大道：段永平投资问答录.pdf》· 第一章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">投资其实不需要啥理论的。买股票就是买公司其实属于定义，因为股票就是公司的一部分。</div>
+              <div class="quote-source">
+                <span>—— 段永平（2024-01-24）</span>
+                <span>出自 ima 书库：《大道：段永平投资问答录.pdf》· 第一章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">关键是搞懂生意，能看长远。“时间是平庸公司的敌人，是伟大公司的朋友。”这句话也许能帮到你。</div>
+              <div class="quote-source">
+                <span>—— 段永平（2020-12-02）</span>
+                <span>出自 ima 书库：《大道：段永平投资问答录.pdf》· 第一章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">本分就是要做对的事情和要把事情做对。平常心就是回到事物本源的心态，也就是要努力认清什么是对的事情，认清事物的本质。</div>
+              <div class="quote-source">
+                <span>—— 段永平（2019-09-23）</span>
+                <span>出自 ima 书库：《大道：段永平投资问答录.pdf》· 第二章</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-block">
+          <div class="step-label">STEP 03 · 正反案例对照</div>
+          <h2>两种完全不同的世界观：股东思维 vs 筹码思维</h2>
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>✅ 股东思维（种田模式）</h4>
+              <ul>
+                <li><strong>看生意本身</strong>：关心产品好不好用、用户愿不愿意复购、10 年后公司会不会更强。</li>
+                <li><strong>把波动当朋友</strong>：好生意打折时开心，因为能用更便宜的价格买到更多股份。</li>
+                <li><strong>睡得着觉</strong>：段永平说“拿着好公司比爬山简单”——如果你真的懂它，根本不需要咬牙“坚持”。</li>
+              </ul>
+            </div>
+            <div class="compare-card bad">
+              <h4>❌ 筹码思维（猜大小模式）</h4>
+              <ul>
+                <li><strong>只看价格涨跌</strong>：根本不知道公司靠什么赚钱，只关心明天会不会有人出更高价接盘。</li>
+                <li><strong>情绪被屏幕绑架</strong>：涨 10% 觉得自己是股神，跌 10% 坐立难安，天天盯盘消耗心力。</li>
+                <li><strong>把“买股票”当成赌博</strong>：一旦脱离企业价值，时间不再是朋友，而是不断磨损本金和精力的敌人。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-block">
+          <div class="step-label">STEP 04 · 认知内化与复盘</div>
+          <h2>用“买公司”的眼光看看你身边的世界</h2>
+          <div class="question-list">
+            <div class="question-item"><strong>思考 1：</strong>环顾你日常生活中每天都在用的产品或服务（比如微信、苹果、某家连锁店或软件），如果让你用全部身家买下其中<strong>一家</strong>并且 10 年不能卖，你会选哪家？为什么？</div>
+            <div class="question-item"><strong>思考 2：</strong>你身边有没有哪家曾经很火、但你直觉觉得“早晚会走下坡路”的生意？它违背了“好商业模式”还是“本分文化”？</div>
+            <div class="question-item"><strong>思考 3：</strong>段永平说“拿着好公司不需要靠意志力坚持”。你觉得从“硬扛”到“踏实拿着”，中间差的关键一步是什么？</div>
+          </div>
+          <textarea id="note-lesson2" class="note-area" placeholder="把你观察到的好生意、坏生意写在这里，随时可以复制发给我，我们像合伙人一样一起拆解它..."></textarea>
+          <div class="lesson-footer-actions">
+            <span class="save-hint" id="saveHint-lesson2">笔记会自动保存在本机</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-gold" onclick="copyNote('lesson2')">复制笔记去和 AI 讨论</button>
+              <button class="btn btn-primary" id="doneBtn-lesson2" onclick="toggleLessonDone('lesson2')">✓ 打卡完成第二课</button>
+              <button class="btn btn-secondary" onclick="switchView('notes')">查看笔记与书库 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 4：我的笔记与 ima 书库映射 ==================== -->
+    <section id="view-notes" class="view">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">我的思考笔记 & ima 书库映射</h2>
+          <p class="section-sub">所有的认知沉淀都属于你。可以随时一键导出 Markdown 发给我复盘，或归档到你的知识库。</p>
+        </div>
+        <button class="btn btn-primary" onclick="exportAllNotes()">一键导出全部笔记 (.md)</button>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label">MY REFLECTIONS</div>
+        <h2>已记录的课程思考</h2>
+        <div id="notesSummary" style="display: grid; gap: 14px;"></div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label">SOURCE LIBRARY · 【爱分享】的财经资讯</div>
+        <h2>源自你 ima 书库的理念迭代书单</h2>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+          从你 ima 知识库「📚书籍📚可下载」（50 本）中精选出最契合“投资理念与底层认知”的核心书目，按版本持续吸收进网站：
+        </p>
+        <div style="overflow-x: auto;">
+          <table class="library-table">
+            <thead>
+              <tr>
+                <th>ima 原书名称</th>
+                <th>核心认知主题</th>
+                <th>对应课程</th>
+                <th>迭代状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>《复利的智慧》.pdf</strong>（丹纳赫深度访谈）</td>
+                <td>数十年复利视角、10年后起飞、抗周期经常性收入</td>
+                <td>第一课 / 第五课</td>
+                <td><span class="badge badge-live">v1.0 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《大道：段永平投资问答录》.pdf</strong></td>
+                <td>买股票就是买公司、不为清单、商业模式与本分文化</td>
+                <td>第一课 / 第二课 / 第三课</td>
+                <td><span class="badge badge-live">v1.0 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《投资至简》.pdf</strong></td>
+                <td>体系化价值投资框架、能力圈、护城河与估值直觉</td>
+                <td>第三课 / 第四课</td>
+                <td><span class="badge badge-soon">v1.1 计划精读</span></td>
+              </tr>
+              <tr>
+                <td><strong>《穿过迷雾：巴菲特投资与经营思想之我见》.pdf</strong></td>
+                <td>市场先生、安全边际、企业经营与资本配置</td>
+                <td>第四课 / 第五课</td>
+                <td><span class="badge badge-soon">v1.2 计划精读</span></td>
+              </tr>
+              <tr>
+                <td><strong>《穷查理宝典》.pdf</strong></td>
+                <td>多元思维模型、逆向思考、人类误判心理学</td>
+                <td>第六课</td>
+                <td><span class="badge badge-soon">v1.4 计划精读</span></td>
+              </tr>
+              <tr>
+                <td><strong>《富爸爸财务自由之路》/《货币未来》/《逻辑与哲学》</strong></td>
+                <td>财商现金流象限、货币演变史、严密逻辑思考工具</td>
+                <td>番外拓展模块</td>
+                <td><span class="badge badge-soon">持续迭代储备</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
