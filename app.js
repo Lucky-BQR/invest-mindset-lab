@@ -5,7 +5,9 @@ const THEME_KEY = 'zhixing_invest_theme';
 const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_PART1 || []),
   ...(window.EXTRA_COURSES_PART2 || []),
-  ...(window.EXTRA_COURSES_VOL6 || [])
+  ...(window.EXTRA_COURSES_VOL6 || []),
+  ...(window.EXTRA_COURSES_VOL7_9 || []),
+  ...(window.EXTRA_COURSES_VOL10_12 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -17,7 +19,13 @@ const VOLUMES_META = [
   { vol: 3, tag: 'VOL. 03', roman: 'III', shortTitle: '看懂商业与财报排雷', title: '第三卷 · 看懂商业与财报排雷（13–18 课）', sub: '轻重商业模式、自由现金流照妖镜、杜邦 ROE、资产负债表排雷、管理层与定价权。' },
   { vol: 4, tag: 'VOL. 04', roman: 'IV', shortTitle: '估值直觉与仓位风控', title: '第四卷 · 估值直觉与仓位风控（19–24 课）', sub: 'DCF 毛估估、低估值陷阱、凯利仓位、卖出三原则、机会成本与黑天鹅反脆弱。' },
   { vol: 5, tag: 'VOL. 05', roman: 'V', shortTitle: '周期博弈与投资修行', title: '第五卷 · 周期博弈与投资修行（25–30 课）', sub: '市场情绪四季、逆向布局、信息降噪、买入检查清单、决策复盘与人生终极归宿。' },
-  { vol: 6, tag: 'VOL. 06', roman: 'VI', shortTitle: '传世名著精读馆', title: '第六卷 · 世界级传世名著精读馆（31–42 课）', sub: '一书一课精读 12 本巅峰神作：格雷厄姆、马克斯、费雪、林奇、塔勒布、卡尼曼、豪泽尔、达利欧、李录、巴菲特、勒庞与纳瓦尔。' }
+  { vol: 6, tag: 'VOL. 06', roman: 'VI', shortTitle: '传世名著精读馆', title: '第六卷 · 世界级传世名著精读馆（31–42 课）', sub: '一书一课精读 12 本巅峰神作：格雷厄姆、马克斯、费雪、林奇、塔勒布、卡尼曼、豪泽尔、达利欧、李录、巴菲特、勒庞与纳瓦尔。' },
+  { vol: 7, tag: 'VOL. 07', roman: 'VII', shortTitle: '百年巨头商业兴衰史', title: '第七卷 · 商业史与百年巨头兴衰（43–48 课）', sub: '深度剖析苹果、微软、亚马逊、可口可乐与茅台、诺基亚与柯达之死、英伟达算力卖水人。' },
+  { vol: 8, tag: 'VOL. 08', roman: 'VIII', shortTitle: '四百年金融崩盘警示录', title: '第八卷 · 金融史与泡沫崩盘警示录（49–54 课）', sub: '用历史当学费：郁金香与南海泡沫、1929大萧条、日本三十年、2000互联网泡沫、2008次贷与LTCM覆灭。' },
+  { vol: 9, tag: 'VOL. 09', roman: 'IX', shortTitle: '家庭配置与人生实战', title: '第九卷 · 个人资产配置与人生实战（55–60 课）', sub: '宽基指数躺赢逻辑、家庭资产四笔钱、保险避坑、房产租售比、场外现金流杠杆与个人宪法。' },
+  { vol: 10, tag: 'VOL. 10', roman: 'X', shortTitle: '财报深度与资本配置', title: '第十卷 · 财报深度与资本配置硬核课（61–66 课）', sub: '三表勾稽密码、CEO 资本配置五条出路、ROIC vs WACC 真假增长、注销式回购、负营运资本与财务诡计排雷。' },
+  { vol: 11, tag: 'VOL. 11', roman: 'XI', shortTitle: '全球大类资产与宏观定价', title: '第十一卷 · 全球大类资产与宏观定价深度（67–72 课）', sub: '10年期美债锚、黄金实际利率与央行购金、美元潮汐、A/港/美股基因对比、资源 Capex 周期与美林时钟。' },
+  { vol: 12, tag: 'VOL. 12', roman: 'XII', shortTitle: '顶级大师与复杂系统', title: '第十二卷 · 顶级大师思想与复杂系统深度（73–78 课）', sub: '索罗斯反身性、巴菲特经济商誉、芒格 Lollapalooza 叠加效应、卡拉曼绝对收益、复杂系统涌现与十年知行。' }
 ];
 
 const LESSONS = [
