@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>知行 · 投资认知实验室</title>
-  <link rel="stylesheet" href="styles.css?v=3.6" />
+  <link rel="stylesheet" href="styles.css?v=4.0" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -19,7 +19,7 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">黑曜石旗舰版 · v3.6</span>
+          <span class="brand-sub">黑曜石焦点星盘版 · v4.0</span>
         </div>
       </div>
 
@@ -1259,17 +1259,17 @@
       </div>
     </section>
 
-    <!-- ==================== 视图：🌌 百大跨学科复杂知识网络 ==================== -->
+    <!-- ==================== 视图：🌌 百大跨学科焦点思维星盘 (v4.0) ==================== -->
     <section id="view-graph" class="view">
       <div class="kg-header-bar">
         <div>
-          <div class="eyebrow">13 大人类学科星系（含独立投资与财富大类）· 110 个底层思维模型</div>
-          <h2 class="section-title">跨学科复杂知识网络（多元思维宇宙）</h2>
-          <p class="section-sub" id="kgStatsText">已点亮 0 / 110 个跨学科模型 · 13 大星系 · 257 条跨界连线</p>
+          <div class="eyebrow">13 大独立学科（含投资与财富）· 110 个底层模型 · 告别毛线球</div>
+          <h2 class="section-title">跨学科焦点思维星盘（顺藤摸瓜学广度）</h2>
+          <p class="section-sub" id="kgStatsText">已点亮 0 / 110 个模型 · 13 大独立学科 · 每次聚焦 1 个核心及其跨界脉络</p>
         </div>
 
         <div class="kg-mode-switch" role="tablist" aria-label="视图模式切换">
-          <button class="kg-mode-btn active" id="kgModeGraphBtn" onclick="setKgMode('graph')">🌌 复杂星图</button>
+          <button class="kg-mode-btn active" id="kgModeGraphBtn" onclick="setKgMode('focus')">🧭 焦点星盘</button>
           <button class="kg-mode-btn" id="kgModeWallBtn" onclick="setKgMode('wall')">📇 百大极速卡片墙</button>
         </div>
       </div>
@@ -1277,24 +1277,22 @@
       <div class="kg-toolbar">
         <div class="kg-search-row">
           <div class="kg-search-left">
-            <input type="text" id="kgSearchInput" class="kg-search" placeholder="🔍 搜索任意模型/关键词（如：遍历性、杰文斯、AI、博弈、熵增）..." />
+            <input type="text" id="kgSearchInput" class="kg-search" placeholder="🔍 搜任意概念/关键词（如：安全边际、遍历性、杰文斯、AI、博弈）..." />
             <button class="btn btn-gold" style="padding: 8px 16px; font-size: 13px;" onclick="kgRandomExplore()">⚡ 30秒随机盲盒涉猎</button>
           </div>
         </div>
-        <div class="kg-filters" id="kgFilterBox"></div>
+        <div class="kg-filters" id="kgFilterBox" style="display: none;"></div>
       </div>
 
-      <!-- 模式 A：交互式复杂知识星图 -->
-      <div class="kg-workspace" id="kgGraphWorkspace">
-        <div class="kg-canvas-wrap">
-          <canvas id="kgCanvas"></canvas>
-          <div class="kg-hint-badge">拖拽节点 / 平移画布 / 滚轮缩放 · 悬停高亮跨学科连线</div>
-          <div class="kg-canvas-controls">
-            <button class="kg-ctrl-btn" onclick="kgZoomBy(1.2)" title="放大">＋</button>
-            <button class="kg-ctrl-btn" onclick="kgZoomBy(0.82)" title="缩小">－</button>
-            <button class="kg-ctrl-btn" onclick="kgResetView()">重置全景</button>
-          </div>
-        </div>
+      <!-- 模式 A：三栏焦点思维星盘（左：13学科目录树 | 中：1+N极清焦点星盘 | 右：大白话精读+个人笔记） -->
+      <div class="kg-focus-workspace" id="kgFocusWorkspace">
+        <aside class="kg-tree-sidebar">
+          <div class="kg-tree-title">13 大学科目录树</div>
+          <div class="kg-tree-list" id="kgTreeList"></div>
+        </aside>
+
+        <div class="kg-focus-stage" id="kgFocusStage"></div>
+
         <aside class="kg-detail-card" id="kgDetailPanel"></aside>
       </div>
 
@@ -1450,7 +1448,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="knowledge-graph.js?v=3.6"></script>
-  <script src="app.js?v=3.6"></script>
+  <script src="knowledge-graph.js?v=4.0"></script>
+  <script src="app.js?v=4.0"></script>
 </body>
 </html>

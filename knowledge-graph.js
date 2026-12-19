@@ -592,22 +592,20 @@ const KG_EDGES = [
   ['agent_leverage', 'explore_exploit'], ['alignment', 'checks_balances']
 ];
 
-// ==================== 星图引擎状态 ====================
+// ==================== Focus Atlas v4.0 · 三栏焦点思维星盘引擎 ====================
+const KG_NOTES_KEY = 'zhixing_kg_node_notes_v1';
+
 let kgExplored = new Set();
+let kgNodeNotes = {};
+
 let kgState = {
-  nodes: [],
-  selectedId: 'compounding',
-  hoverId: null,
+  nodes: KG_NODES,
+  selectedId: 'margin_safety',
+  history: [],
+  expandedDomains: new Set(['invest']),
   activeDomain: 'all',
   searchQuery: '',
-  mode: 'graph', // 'graph' | 'wall'
-  panX: 0,
-  panY: 0,
-  zoom: 0.72,
-  draggingNode: null,
-  isPanning: false,
-  lastMouseX: 0,
-  lastMouseY: 0,
+  mode: 'focus', // 'focus' | 'wall'
   initialized: false
 };
 
@@ -617,6 +615,10 @@ function loadKgExplored() {
     if (raw) {
       const arr = JSON.parse(raw);
       if (Array.isArray(arr)) kgExplored = new Set(arr);
+    }
+    const rawNotes = localStorage.getItem(KG_NOTES_KEY);
+    if (rawNotes) {
+      kgNodeNotes = JSON.parse(rawNotes) || {};
     }
   } catch {
     // 忽略异常
@@ -631,99 +633,24 @@ function saveKgExplored() {
   }
 }
 
-// 构建 12 大星系 100 节点稳定拓扑布局
-function buildKgLayout() {
-  const domainKeys = Object.keys(KG_DOMAINS);
-  const byDomain = {};
-  domainKeys.forEach(k => { byDomain[k] = []; });
-  KG_NODES.forEach(n => byDomain[n.domain].push(n));
-
-  const nodes = [];
-  const galaxyRadius = 410;
-
-  domainKeys.forEach((dKey, dIdx) => {
-    const baseAngle = (dIdx / domainKeys.length) * Math.PI * 2 - Math.PI / 2;
-    const gx = Math.cos(baseAngle) * galaxyRadius;
-    const gy = Math.sin(baseAngle) * galaxyRadius;
-    const list = byDomain[dKey];
-    list.forEach((item, i) => {
-      const ring = Math.floor(i / 4);
-      const subAngle = baseAngle + ((i - (list.length - 1) / 2) * 0.44);
-      const subR = 54 + ring * 52 + (i % 2) * 26;
-      nodes.push({
-        ...item,
-        x: gx + Math.cos(subAngle) * subR,
-        y: gy + Math.sin(subAngle) * subR,
-        vx: 0,
-        vy: 0,
-        degree: 0
-      });
-    });
-  });
-
-  const nodeMap = new Map(nodes.map(n => [n.id, n]));
-  KG_EDGES.forEach(([a, b]) => {
-    const na = nodeMap.get(a);
-    const nb = nodeMap.get(b);
-    if (na && nb) {
-      na.degree += 1;
-      nb.degree += 1;
-    }
-  });
-
-  // 90 步快速稳定力导向，保持 12 星系分明、节点不重叠
-  for (let step = 0; step < 90; step++) {
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy) || 1;
-        const minDist = a.domain === b.domain ? 72 : 90;
-        if (dist < minDist * 2.1) {
-          const force = (minDist * minDist) / (dist * dist) * 0.45;
-          const fx = (dx / dist) * force;
-          const fy = (dy / dist) * force;
-          a.vx -= fx; a.vy -= fy;
-          b.vx += fx; b.vy += fy;
-        }
-      }
-    }
-    KG_EDGES.forEach(([idA, idB]) => {
-      const a = nodeMap.get(idA), b = nodeMap.get(idB);
-      if (!a || !b) return;
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.hypot(dx, dy) || 1;
-      const ideal = a.domain === b.domain ? 95 : 270;
-      const f = (dist - ideal) * 0.0028;
-      a.vx += (dx / dist) * f;
-      a.vy += (dy / dist) * f;
-      b.vx -= (dx / dist) * f;
-      b.vy -= (dy / dist) * f;
-    });
-    nodes.forEach(n => {
-      n.vx -= n.x * 0.0014;
-      n.vy -= n.y * 0.0014;
-      n.vx *= 0.8;
-      n.vy *= 0.8;
-      n.x += n.vx;
-      n.y += n.vy;
-    });
+function saveKgNodeNote(nodeId, value) {
+  kgNodeNotes[nodeId] = value;
+  try {
+    localStorage.setItem(KG_NOTES_KEY, JSON.stringify(kgNodeNotes));
+  } catch {
+    // 忽略异常
   }
-
-  kgState.nodes = nodes;
 }
 
-function getNeighborSet(nodeId) {
-  const set = new Set();
-  if (!nodeId) return set;
-  set.add(nodeId);
+function getLinkedNodes(nodeId) {
+  const ids = [];
   KG_EDGES.forEach(([a, b]) => {
-    if (a === nodeId) set.add(b);
-    if (b === nodeId) set.add(a);
+    if (a === nodeId) ids.push(b);
+    else if (b === nodeId) ids.push(a);
   });
-  return set;
+  return [...new Set(ids)]
+    .map(id => KG_NODES.find(n => n.id === id))
+    .filter(Boolean);
 }
 
 function isNodeMatchingFilter(node) {
@@ -734,186 +661,178 @@ function isNodeMatchingFilter(node) {
   return domainOk && hay.includes(q);
 }
 
-// ==================== Canvas 复杂星图绘制 ====================
-function drawKnowledgeGraph() {
-  const canvas = document.getElementById('kgCanvas');
-  if (!canvas || kgState.mode !== 'graph') return;
-  const rect = canvas.getBoundingClientRect();
-  if (rect.width === 0 || rect.height === 0) return;
-
-  const dpr = window.devicePixelRatio || 1;
-  if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-  }
-
-  const ctx = canvas.getContext('2d');
-  ctx.save();
-  ctx.scale(dpr, dpr);
-
+function getDomainColor(domainKey) {
+  const dom = KG_DOMAINS[domainKey];
+  if (!dom) return '#52B788';
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  ctx.fillStyle = isDark ? '#040404' : '#FAF6EE';
-  ctx.fillRect(0, 0, rect.width, rect.height);
+  return isDark ? dom.color : dom.lightColor;
+}
 
-  // 背景星点坐标
-  ctx.fillStyle = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(27,67,50,0.05)';
-  const gridStep = 40;
-  for (let gx = ((kgState.panX % gridStep) + gridStep) % gridStep; gx < rect.width; gx += gridStep) {
-    for (let gy = ((kgState.panY % gridStep) + gridStep) % gridStep; gy < rect.height; gy += gridStep) {
-      ctx.fillRect(gx, gy, 1.5, 1.5);
-    }
+// ==================== 左栏：13 大学科折叠目录树 ====================
+function renderKgTree() {
+  const treeBox = document.getElementById('kgTreeList');
+  if (!treeBox) return;
+
+  const q = kgState.searchQuery.trim().toLowerCase();
+  const domainKeys = Object.keys(KG_DOMAINS);
+
+  treeBox.innerHTML = domainKeys.map(dKey => {
+    const dom = KG_DOMAINS[dKey];
+    const color = getDomainColor(dKey);
+    const allInDomain = KG_NODES.filter(n => n.domain === dKey);
+    const visibleNodes = q ? allInDomain.filter(isNodeMatchingFilter) : allInDomain;
+    if (q && visibleNodes.length === 0) return '';
+
+    const doneInDomain = allInDomain.filter(n => kgExplored.has(n.id)).length;
+    const isExpanded = q ? true : kgState.expandedDomains.has(dKey);
+
+    const itemsHtml = isExpanded ? `
+      <div class="kg-tree-items">
+        ${visibleNodes.map(n => {
+          const isSel = n.id === kgState.selectedId;
+          const isDone = kgExplored.has(n.id);
+          return `
+            <button class="kg-tree-node ${isSel ? 'active' : ''}" onclick="focusKgNode('${n.id}')">
+              <span class="kg-tree-name">${escapeHtml(n.name.split('（')[0])}</span>
+              <span class="kg-tree-mark">${isDone ? '✨' : ''}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    ` : '';
+
+    return `
+      <div class="kg-tree-group">
+        <button class="kg-tree-head ${isExpanded ? 'open' : ''}" onclick="toggleKgDomain('${dKey}')">
+          <span class="kg-tree-head-left">
+            <span class="kg-dot" style="background:${color};"></span>
+            <strong>${dom.label}</strong>
+          </span>
+          <span class="kg-tree-count">${doneInDomain}/${allInDomain.length} ${isExpanded ? '▾' : '▸'}</span>
+        </button>
+        ${itemsHtml}
+      </div>
+    `;
+  }).join('') || '<p style="font-size:13px; color:var(--text-light); padding:16px; text-align:center;">未搜索到匹配的知识点</p>';
+}
+
+function toggleKgDomain(domainKey) {
+  if (kgState.expandedDomains.has(domainKey)) {
+    kgState.expandedDomains.delete(domainKey);
+  } else {
+    kgState.expandedDomains.add(domainKey);
   }
-
-  const cx = rect.width / 2 + kgState.panX;
-  const cy = rect.height / 2 + kgState.panY;
-  ctx.translate(cx, cy);
-  ctx.scale(kgState.zoom, kgState.zoom);
-
-  const nodeMap = new Map(kgState.nodes.map(n => [n.id, n]));
-  const focusId = kgState.hoverId || kgState.selectedId;
-  const neighbors = getNeighborSet(focusId);
-  const hasFilter = kgState.activeDomain !== 'all' || kgState.searchQuery.trim() !== '';
-
-  // 1. 连线
-  KG_EDGES.forEach(([idA, idB]) => {
-    const a = nodeMap.get(idA);
-    const b = nodeMap.get(idB);
-    if (!a || !b) return;
-    const aMatch = isNodeMatchingFilter(a);
-    const bMatch = isNodeMatchingFilter(b);
-    const isHighlight = focusId && (idA === focusId || idB === focusId);
-
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-
-    if (isHighlight) {
-      const fNode = nodeMap.get(focusId);
-      const domColor = isDark ? KG_DOMAINS[fNode.domain].color : KG_DOMAINS[fNode.domain].lightColor;
-      ctx.strokeStyle = domColor;
-      ctx.globalAlpha = 0.88;
-      ctx.lineWidth = 2.2;
-    } else if (hasFilter && (!aMatch || !bMatch)) {
-      ctx.strokeStyle = isDark ? '#1D1D1D' : '#E2DACD';
-      ctx.globalAlpha = 0.08;
-      ctx.lineWidth = 0.7;
-    } else {
-      ctx.strokeStyle = isDark ? '#353D39' : '#C8BFAE';
-      ctx.globalAlpha = focusId ? 0.12 : 0.3;
-      ctx.lineWidth = 0.9;
-    }
-    ctx.stroke();
-  });
-
-  ctx.globalAlpha = 1;
-
-  // 2. 节点
-  kgState.nodes.forEach(node => {
-    const dom = KG_DOMAINS[node.domain];
-    const color = isDark ? dom.color : dom.lightColor;
-    const isSelected = node.id === kgState.selectedId;
-    const isHover = node.id === kgState.hoverId;
-    const isNeighbor = neighbors.has(node.id);
-    const isMatch = isNodeMatchingFilter(node);
-    const isExplored = kgExplored.has(node.id);
-
-    const radius = 6 + Math.min(7, node.degree * 0.95) + (isSelected ? 3.5 : 0);
-    let alpha = 1;
-    if (hasFilter && !isMatch) alpha = 0.1;
-    else if (focusId && !isNeighbor) alpha = 0.22;
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-
-    if (isSelected || isHover) {
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, radius + 8, 0, Math.PI * 2);
-      ctx.fillStyle = color;
-      ctx.globalAlpha = alpha * 0.24;
-      ctx.fill();
-      ctx.globalAlpha = alpha;
-    }
-
-    if (isExplored) {
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, radius + 3.2, 0, Math.PI * 2);
-      ctx.strokeStyle = isDark ? '#E0B276' : '#C5935B';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-
-    ctx.beginPath();
-    ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-
-    if (isSelected) {
-      ctx.strokeStyle = isDark ? '#FFFFFF' : '#000000';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-
-    // 缩放较大或被聚焦/筛选时清晰显示文字，避免 100 节点缩小时文字糊成一团
-    const showLabel = isSelected || isHover || isNeighbor || kgState.zoom >= 0.68 || (hasFilter && isMatch);
-    if (showLabel) {
-      const shortName = node.name.split('（')[0];
-      ctx.font = `${isSelected || isHover ? '700 13px' : '500 11px'} -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillStyle = isDark ? '#EAECEB' : '#1F2421';
-      ctx.fillText(shortName, node.x, node.y + radius + 14);
-    }
-    ctx.restore();
-  });
-
-  ctx.restore();
+  renderKgTree();
 }
 
-function screenToWorld(canvas, clientX, clientY) {
-  const rect = canvas.getBoundingClientRect();
-  const sx = clientX - rect.left;
-  const sy = clientY - rect.top;
-  return {
-    x: (sx - rect.width / 2 - kgState.panX) / kgState.zoom,
-    y: (sy - rect.height / 2 - kgState.panY) / kgState.zoom
-  };
+// ==================== 中栏：极清矢量「1 + N 焦点关系星盘」 ====================
+function renderKgFocusMap() {
+  const stage = document.getElementById('kgFocusStage');
+  if (!stage) return;
+
+  const centerNode = KG_NODES.find(n => n.id === kgState.selectedId) || KG_NODES[0];
+  if (!centerNode) return;
+
+  const neighbors = getLinkedNodes(centerNode.id);
+  const centerColor = getDomainColor(centerNode.domain);
+  const centerDom = KG_DOMAINS[centerNode.domain];
+
+  // 计算周围 N 个邻居的整齐放射坐标（纯矢量、绝对不重叠！）
+  const W = 640;
+  const H = 540;
+  const cx = W / 2;
+  const cy = H / 2;
+  const rx = 215;
+  const ry = 192;
+
+  const linesSvg = neighbors.map((nb, idx) => {
+    const angle = (-Math.PI / 2) + (idx * 2 * Math.PI / Math.max(1, neighbors.length));
+    const nx = cx + rx * Math.cos(angle);
+    const ny = cy + ry * Math.sin(angle);
+    const nbColor = getDomainColor(nb.domain);
+    const isCross = nb.domain !== centerNode.domain;
+    return `
+      <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}"
+        stroke="${nbColor}" stroke-width="${isCross ? 2 : 1.6}"
+        stroke-opacity="${isCross ? 0.65 : 0.4}"
+        stroke-dasharray="${isCross ? '5 4' : 'none'}" />
+      <circle cx="${((cx + nx) / 2).toFixed(1)}" cy="${((cy + ny) / 2).toFixed(1)}" r="3" fill="${nbColor}" fill-opacity="0.7" />
+    `;
+  }).join('');
+
+  // 用 HTML 悬浮卡片覆盖在精确百分比位置上，文字清晰锐利、支持自动换行、点击极其顺手！
+  const neighborCardsHtml = neighbors.map((nb, idx) => {
+    const angle = (-Math.PI / 2) + (idx * 2 * Math.PI / Math.max(1, neighbors.length));
+    const leftPct = 50 + (rx / W) * 100 * Math.cos(angle);
+    const topPct = 50 + (ry / H) * 100 * Math.sin(angle);
+    const nbColor = getDomainColor(nb.domain);
+    const nbDom = KG_DOMAINS[nb.domain];
+    const isCross = nb.domain !== centerNode.domain;
+    const isDone = kgExplored.has(nb.id);
+
+    return `
+      <button class="kg-orbit-node ${isDone ? 'explored' : ''}"
+        style="left:${leftPct.toFixed(2)}%; top:${topPct.toFixed(2)}%; --node-accent:${nbColor};"
+        onclick="focusKgNode('${nb.id}')"
+        title="点击以「${escapeHtml(nb.name)}」为新中心展开">
+        <span class="kg-orbit-tag" style="color:${nbColor};">
+          ${isCross ? `跨界 · ${nbDom.label.slice(0, 4)}` : nbDom.label.slice(0, 4)}
+        </span>
+        <strong class="kg-orbit-title">${escapeHtml(nb.name.split('（')[0])}</strong>
+        <span class="kg-orbit-hint">${isDone ? '✨ 已点亮' : '点击深入 →'}</span>
+      </button>
+    `;
+  }).join('');
+
+  const backBtnHtml = kgState.history.length > 0
+    ? `<button class="kg-ctrl-btn" onclick="kgGoBack()">← 返回上一站</button>`
+    : `<span class="kg-focus-tip">点击周围任意关联卡片，顺藤摸瓜跨界漫游</span>`;
+
+  stage.innerHTML = `
+    <div class="kg-focus-topbar">
+      ${backBtnHtml}
+      <span class="kg-focus-count">当前焦点关联 <strong>${neighbors.length}</strong> 个节点（虚线为跨学科连接）</span>
+    </div>
+
+    <div class="kg-orbit-canvas">
+      <svg class="kg-orbit-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+        <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--border)" stroke-dasharray="3 6" stroke-width="1.2" opacity="0.7" />
+        ${linesSvg}
+      </svg>
+
+      <!-- 正中央焦点核心 -->
+      <div class="kg-center-card" style="--node-accent:${centerColor};">
+        <span class="kg-center-pill" style="color:${centerColor}; border-color:${centerColor};">● ${centerDom.label}</span>
+        <h3 class="kg-center-title">${escapeHtml(centerNode.name.split('（')[0])}</h3>
+        <p class="kg-center-sub">${escapeHtml(centerNode.tagline)}</p>
+      </div>
+
+      <!-- 周围直接关联节点 -->
+      ${neighborCardsHtml}
+    </div>
+  `;
 }
 
-function findNodeAt(wx, wy) {
-  for (let i = kgState.nodes.length - 1; i >= 0; i--) {
-    const n = kgState.nodes[i];
-    const r = 13 + Math.min(7, n.degree * 0.95);
-    if (Math.hypot(wx - n.x, wy - n.y) <= r) return n;
-  }
-  return null;
-}
-
-// ==================== 右侧 30 秒速读卡片 ====================
+// ==================== 右栏：大白话精读 + 独立个人笔记 ====================
 function renderKgDetail(nodeId) {
   const panel = document.getElementById('kgDetailPanel');
   if (!panel) return;
-  const node = kgState.nodes.find(n => n.id === nodeId);
+  const node = KG_NODES.find(n => n.id === nodeId) || KG_NODES[0];
   if (!node) return;
 
   const dom = KG_DOMAINS[node.domain];
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const badgeColor = isDark ? dom.color : dom.lightColor;
+  const badgeColor = getDomainColor(node.domain);
   const isExplored = kgExplored.has(node.id);
-
-  const linkedIds = [];
-  KG_EDGES.forEach(([a, b]) => {
-    if (a === node.id) linkedIds.push(b);
-    else if (b === node.id) linkedIds.push(a);
-  });
-  const linkedNodes = [...new Set(linkedIds)]
-    .map(id => kgState.nodes.find(n => n.id === id))
-    .filter(Boolean);
+  const linkedNodes = getLinkedNodes(node.id);
+  const savedNote = kgNodeNotes[node.id] || '';
 
   const linksHtml = linkedNodes.map(ln => {
     const lDom = KG_DOMAINS[ln.domain];
+    const lColor = getDomainColor(ln.domain);
     const isCross = ln.domain !== node.domain;
     return `
-      <button class="kg-link-chip" onclick="focusKgNode('${ln.id}')" title="点击跨界飞跃到：${ln.name}">
-        <span class="kg-dot" style="background:${isDark ? lDom.color : lDom.lightColor};"></span>
+      <button class="kg-link-chip" onclick="focusKgNode('${ln.id}')">
+        <span class="kg-dot" style="background:${lColor};"></span>
         <span>${escapeHtml(ln.name.split('（')[0])}</span>
         ${isCross ? `<em style="font-style:normal; opacity:0.65; font-size:11px;">· ${lDom.label.slice(0, 2)}</em>` : ''}
       </button>
@@ -925,19 +844,21 @@ function renderKgDetail(nodeId) {
       <span class="kg-domain-pill" style="border-color:${badgeColor}; color:${badgeColor};">
         ● ${dom.label}
       </span>
-      <span style="font-size:12px; color:var(--text-light);">关联 ${linkedNodes.length} 个跨界节点</span>
+      <button class="btn ${isExplored ? 'btn-secondary' : 'btn-primary'}" style="padding: 6px 14px; font-size: 12.5px;" onclick="toggleKgExplored('${node.id}')">
+        ${isExplored ? '✨ 已点亮' : '✨ 点亮此模型'}
+      </button>
     </div>
 
     <h3 class="kg-detail-title">${escapeHtml(node.name)}</h3>
     <p class="kg-detail-tagline">“${escapeHtml(node.tagline)}”</p>
 
     <div class="kg-detail-section">
-      <h4>🔬 底层原理（20 秒吃透）</h4>
+      <h4>🔬 一句话背后的底层原理</h4>
       <p>${escapeHtml(node.principle)}</p>
     </div>
 
     <div class="kg-detail-section">
-      <h4>🧭 商业、投资与生活映射</h4>
+      <h4>🧭 商业、投资与生活怎么用</h4>
       <p>${escapeHtml(node.mapping)}</p>
     </div>
 
@@ -947,31 +868,35 @@ function renderKgDetail(nodeId) {
     </div>
 
     <div class="kg-detail-section">
-      <h4>🕸️ 跨学科联想跳转（点击继续漫游）</h4>
-      <div class="kg-links-wrap">${linksHtml}</div>
+      <h4>📝 我的理解与例子（随手记录，持续生长）</h4>
+      <textarea id="kgNodeNoteInput" class="kg-node-note" placeholder="结合你的工作、投资或生活，写一句自己的理解（自动保存）...">${escapeHtml(savedNote)}</textarea>
     </div>
 
-    <div class="kg-detail-actions">
-      <button class="btn ${isExplored ? 'btn-secondary' : 'btn-primary'}" style="width:100%;" onclick="toggleKgExplored('${node.id}')">
-        ${isExplored ? '✓ 已点亮此模型（点击取消）' : '✨ 懂了！点亮这个思维模型'}
-      </button>
+    <div class="kg-detail-section">
+      <h4>🕸️ 顺藤摸瓜（点击跳到下一个关联模型）</h4>
+      <div class="kg-links-wrap">${linksHtml}</div>
     </div>
   `;
+
+  const noteInput = document.getElementById('kgNodeNoteInput');
+  if (noteInput) {
+    noteInput.addEventListener('input', () => {
+      saveKgNodeNote(node.id, noteInput.value);
+    });
+  }
 }
 
 // ==================== 百大极速卡片墙模式 ====================
 function renderKgWall() {
   const wall = document.getElementById('kgWallContainer');
   if (!wall) return;
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const matched = kgState.nodes.filter(isNodeMatchingFilter);
+  const matched = KG_NODES.filter(isNodeMatchingFilter);
 
   if (matched.length === 0) {
     wall.innerHTML = '<p style="color:var(--text-light); padding:32px; text-align:center;">没有匹配到思维模型，换个关键词试试吧～</p>';
     return;
   }
 
-  // 按学科分组展示
   const groups = {};
   matched.forEach(n => {
     if (!groups[n.domain]) groups[n.domain] = [];
@@ -980,7 +905,7 @@ function renderKgWall() {
 
   wall.innerHTML = Object.entries(groups).map(([dKey, list]) => {
     const dom = KG_DOMAINS[dKey];
-    const color = isDark ? dom.color : dom.lightColor;
+    const color = getDomainColor(dKey);
     const cards = list.map(n => {
       const done = kgExplored.has(n.id);
       return `
@@ -1004,25 +929,28 @@ function renderKgWall() {
 }
 
 function openFromWall(nodeId) {
-  setKgMode('graph');
-  kgState.zoom = 1.12;
+  setKgMode('focus');
   focusKgNode(nodeId);
 }
 
 function setKgMode(mode) {
   kgState.mode = mode;
-  const graphWrap = document.getElementById('kgGraphWorkspace');
+  const focusWrap = document.getElementById('kgFocusWorkspace');
   const wallWrap = document.getElementById('kgWallContainer');
+  const filterWrap = document.getElementById('kgFilterBox');
   const btnGraph = document.getElementById('kgModeGraphBtn');
   const btnWall = document.getElementById('kgModeWallBtn');
 
-  if (graphWrap) graphWrap.style.display = mode === 'graph' ? 'grid' : 'none';
+  if (focusWrap) focusWrap.style.display = mode === 'focus' ? 'grid' : 'none';
   if (wallWrap) wallWrap.style.display = mode === 'wall' ? 'block' : 'none';
-  if (btnGraph) btnGraph.classList.toggle('active', mode === 'graph');
+  if (filterWrap) filterWrap.style.display = mode === 'wall' ? 'flex' : 'none';
+  if (btnGraph) btnGraph.classList.toggle('active', mode === 'focus');
   if (btnWall) btnWall.classList.toggle('active', mode === 'wall');
 
-  if (mode === 'graph') {
-    requestAnimationFrame(drawKnowledgeGraph);
+  if (mode === 'focus') {
+    renderKgTree();
+    renderKgFocusMap();
+    renderKgDetail(kgState.selectedId);
   } else {
     renderKgWall();
   }
@@ -1032,8 +960,9 @@ function updateKgStatsUI() {
   const el = document.getElementById('kgStatsText');
   if (el) {
     const domCount = Object.keys(KG_DOMAINS).length;
-    el.textContent = `已点亮 ${kgExplored.size} / ${KG_NODES.length} 个跨学科模型 · ${domCount} 大星系 · ${KG_EDGES.length} 条跨界连线`;
+    el.textContent = `已点亮 ${kgExplored.size} / ${KG_NODES.length} 个模型 · ${domCount} 大独立学科 · 每次聚焦 1 个核心及其跨界脉络`;
   }
+  if (typeof syncDashboardKPIs === 'function') syncDashboardKPIs();
 }
 
 function toggleKgExplored(nodeId) {
@@ -1042,70 +971,50 @@ function toggleKgExplored(nodeId) {
     showToast('已取消点亮标记');
   } else {
     kgExplored.add(nodeId);
-    showToast(`✨ 知识广度 +1！（已点亮 ${kgExplored.size} / ${KG_NODES.length}）`);
+    showToast(`✨ 已点亮！（进度 ${kgExplored.size} / ${KG_NODES.length}）`);
   }
   saveKgExplored();
   updateKgStatsUI();
+  renderKgTree();
+  renderKgFocusMap();
   renderKgDetail(nodeId);
-  drawKnowledgeGraph();
   if (kgState.mode === 'wall') renderKgWall();
 }
 
-function focusKgNode(nodeId) {
-  const node = kgState.nodes.find(n => n.id === nodeId);
+function focusKgNode(nodeId, pushHistory = true) {
+  const node = KG_NODES.find(n => n.id === nodeId);
   if (!node) return;
+  if (pushHistory && kgState.selectedId && kgState.selectedId !== nodeId) {
+    kgState.history.push(kgState.selectedId);
+    if (kgState.history.length > 20) kgState.history.shift();
+  }
   kgState.selectedId = nodeId;
-  kgState.panX = -node.x * kgState.zoom;
-  kgState.panY = -node.y * kgState.zoom;
+  kgState.expandedDomains.add(node.domain);
+  renderKgTree();
+  renderKgFocusMap();
   renderKgDetail(nodeId);
-  drawKnowledgeGraph();
+}
+
+function kgGoBack() {
+  const prev = kgState.history.pop();
+  if (prev) focusKgNode(prev, false);
 }
 
 function kgRandomExplore() {
-  if (kgState.mode !== 'graph') setKgMode('graph');
-  const unexplored = kgState.nodes.filter(n => !kgExplored.has(n.id) && n.id !== kgState.selectedId);
-  const pool = unexplored.length > 0 ? unexplored : kgState.nodes;
+  if (kgState.mode !== 'focus') setKgMode('focus');
+  const unexplored = KG_NODES.filter(n => !kgExplored.has(n.id) && n.id !== kgState.selectedId);
+  const pool = unexplored.length > 0 ? unexplored : KG_NODES;
   const pick = pool[Math.floor(Math.random() * pool.length)];
   if (!pick) return;
-  kgState.activeDomain = 'all';
-  kgState.searchQuery = '';
-  const searchEl = document.getElementById('kgSearchInput');
-  if (searchEl) searchEl.value = '';
-  document.querySelectorAll('.kg-filter-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.domain === 'all');
-  });
-  kgState.zoom = 1.15;
   focusKgNode(pick.id);
-  showToast(`⚡ 随机盲盒：【${KG_DOMAINS[pick.domain].label}】→ ${pick.name}`);
+  showToast(`⚡ 随机盲盒：【${KG_DOMAINS[pick.domain].label}】→ ${pick.name.split('（')[0]}`);
 }
 
 function kgFilterDomain(domainKey, btnEl) {
   kgState.activeDomain = domainKey;
   document.querySelectorAll('.kg-filter-btn').forEach(b => b.classList.remove('active'));
   if (btnEl) btnEl.classList.add('active');
-  if (domainKey !== 'all') {
-    const first = kgState.nodes.find(n => n.domain === domainKey);
-    if (first) {
-      kgState.selectedId = first.id;
-      kgState.panX = -first.x * kgState.zoom;
-      kgState.panY = -first.y * kgState.zoom;
-      renderKgDetail(first.id);
-    }
-  }
-  if (kgState.mode === 'wall') renderKgWall();
-  else drawKnowledgeGraph();
-}
-
-function kgZoomBy(factor) {
-  kgState.zoom = Math.max(0.38, Math.min(2.4, kgState.zoom * factor));
-  drawKnowledgeGraph();
-}
-
-function kgResetView() {
-  kgState.panX = 0;
-  kgState.panY = 0;
-  kgState.zoom = 0.72;
-  drawKnowledgeGraph();
+  renderKgWall();
 }
 
 function renderKgFilterButtons() {
@@ -1119,142 +1028,39 @@ function renderKgFilterButtons() {
   box.innerHTML = allBtn + domainBtns;
 }
 
-function bindKgEvents() {
-  const canvas = document.getElementById('kgCanvas');
-  if (!canvas || kgState.initialized) return;
-  kgState.initialized = true;
-
-  let movedDuringDrag = false;
-
-  canvas.addEventListener('mousedown', e => {
-    const { x, y } = screenToWorld(canvas, e.clientX, e.clientY);
-    const hit = findNodeAt(x, y);
-    movedDuringDrag = false;
-    kgState.lastMouseX = e.clientX;
-    kgState.lastMouseY = e.clientY;
-    if (hit) {
-      kgState.draggingNode = hit;
-    } else {
-      kgState.isPanning = true;
-      canvas.style.cursor = 'grabbing';
-    }
-  });
-
-  window.addEventListener('mousemove', e => {
-    if (kgState.draggingNode) {
-      const dx = (e.clientX - kgState.lastMouseX) / kgState.zoom;
-      const dy = (e.clientY - kgState.lastMouseY) / kgState.zoom;
-      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) movedDuringDrag = true;
-      kgState.draggingNode.x += dx;
-      kgState.draggingNode.y += dy;
-      kgState.lastMouseX = e.clientX;
-      kgState.lastMouseY = e.clientY;
-      drawKnowledgeGraph();
-      return;
-    }
-    if (kgState.isPanning) {
-      const dx = e.clientX - kgState.lastMouseX;
-      const dy = e.clientY - kgState.lastMouseY;
-      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) movedDuringDrag = true;
-      kgState.panX += dx;
-      kgState.panY += dy;
-      kgState.lastMouseX = e.clientX;
-      kgState.lastMouseY = e.clientY;
-      drawKnowledgeGraph();
-      return;
-    }
-    if (e.target === canvas) {
-      const { x, y } = screenToWorld(canvas, e.clientX, e.clientY);
-      const hit = findNodeAt(x, y);
-      const nextHover = hit ? hit.id : null;
-      canvas.style.cursor = hit ? 'pointer' : 'grab';
-      if (nextHover !== kgState.hoverId) {
-        kgState.hoverId = nextHover;
-        drawKnowledgeGraph();
-      }
-    }
-  });
-
-  window.addEventListener('mouseup', () => {
-    if (kgState.draggingNode && !movedDuringDrag) {
-      kgState.selectedId = kgState.draggingNode.id;
-      renderKgDetail(kgState.selectedId);
-      drawKnowledgeGraph();
-    }
-    kgState.draggingNode = null;
-    kgState.isPanning = false;
-    canvas.style.cursor = 'grab';
-  });
-
-  canvas.addEventListener('wheel', e => {
-    e.preventDefault();
-    kgZoomBy(e.deltaY < 0 ? 1.1 : 0.9);
-  }, { passive: false });
-
-  canvas.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) return;
-    const t = e.touches[0];
-    const { x, y } = screenToWorld(canvas, t.clientX, t.clientY);
-    const hit = findNodeAt(x, y);
-    kgState.lastMouseX = t.clientX;
-    kgState.lastMouseY = t.clientY;
-    if (hit) {
-      kgState.selectedId = hit.id;
-      renderKgDetail(hit.id);
-      drawKnowledgeGraph();
-    } else {
-      kgState.isPanning = true;
-    }
-  }, { passive: true });
-
-  canvas.addEventListener('touchmove', e => {
-    if (!kgState.isPanning || e.touches.length !== 1) return;
-    const t = e.touches[0];
-    kgState.panX += t.clientX - kgState.lastMouseX;
-    kgState.panY += t.clientY - kgState.lastMouseY;
-    kgState.lastMouseX = t.clientX;
-    kgState.lastMouseY = t.clientY;
-    drawKnowledgeGraph();
-  }, { passive: true });
-
-  canvas.addEventListener('touchend', () => {
-    kgState.isPanning = false;
-  });
-
-  const searchInput = document.getElementById('kgSearchInput');
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      kgState.searchQuery = searchInput.value;
-      const firstMatch = kgState.nodes.find(isNodeMatchingFilter);
-      if (firstMatch && kgState.searchQuery.trim()) {
-        kgState.selectedId = firstMatch.id;
-        renderKgDetail(firstMatch.id);
-      }
-      if (kgState.mode === 'wall') renderKgWall();
-      else drawKnowledgeGraph();
-    });
+// 兼容主题切换回调
+function drawKnowledgeGraph() {
+  if (kgState.mode === 'focus') {
+    renderKgTree();
+    renderKgFocusMap();
+  } else {
+    renderKgWall();
   }
-
-  window.addEventListener('resize', () => {
-    const view = document.getElementById('view-graph');
-    if (view && view.classList.contains('active') && kgState.mode === 'graph') {
-      drawKnowledgeGraph();
-    }
-  });
 }
 
 function initKnowledgeGraph() {
   loadKgExplored();
-  if (kgState.nodes.length === 0) {
-    buildKgLayout();
-  }
   renderKgFilterButtons();
   updateKgStatsUI();
-  renderKgDetail(kgState.selectedId);
-  bindKgEvents();
-  if (kgState.mode === 'wall') {
-    renderKgWall();
-  } else {
-    requestAnimationFrame(drawKnowledgeGraph);
+
+  if (!kgState.initialized) {
+    kgState.initialized = true;
+    const searchInput = document.getElementById('kgSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        kgState.searchQuery = searchInput.value;
+        if (kgState.mode === 'focus') {
+          renderKgTree();
+          const firstMatch = KG_NODES.find(isNodeMatchingFilter);
+          if (firstMatch && kgState.searchQuery.trim()) {
+            focusKgNode(firstMatch.id, false);
+          }
+        } else {
+          renderKgWall();
+        }
+      });
+    }
   }
+
+  setKgMode(kgState.mode);
 }

@@ -2824,3 +2824,349 @@ body {
     font-size: 26px;
   }
 }
+
+/* ==========================================================================
+   Focus Atlas v4.0 · 三栏极清焦点思维星盘样式（告别毛线球）
+   ========================================================================== */
+.kg-focus-workspace {
+  display: grid;
+  grid-template-columns: 235px minmax(460px, 1.25fr) minmax(320px, 0.95fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* 左栏：13 大学科目录树 */
+.kg-tree-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 10px;
+  max-height: 660px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .kg-tree-sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border-color: rgba(255, 255, 255, 0.085);
+}
+
+.kg-tree-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 0.8px;
+  padding: 4px 10px 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.kg-tree-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+}
+
+.kg-tree-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.kg-tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.16s ease;
+  font-family: inherit;
+  text-align: left;
+}
+
+.kg-tree-head:hover,
+.kg-tree-head.open {
+  background: var(--bg-subtle);
+}
+
+.kg-tree-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kg-tree-count {
+  font-size: 11px;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.kg-tree-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 6px 14px;
+}
+
+.kg-tree-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.6px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.kg-tree-node:hover {
+  color: var(--text);
+  background: var(--bg-subtle);
+}
+
+.kg-tree-node.active {
+  background: var(--primary-soft);
+  border-color: var(--primary-soft-border);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.kg-tree-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 中栏：极清 1+N 焦点关系星盘 */
+.kg-focus-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 660px;
+}
+
+[data-theme="dark"] .kg-focus-stage {
+  background: radial-gradient(circle at 50% 50%, rgba(82, 183, 136, 0.065) 0%, rgba(8, 9, 8, 0.96) 72%);
+  border-color: rgba(255, 255, 255, 0.085);
+}
+
+.kg-focus-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.kg-focus-tip,
+.kg-focus-count {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.kg-focus-count strong {
+  color: var(--primary);
+}
+
+.kg-orbit-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.kg-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 正中央焦点大卡片 */
+.kg-center-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 215px;
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--node-accent, var(--primary));
+  box-shadow: 0 0 36px rgba(82, 183, 136, 0.18), 0 14px 32px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  z-index: 5;
+}
+
+[data-theme="dark"] .kg-center-card {
+  background: #0B0D0C;
+}
+
+.kg-center-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  margin-bottom: 8px;
+}
+
+.kg-center-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.kg-center-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 周围直接关联胶囊卡片 */
+.kg-orbit-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 146px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  transition: all 0.2s ease;
+  z-index: 4;
+  font-family: inherit;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="dark"] .kg-orbit-node {
+  background: rgba(14, 16, 15, 0.94);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.kg-orbit-node:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  border-color: var(--node-accent, var(--primary));
+  box-shadow: 0 0 22px rgba(82, 183, 136, 0.22);
+  z-index: 8;
+}
+
+.kg-orbit-node.explored {
+  border-color: var(--gold-border);
+}
+
+.kg-orbit-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.kg-orbit-title {
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.kg-orbit-hint {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* 右栏独立节点笔记框 */
+.kg-node-note {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.kg-node-note:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* 平板与手机端优雅降级（不挤、清晰可读） */
+@media (max-width: 1160px) {
+  .kg-focus-workspace {
+    grid-template-columns: 220px 1fr;
+  }
+  .kg-focus-workspace .kg-detail-card {
+    grid-column: span 2;
+    max-height: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .kg-focus-workspace {
+    grid-template-columns: 1fr;
+  }
+  .kg-focus-workspace .kg-detail-card {
+    grid-column: span 1;
+  }
+  .kg-tree-sidebar {
+    max-height: 240px;
+  }
+  .kg-focus-stage {
+    min-height: auto;
+  }
+  .kg-orbit-canvas {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 6px;
+  }
+  .kg-orbit-svg {
+    display: none;
+  }
+  .kg-center-card,
+  .kg-orbit-node {
+    position: static;
+    transform: none !important;
+    width: 100%;
+    text-align: left;
+  }
+}
