@@ -1,7 +1,17 @@
-// ==================== 全局状态与持久化 ====================
+// ==================== 全局配置与课程元数据 ====================
 const STORAGE_KEY = 'zhixing_invest_mindset_v1';
 const THEME_KEY = 'zhixing_invest_theme';
 
+const LESSONS = [
+  { id: 'lesson1', num: '一', title: '第一课：财富的真相与复利的魔法' },
+  { id: 'lesson2', num: '二', title: '第二课：买股票就是买公司' },
+  { id: 'lesson3', num: '三', title: '第三课：能力圈与“不懂不做”' },
+  { id: 'lesson4', num: '四', title: '第四课：市场先生与安全边际' },
+  { id: 'lesson5', num: '五', title: '第五课：好生意的标准与护城河' },
+  { id: 'lesson6', num: '六', title: '第六课：逆向思考与人性弱点' }
+];
+
+// ==================== 主题系统（默认纯黑护眼模式） ====================
 function applyTheme(theme) {
   const isDark = theme !== 'light';
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
@@ -21,6 +31,7 @@ function toggleTheme() {
   const next = cur === 'dark' ? 'light' : 'dark';
   applyTheme(next);
   renderCompoundLab();
+  renderMoatRadar();
   showToast(next === 'dark' ? '已切换至纯黑护眼模式 🌙' : '已切换至宣纸浅色模式 ☀️');
 }
 
@@ -34,28 +45,26 @@ function initTheme() {
   applyTheme(saved);
 }
 
-const defaultState = {
-  completed: {}, // { lesson1: true, lesson2: false }
-  notes: {
-    lesson1: '',
-    lesson2: ''
-  }
-};
+// ==================== 全局状态与持久化 ====================
+function buildDefaultState() {
+  const notes = {};
+  LESSONS.forEach(l => { notes[l.id] = ''; });
+  return { completed: {}, notes };
+}
 
 function loadState() {
+  const base = buildDefaultState();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(defaultState);
+    if (!raw) return base;
     const parsed = JSON.parse(raw);
+    const mergedNotes = { ...base.notes, ...(parsed.notes || {}) };
     return {
       completed: parsed.completed || {},
-      notes: {
-        lesson1: parsed.notes?.lesson1 || '',
-        lesson2: parsed.notes?.lesson2 || ''
-      }
+      notes: mergedNotes
     };
   } catch {
-    return structuredClone(defaultState);
+    return base;
   }
 }
 
@@ -80,6 +89,13 @@ function showToast(msg) {
   }, 2400);
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
 // ==================== 视图切换 ====================
 function switchView(viewName) {
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
@@ -98,22 +114,22 @@ function switchView(viewName) {
 
 // ==================== 进度与笔记系统 ====================
 function syncProgressUI() {
-  const doneCount = Object.values(appState.completed).filter(Boolean).length;
+  const doneCount = LESSONS.filter(l => Boolean(appState.completed[l.id])).length;
   const progressText = document.getElementById('progressText');
   if (progressText) {
-    progressText.textContent = `已修习 ${doneCount} / 6 课`;
+    progressText.textContent = `已修习 ${doneCount} / ${LESSONS.length} 课`;
   }
 
-  ['lesson1', 'lesson2'].forEach(id => {
-    const isDone = Boolean(appState.completed[id]);
-    const badge = document.getElementById(`badge-${id}`);
-    const btn = document.getElementById(`doneBtn-${id}`);
+  LESSONS.forEach(l => {
+    const isDone = Boolean(appState.completed[l.id]);
+    const badge = document.getElementById(`badge-${l.id}`);
+    const btn = document.getElementById(`doneBtn-${l.id}`);
     if (badge) {
       badge.textContent = isDone ? '已完成 ✓' : '已上线 · 可精读';
       badge.className = isDone ? 'badge badge-done' : 'badge badge-live';
     }
     if (btn) {
-      btn.textContent = isDone ? '已完成（点击取消打卡）' : `✓ 打卡完成第${id === 'lesson1' ? '一' : '二'}课`;
+      btn.textContent = isDone ? '已完成（点击取消打卡）' : `✓ 打卡完成第${l.num}课`;
     }
   });
 }
@@ -126,13 +142,13 @@ function toggleLessonDone(lessonId) {
 }
 
 function initNotes() {
-  ['lesson1', 'lesson2'].forEach(id => {
-    const area = document.getElementById(`note-${id}`);
-    const hint = document.getElementById(`saveHint-${id}`);
+  LESSONS.forEach(l => {
+    const area = document.getElementById(`note-${l.id}`);
+    const hint = document.getElementById(`saveHint-${l.id}`);
     if (!area) return;
-    area.value = appState.notes[id] || '';
+    area.value = appState.notes[l.id] || '';
     area.addEventListener('input', () => {
-      appState.notes[id] = area.value;
+      appState.notes[l.id] = area.value;
       saveState();
       if (hint) {
         const now = new Date();
@@ -149,7 +165,8 @@ function copyNote(lessonId) {
     showToast('先在文本框里写一点你的想法吧～');
     return;
   }
-  const title = lessonId === 'lesson1' ? '第一课：财富的真相与复利的魔法' : '第二课：买股票就是买公司';
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  const title = lesson ? lesson.title : lessonId;
   const payload = `【${title} · 我的思考笔记】\n${text}\n\n请以导师的身份点评我的思考，指出盲点并给我延伸启发。`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(payload).then(() => {
@@ -165,12 +182,8 @@ function copyNote(lessonId) {
 function renderNotesSummary() {
   const box = document.getElementById('notesSummary');
   if (!box) return;
-  const lessons = [
-    { id: 'lesson1', title: '第一课：财富的真相与复利的魔法' },
-    { id: 'lesson2', title: '第二课：买股票就是买公司' }
-  ];
 
-  box.innerHTML = lessons.map(item => {
+  box.innerHTML = LESSONS.map(item => {
     const content = (appState.notes[item.id] || '').trim();
     const isDone = appState.completed[item.id] ? '已完成 ✓' : '学习中';
     return `
@@ -189,6 +202,41 @@ function renderNotesSummary() {
 
 // ==================== 导师复盘档案数据（持续迭代沉淀） ====================
 const mentorArchives = [
+  {
+    id: 'lesson1-20261219',
+    lessonId: 'lesson1',
+    lessonTitle: '第一课：财富的真相与复利的魔法',
+    date: '2026-12-19 · 深度复盘沉淀',
+    studentNotes: [
+      '年初定投白酒中途一度跌到 -28%，坚持下来现在收益已经转正。',
+      '个人“不为清单”三条红线：不黄赌毒、不用算命作为职业变现、不糟蹋生命。',
+      '为什么人们总被高收益吸引而非控制回撤：因为认知不够、经历不足，没有亲身经历过就不会有直观的感性感知。'
+    ],
+    mentorPoints: [
+      {
+        title: '一、分清“定投微笑曲线”与“十年期指数复利”',
+        paragraphs: [
+          '在 -28% 时没崩盘割肉、熬到收益翻红，说明你已亲身体验过“微笑曲线”，具备了难得的抗波动定力。',
+          '关键盲点提醒：这次翻红的真正功臣不只是“定投”动作，而是底层资产（头部白酒）本身具备强现金流与高护城河。如果定投的是走下坡路的烂公司，越补仓陷得越深。工具只能平滑情绪，底层资产十年后的生命力才是复利的根基。'
+        ],
+        formula: '复利真正起飞 = 抗周期好资产 × 十年以上时间跨度 × 绝不中途清零'
+      },
+      {
+        title: '二、立住了“人生本分”，再配一层“财务防护盾”',
+        paragraphs: [
+          '“不用算命作为职业变现”是非常通透的本分观——把命理当作自省文化可以，但绝不靠利用人性脆弱与焦虑来收割变现，与段永平“赚本分钱、睡得着觉”高度契合。“不糟蹋生命”更是抓住了本质：健康与清醒的心力才是人生最大的复利本金。',
+          '延伸建议：在人生红线下面，再挂一条财务专属“不为清单”（绝不借钱加杠杆、绝不碰讲不清底层逻辑的高息局）。人生红线护命，财务红线护钱，双保险。'
+        ]
+      },
+      {
+        title: '三、不交“天价学费”也能长出感性痛感',
+        paragraphs: [
+          '你一针见血点破了人类大脑的出厂设置：天生对“暴富故事”充满感性刺激，对“亏 50% 需涨 100%”的理性数学毫无痛感。',
+          '芒格给出的破局之道是“用别人的惨痛教训当自己的学费”：趁现在不急着大资金下场，用小仓位体验波动、做模拟实验、精读原著与写复盘笔记，就是在用极低成本提前买下别人要花半辈子本金才买得起的“免死金牌”。'
+        ]
+      }
+    ]
+  },
   {
     id: 'lesson2-20261219',
     lessonId: 'lesson2',
@@ -254,15 +302,13 @@ function renderMentorArchiveCard(item) {
 }
 
 function renderMentorArchives() {
-  // 渲染到对应课程页
-  ['lesson1', 'lesson2'].forEach(lessonId => {
-    const slot = document.getElementById(`mentor-archive-${lessonId}`);
+  LESSONS.forEach(l => {
+    const slot = document.getElementById(`mentor-archive-${l.id}`);
     if (!slot) return;
-    const matched = mentorArchives.filter(a => a.lessonId === lessonId);
+    const matched = mentorArchives.filter(a => a.lessonId === l.id);
     slot.innerHTML = matched.map(renderMentorArchiveCard).join('');
   });
 
-  // 渲染到「笔记与书单」总览页
   const allSlot = document.getElementById('allMentorArchives');
   if (allSlot) {
     allSlot.innerHTML = mentorArchives.length
@@ -272,6 +318,11 @@ function renderMentorArchives() {
 }
 
 function exportAllNotes() {
+  const draftMd = LESSONS.map(l => {
+    const txt = appState.notes[l.id]?.trim() || '（暂无草稿）';
+    return `### ${l.title}\n${txt}`;
+  }).join('\n\n');
+
   const archiveMd = mentorArchives.map(a => {
     const stu = a.studentNotes.map((n, i) => `${i + 1}. ${n}`).join('\n');
     const men = a.mentorPoints.map(p => [
@@ -287,11 +338,7 @@ function exportAllNotes() {
     `> 导出时间：${new Date().toLocaleString('zh-CN')}`,
     '',
     '## 一、本机实时草稿',
-    '### 第一课：财富的真相与复利的魔法',
-    appState.notes.lesson1?.trim() || '（暂无草稿）',
-    '',
-    '### 第二课：买股票就是买公司',
-    appState.notes.lesson2?.trim() || '（暂无草稿）',
+    draftMd,
     '',
     '## 二、已归档的导师复盘档案',
     archiveMd || '（暂无归档）',
@@ -308,23 +355,16 @@ function exportAllNotes() {
   showToast('已导出《我的投资认知笔记与导师复盘.md》');
 }
 
-function escapeHtml(str) {
-  return str
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
-}
-
 // ==================== 实验室 ①：复利滚雪球模拟器 ====================
 function formatMoney(valWan) {
-  if (valWan >= 10000) {
-    return `${(valWan / 10000).toFixed(2)} 亿`;
-  }
+  if (valWan >= 10000) return `${(valWan / 10000).toFixed(2)} 亿`;
   return `${valWan.toFixed(1)} 万`;
 }
 
 function renderCompoundLab() {
-  const principal = Number(document.getElementById('inPrincipal').value);
+  const principalEl = document.getElementById('inPrincipal');
+  if (!principalEl) return;
+  const principal = Number(principalEl.value);
   const rate = Number(document.getElementById('inRate').value) / 100;
   const years = Number(document.getElementById('inYears').value);
   const showShock = document.getElementById('toggleShock').checked;
@@ -345,7 +385,6 @@ function renderCompoundLab() {
     pointsShock.push({ y, v: curShock });
     curNormal = curNormal * (1 + rate);
     if (y + 1 === shockYear) {
-      // 模拟中途踩雷腰斩 (-50%)
       curShock = curShock * 0.5;
     } else {
       curShock = curShock * (1 + rate);
@@ -366,7 +405,6 @@ function renderCompoundLab() {
   document.getElementById('outShock').textContent = formatMoney(finalShock);
   document.getElementById('outShockLoss').textContent = `永久蒸发 ${formatMoney(finalNormal - finalShock)}`;
 
-  // 绘制 SVG 曲线
   const svg = document.getElementById('compoundChart');
   const W = 720, H = 230;
   const padL = 58, padR = 24, padT = 22, padB = 34;
@@ -381,7 +419,6 @@ function renderCompoundLab() {
   const areaNormal = `${pathNormal} L${xPos(years).toFixed(1)},${(padT + plotH).toFixed(1)} L${xPos(0).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
   const pathShock = pointsShock.map((p, i) => `${i === 0 ? 'M' : 'L'}${xPos(p.y).toFixed(1)},${yPos(p.v).toFixed(1)}`).join(' ');
 
-  // 根据当前主题动态取色
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   const cPrimary = isDark ? '#52B788' : '#1B4332';
   const cDanger = isDark ? '#EA7B54' : '#C85A32';
@@ -390,7 +427,6 @@ function renderCompoundLab() {
   const cGrid = isDark ? '#262626' : '#E8E0D5';
   const cAxis = isDark ? '#8C9691' : '#828A84';
 
-  // Y轴参考线
   const gridLines = [0, 0.25, 0.5, 0.75, 1].map(ratio => {
     const val = maxVal * ratio;
     const yy = yPos(val);
@@ -400,7 +436,6 @@ function renderCompoundLab() {
     `;
   }).join('');
 
-  // 第 10 年分水岭标记
   const year10Marker = years > 10 ? `
     <line x1="${xPos(10).toFixed(1)}" y1="${padT}" x2="${xPos(10).toFixed(1)}" y2="${padT + plotH}" stroke="${cGold}" stroke-width="1.4" stroke-dasharray="4 4"/>
     <text x="${(xPos(10) + 6).toFixed(1)}" y="${padT + 14}" font-size="11.5" font-weight="600" fill="${cGoldText}">第10年分水岭</text>
@@ -432,7 +467,9 @@ function renderCompoundLab() {
 
 // ==================== 实验室 ②：回撤杀伤力计算器 ====================
 function renderDrawdownLab() {
-  const lossPct = Number(document.getElementById('inDrawdown').value);
+  const el = document.getElementById('inDrawdown');
+  if (!el) return;
+  const lossPct = Number(el.value);
   const remain = 100 - lossPct;
   const needPct = ((100 / remain) - 1) * 100;
 
@@ -454,38 +491,38 @@ function renderDrawdownLab() {
   document.getElementById('ddInsight').textContent = `💡 认知洞察：${insight}`;
 }
 
-// ==================== 实验室 ③：咖啡馆情景演练 ====================
+// ==================== 实验室 ③：咖啡馆情景演练（第二课） ====================
 const cafeScenarios = [
   {
     quote: '【情景一 · 市场恐慌】最近全城下雨，股市大跌，路边情绪激动的“市场先生”冲进你的咖啡馆喊道：“经济完蛋了！我只出 60 万买你这家店，不卖以后更不值钱！”但你看了眼账本：老客照常来喝咖啡，今年利润依然稳稳在 20 万左右。',
     options: [
-      { label: '赶紧 60 万卖掉避险', type: 'bad', feedback: '❌ 掉进了“筹码思维”陷阱！一家年赚 20 万的健康生意，60 万卖掉等于 3 年利润就把摇钱树送人了。你被“市场先生”的恐慌传染，忘了自己拥有的是实体生意。' },
-      { label: '无视他，照常经营收利润', type: 'good', feedback: '✅ 很稳的股东心态！段永平说“价格围绕价值上下波动”，只要咖啡馆的商业模式和老客没变，外面怎么报价都伤不到你一分钱。' },
-      { label: '问问他旁边同款好店卖不卖，想再买半家', type: 'best', feedback: '🌟 顶级价值投资者直觉！巴菲特和段永平都把“波动当朋友”——当好生意因为市场恐慌而打折时，不是风险，而是难得的便宜筹码。' }
+      { label: '赶紧 60 万卖掉避险', feedback: '❌ 掉进了“筹码思维”陷阱！一家年赚 20 万的健康生意，60 万卖掉等于 3 年利润就把摇钱树送人了。你被“市场先生”的恐慌传染，忘了自己拥有的是实体生意。' },
+      { label: '无视他，照常经营收利润', feedback: '✅ 很稳的股东心态！段永平说“价格围绕价值上下波动”，只要咖啡馆的商业模式和老客没变，外面怎么报价都伤不到你一分钱。' },
+      { label: '问问他旁边同款好店卖不卖，想再买半家', feedback: '🌟 顶级价值投资者直觉！巴菲特和段永平都把“波动当朋友”——当好生意因为市场恐慌而打折时，不是风险，而是难得的便宜筹码。' }
     ]
   },
   {
     quote: '【情景二 · 狂热泡沫】今年全网突然爆火“咖啡概念”，一群不懂经营的土豪排着队敲你的门：“老板，我们不管你一年赚多少钱，我出 400 万（20年利润！）买下你这家店！”',
     options: [
-      { label: '这么火，再捂着等涨到 800 万', type: 'bad', feedback: '⚠️ 小心贪婪！一家稳赚 20 万的小店要靠自己赚回 400 万得花 20 年。如果指望下一个更傻的人出 800 万接盘，你就从“买公司”变成了“博傻”。' },
-      { label: '认真评估：400 万卖掉，这钱拿去存稳健资产或买更便宜的好生意', type: 'best', feedback: '🌟 清醒的股东视角！买股票就是买公司，当市场给出远超公司未来十几年现金流折现的疯狂高价时，礼貌地把店卖给“市场先生”是极理性的选择。' },
-      { label: '借钱加杠杆，按 400 万估值再盘下 3 家店', type: 'bad', feedback: '❌ 极度危险！在高估泡沫期加杠杆扩张，正是段永平“不为清单”最严厉警告的死法——一旦热潮退去，高息负债会直接让你出局。' }
+      { label: '这么火，再捂着等涨到 800 万', feedback: '⚠️ 小心贪婪！一家稳赚 20 万的小店要靠自己赚回 400 万得花 20 年。如果指望下一个更傻的人出 800 万接盘，你就从“买公司”变成了“博傻”。' },
+      { label: '认真评估：400 万卖掉，这钱拿去存稳健资产或买更便宜的好生意', feedback: '🌟 清醒的股东视角！买股票就是买公司，当市场给出远超公司未来十几年现金流折现的疯狂高价时，礼貌地把店卖给“市场先生”是极理性的选择。' },
+      { label: '借钱加杠杆，按 400 万估值再盘下 3 家店', feedback: '❌ 极度危险！在高估泡沫期加杠杆扩张，正是段永平“不为清单”最严厉警告的死法——一旦热潮退去，高息负债会直接让你出局。' }
     ]
   },
   {
     quote: '【情景三 · 短期利空】市政要在你店门口修地铁，封路半年。这半年你的客流预计会掉 40%，但半年后地铁口就在你店门口 50 米，未来十年的客流和口碑只会更强。此时有人嘲笑你：“生意不行了吧，75 万转让给我算了。”',
     options: [
-      { label: '受不了半年业绩下滑，75 万割肉卖掉', type: 'bad', feedback: '❌ 短视陷阱！你为了躲避 6 个月的短期波动，放弃了未来 10 年黄金地段的长期复利。' },
-      { label: '看长远，趁修路期打磨产品和会员体系，淡定持有', type: 'best', feedback: '🌟 正解！段永平说“想 10 年 20 年后”、“好公司不怕暂时萧条”。只要根基没坏，暂时的乌云反而是检验好生意和淘汰弱对手的时机。' },
-      { label: '每天站在门口焦虑地数路人，彻夜失眠', type: 'bad', feedback: '⚠️ 心态失衡了！就像每天盯着分时图看涨跌一样，焦虑不会让地铁修得更快，反而会让你在情绪崩溃时做出最差的决定。' }
+      { label: '受不了半年业绩下滑，75 万割肉卖掉', feedback: '❌ 短视陷阱！你为了躲避 6 个月的短期波动，放弃了未来 10 年黄金地段的长期复利。' },
+      { label: '看长远，趁修路期打磨产品和会员体系，淡定持有', feedback: '🌟 正解！段永平说“想 10 年 20 年后”、“好公司不怕暂时萧条”。只要根基没坏，暂时的乌云反而是检验好生意和淘汰弱对手的时机。' },
+      { label: '每天站在门口焦虑地数路人，彻夜失眠', feedback: '⚠️ 心态失衡了！就像每天盯着分时图看涨跌一样，焦虑不会让地铁修得更快，反而会让你在情绪崩溃时做出最差的决定。' }
     ]
   },
   {
     quote: '【情景四 · 文化变质】你把咖啡馆交给了新店长打理。半年后你发现：他为了把报表利润做高 30%，偷偷把优质咖啡豆换成了廉价劣质豆，还克扣员工工资。虽然这个季度利润暴涨，但老顾客开始默默不来了。',
     options: [
-      { label: '利润涨了 30%，好业绩！继续不管', type: 'bad', feedback: '❌ 只看短期数字、不看企业文化！劣质豆透支的是最核心的信任与复购，利润表滞后于真实口碑，等数字崩塌时已经晚了。' },
-      { label: '立刻干预整改；如果对方拒不改正，果断换人或退出', type: 'best', feedback: '🌟 抓住了灵魂！段永平反复强调看懂公司靠两点：商业模式 + 企业文化（本分）。一旦企业失去“本分”和用户导向，再好看的短期财报也要果断远离。' },
-      { label: '等明年利润真的跌了再说', type: 'bad', feedback: '⚠️ 太迟了！在真实商业世界里，定性判断（文化是否走偏）永远比定量财报更早发出预警。' }
+      { label: '利润涨了 30%，好业绩！继续不管', feedback: '❌ 只看短期数字、不看企业文化！劣质豆透支的是最核心的信任与复购，利润表滞后于真实口碑，等数字崩塌时已经晚了。' },
+      { label: '立刻干预整改；如果对方拒不改正，果断换人或退出', feedback: '🌟 抓住了灵魂！段永平反复强调看懂公司靠两点：商业模式 + 企业文化（本分）。一旦企业失去“本分”和用户导向，再好看的短期财报也要果断远离。' },
+      { label: '等明年利润真的跌了再说', feedback: '⚠️ 太迟了！在真实商业世界里，定性判断（文化是否走偏）永远比定量财报更早发出预警。' }
     ]
   }
 ];
@@ -513,21 +550,317 @@ function renderScenario() {
 
 function selectScenarioOption(idx) {
   const sc = cafeScenarios[currentScenarioIdx];
-  const buttons = document.querySelectorAll('#scOptions .choice-btn');
-  buttons.forEach((b, i) => b.classList.toggle('selected', i === idx));
-
+  document.querySelectorAll('#scOptions .choice-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
   const fbBox = document.getElementById('scFeedback');
   fbBox.textContent = sc.options[idx].feedback;
   fbBox.classList.add('show');
 }
 
 function moveScenario(delta) {
-  if (delta > 0 && currentScenarioIdx === cafeScenarios.length - 1) {
-    currentScenarioIdx = 0;
-  } else {
-    currentScenarioIdx = Math.max(0, Math.min(cafeScenarios.length - 1, currentScenarioIdx + delta));
-  }
+  currentScenarioIdx = (delta > 0 && currentScenarioIdx === cafeScenarios.length - 1)
+    ? 0
+    : Math.max(0, Math.min(cafeScenarios.length - 1, currentScenarioIdx + delta));
   renderScenario();
+}
+
+// ==================== 实验室 ④：能力圈边界判定演练（第三课） ====================
+const circleCases = [
+  {
+    quote: '【案例 1】你每天用微信联系家人和工作、用苹果全家桶办公，也能清晰说出它们靠什么收钱、为什么用户换不掉，且读过它们的年报现金流。',
+    options: [
+      { label: '圈内真懂（可深入研究）', feedback: '🌟 准确！既有长期一手用户体验，又能看清商业模式与现金流来源，这类标的正是你能力圈最扎实的核心区。' },
+      { label: '边缘半懂', feedback: '💡 其实这已经很接近核心圈了！只要再进一步核实它们的竞争格局和长期估值，就属于非常踏实的能力圈内标的。' },
+      { label: '圈外不懂', feedback: '🤔 别低估自己的一手商业体感！投资不是比谁能看懂火箭发动机，你每天真金白银在用的伟大产品，恰恰是普通人最容易建立能力圈的地方。' }
+    ]
+  },
+  {
+    quote: '【案例 2】短视频全网都在刷“室温超导 / 商业航天最新材料突破”，某个股连拉 5 个涨停，你看完 3 分钟科普视频觉得“听起来好厉害，未来空间无限大”。',
+    options: [
+      { label: '圈内真懂', feedback: '❌ 危险！这是最典型的“把科普视频当成能力圈”。你既无法判断技术路线真伪，也算不出它 5 年后能否赚到一分钱自由现金流。' },
+      { label: '边缘半懂', feedback: '⚠️ 甚至算不上边缘半懂——前沿硬科技如果连核心客户是谁、商业化周期多长都不清楚，老老实实归为“圈外”最安全。' },
+      { label: '圈外不懂（放进不为清单）', feedback: '🌟 满分清醒！巴菲特的“太难了”文件筐就是专门装这类标的的。别人靠风口赚的钱，不属于我们能力圈，眼红也不碰！' }
+    ]
+  },
+  {
+    quote: '【案例 3】你在储能/制造行业工作过好几年，一眼就能看出哪家公司重研发本分做事、哪家在打着科技名义搞金融骗局，但你还没系统看过同行上市公司的财报。',
+    options: [
+      { label: '圈内真懂', feedback: '💡 很接近了，但还差临门一脚！你拥有极宝贵的行业排雷直觉（定性），再补上对头部公司财报与周期的理解（定量），就能真正划进核心能力圈。' },
+      { label: '边缘半懂（极佳的拓展方向）', feedback: '🌟 极其精准的自我定位！你的职业经历给了你远超常人的“照妖镜”，先把不懂的财报环节学透，这里就是你最容易向外拓展能力圈的黄金地带。' },
+      { label: '圈外不懂', feedback: '💡 别妄自菲薄！你在一线攒下的商业洞察，比很多只看 K 线图的分析师值钱得多，它属于“半只脚已踏入”的潜力圈。' }
+    ]
+  },
+  {
+    quote: '【案例 4】朋友神秘兮兮告诉你某海外小盘医药公司“三期临床马上要过审了，过了就能翻三倍”，你既不懂医学分子机制，也不认识研发团队。',
+    options: [
+      { label: '圈内真懂', feedback: '❌ 绝对禁区！未盈利创新药的临床成败对非专业人士来说就是抛硬币，一旦失败股价一夜腰斩 80%。' },
+      { label: '边缘半懂', feedback: '❌ 靠“朋友内幕消息”做决策是最危险的幻觉——一旦暴跌，朋友自己都跑了，你根本不知道该割还是该拿。' },
+      { label: '圈外不懂（坚决不碰）', feedback: '🌟 守住底线！《投资至简》强调：能力圈第一原则就是严格限制自己在边界之内，不懂的千万不能碰。' }
+    ]
+  },
+  {
+    quote: '【案例 5】你非常喜欢喝某家连锁现制茶饮，但你发现满大街每隔 200 米就有一家同质化竞争对手在打 9.9 元价格战，你完全说不清 5 年后谁能活下来。',
+    options: [
+      { label: '圈内真懂', feedback: '⚠️ 小心！“喜欢喝”不等于“能看清 5 年后的赢家”。看不清长期格局的红海混战，本身就不在可判断现金流的能力圈内。' },
+      { label: '边缘半懂（可观察，暂不下注）', feedback: '🌟 非常理性！你熟悉产品体验，但看清了“目前竞争太惨烈、未来 5 年不确定性极高”——承认“现在看不清”，正是顶级能力圈边界感！' },
+      { label: '圈外不懂（归入“太难了”）', feedback: '✅ 同样是极佳选择！在格局未定的惨烈价格战里，旁观吃瓜、喝便宜奶茶是最快乐的，没必要拿本金去替他们买单。' }
+    ]
+  }
+];
+
+let currentCircleIdx = 0;
+
+function renderCircleCase() {
+  const box = document.getElementById('ccText');
+  if (!box) return;
+  const item = circleCases[currentCircleIdx];
+  document.getElementById('ccCounter').textContent = `案例 ${currentCircleIdx + 1} / ${circleCases.length}`;
+  box.textContent = item.quote;
+
+  const optBox = document.getElementById('ccOptions');
+  const fbBox = document.getElementById('ccFeedback');
+  fbBox.classList.remove('show');
+  fbBox.textContent = '';
+
+  optBox.innerHTML = item.options.map((opt, idx) => `
+    <button class="choice-btn" onclick="selectCircleOption(${idx})">${opt.label}</button>
+  `).join('');
+
+  document.getElementById('ccPrevBtn').disabled = currentCircleIdx === 0;
+  document.getElementById('ccNextBtn').textContent =
+    currentCircleIdx === circleCases.length - 1 ? '重新演练 ↺' : '下一案例 →';
+}
+
+function selectCircleOption(idx) {
+  const item = circleCases[currentCircleIdx];
+  document.querySelectorAll('#ccOptions .choice-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
+  const fbBox = document.getElementById('ccFeedback');
+  fbBox.textContent = item.options[idx].feedback;
+  fbBox.classList.add('show');
+}
+
+function moveCircleCase(delta) {
+  currentCircleIdx = (delta > 0 && currentCircleIdx === circleCases.length - 1)
+    ? 0
+    : Math.max(0, Math.min(circleCases.length - 1, currentCircleIdx + delta));
+  renderCircleCase();
+}
+
+// ==================== 实验室 ⑤：安全边际桥梁承重模拟器（第四课） ====================
+function renderMarginLab() {
+  const buyEl = document.getElementById('inBuyPrice');
+  if (!buyEl) return;
+  const intrinsic = 100;
+  const buyPrice = Number(buyEl.value);
+  const stormPct = Number(document.getElementById('inStorm').value);
+
+  document.getElementById('valBuyPrice').textContent = `${buyPrice} 亿`;
+  document.getElementById('valStorm').textContent = `-${stormPct}%`;
+
+  const mosPct = ((intrinsic - buyPrice) / intrinsic) * 100;
+  const normalRet = ((intrinsic - buyPrice) / buyPrice) * 100;
+  const stormValue = intrinsic * (1 - stormPct / 100);
+  const stormRet = ((stormValue - buyPrice) / buyPrice) * 100;
+
+  const mosEl = document.getElementById('outMosPct');
+  const mosLabel = document.getElementById('outMosLabel');
+  mosEl.textContent = `${mosPct >= 0 ? '' : ''}${mosPct.toFixed(0)}%`;
+  mosEl.className = mosPct >= 20 ? 'metric-value' : 'metric-value danger';
+  if (mosPct > 0) {
+    mosLabel.textContent = `相当于 ${(buyPrice / 10).toFixed(1)} 折买入`;
+  } else if (mosPct === 0) {
+    mosLabel.textContent = '平价买入（零安全垫）';
+  } else {
+    mosLabel.textContent = `溢价 ${Math.abs(mosPct).toFixed(0)}% 追高买入！`;
+  }
+
+  const normEl = document.getElementById('outNormalRet');
+  normEl.textContent = `${normalRet >= 0 ? '+' : ''}${normalRet.toFixed(1)}%`;
+  normEl.className = normalRet >= 0 ? 'metric-value' : 'metric-value danger';
+
+  const stormEl = document.getElementById('outStormRet');
+  const stormStatus = document.getElementById('outStormStatus');
+  stormEl.textContent = `${stormRet >= 0 ? '+' : ''}${stormRet.toFixed(1)}%`;
+  stormEl.className = stormRet >= 0 ? 'metric-value' : 'metric-value danger';
+  stormStatus.textContent = stormRet >= 0
+    ? `就算算错 ${stormPct}% 依然盈利！`
+    : `遭遇黑天鹅直接亏损 ${Math.abs(stormRet).toFixed(1)}%`;
+
+  // 桥梁承重视觉条
+  const fill = document.getElementById('bridgeFill');
+  const stateText = document.getElementById('bridgeStateText');
+  const insight = document.getElementById('bridgeInsight');
+
+  const safetyScore = Math.max(8, Math.min(100, Math.round((mosPct + 40) * 1.1)));
+  fill.style.width = `${safetyScore}%`;
+
+  if (mosPct >= 30) {
+    fill.style.background = 'var(--primary)';
+    stateText.style.color = 'var(--primary)';
+    stateText.textContent = '极度稳健 · 攻守兼备';
+    insight.textContent = `💡 就像建了一座承重 3 万磅的桥只过 1 万磅的车：即使你的估值看走眼了 ${stormPct}%，依然有极大概率全身而退甚至盈利！`;
+  } else if (mosPct >= 10) {
+    fill.style.background = 'var(--gold)';
+    stateText.style.color = 'var(--gold)';
+    stateText.textContent = '温和安全垫 · 容错有限';
+    insight.textContent = '💡 有一定折扣，但如果遇到较大黑天鹅或行业寒冬，仍可能出现阶段性浮亏，必须确保企业护城河极深。';
+  } else {
+    fill.style.background = 'var(--danger)';
+    stateText.style.color = 'var(--danger)';
+    stateText.textContent = '高危追高 · 毫无安全边际';
+    insight.textContent = '⚠️ 危险！正如巴菲特警告的：“如果买进优秀企业的价格过高，有可能抵消掉公司未来 10 年的发展成果。”一旦遭遇风浪，桥梁直接承压崩塌。';
+  }
+}
+
+// ==================== 实验室 ⑥：好生意五维护城河雷达（第五课） ====================
+const moatPresets = {
+  apple: [9, 10, 8, 10, 9],
+  danaher: [9, 9, 10, 9, 9],
+  faketech: [3, 2, 2, 2, 2],
+  custom: [6, 6, 6, 6, 6]
+};
+
+const moatLabels = ['定价权', '转换成本', '经常复购', '自由现金流', '企业文化'];
+
+function applyMoatPreset(key, btnEl) {
+  const vals = moatPresets[key];
+  if (!vals) return;
+  vals.forEach((v, i) => {
+    const input = document.getElementById(`mIn${i}`);
+    if (input) input.value = v;
+  });
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  renderMoatRadar();
+}
+
+function renderMoatRadar() {
+  const svg = document.getElementById('moatRadar');
+  if (!svg) return;
+
+  const scores = [0, 1, 2, 3, 4].map(i => {
+    const v = Number(document.getElementById(`mIn${i}`).value);
+    document.getElementById(`mVal${i}`).textContent = `${v} 分`;
+    return v;
+  });
+
+  const cx = 160, cy = 148, R = 96;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const cPrimary = isDark ? '#52B788' : '#1B4332';
+  const cGrid = isDark ? '#2A2A2A' : '#DED4C5';
+  const cText = isDark ? '#C8D1CC' : '#4A544E';
+
+  const pt = (index, ratio) => {
+    const angle = (-Math.PI / 2) + (index * 2 * Math.PI / 5);
+    return [cx + R * ratio * Math.cos(angle), cy + R * ratio * Math.sin(angle)];
+  };
+
+  const rings = [0.25, 0.5, 0.75, 1].map(r => {
+    const pts = [0, 1, 2, 3, 4].map(i => pt(i, r).map(n => n.toFixed(1)).join(',')).join(' ');
+    return `<polygon points="${pts}" fill="none" stroke="${cGrid}" stroke-width="1"/>`;
+  }).join('');
+
+  const axes = [0, 1, 2, 3, 4].map(i => {
+    const [x, y] = pt(i, 1);
+    const [lx, ly] = pt(i, 1.24);
+    return `
+      <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${cGrid}" stroke-width="1"/>
+      <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="${cText}">${moatLabels[i]}</text>
+    `;
+  }).join('');
+
+  const dataPts = scores.map((s, i) => pt(i, s / 10).map(n => n.toFixed(1)).join(',')).join(' ');
+  const dots = scores.map((s, i) => {
+    const [x, y] = pt(i, s / 10);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${cPrimary}"/>`;
+  }).join('');
+
+  svg.innerHTML = `
+    ${rings}
+    ${axes}
+    <polygon points="${dataPts}" fill="${cPrimary}" fill-opacity="0.26" stroke="${cPrimary}" stroke-width="2.5"/>
+    ${dots}
+  `;
+
+  const total = scores.reduce((a, b) => a + b, 0);
+  const verdictEl = document.getElementById('moatVerdict');
+  if (total >= 42) {
+    verdictEl.innerHTML = `<strong style="color:var(--primary);">总分 ${total}/50 · 罕见的宽护城河印钞机</strong><br/>护城河极宽且商业模式轻盈，时间是它的超级朋友，只需耐心等待合理的安全边际。`;
+  } else if (total >= 30) {
+    verdictEl.innerHTML = `<strong style="color:var(--gold);">总分 ${total}/50 · 具备一定优势的优质生意</strong><br/>有局部竞争壁垒，但需重点盯紧得分最低的短板，防止护城河被对手侵蚀。`;
+  } else {
+    verdictEl.innerHTML = `<strong style="color:var(--danger);">总分 ${total}/50 · 苦命生意 / 警惕伪护城河</strong><br/>缺乏真正的壁垒或企业文化存疑，长期竞争中极易被资本拉平回报，建议放进“不为清单”。`;
+  }
+}
+
+// ==================== 实验室 ⑦：芒格人类误判心理学测验（第六课） ====================
+const psyCases = [
+  {
+    quote: '【陷阱 1】你 100 元买的股票跌到了 50 元。此时你发现这家公司的基本面已经彻底恶化、核心管理层全跑光了。此时你心里冒出一个念头：“我现在卖就真亏了 50%，等它涨回 100 元回本我再卖！”',
+    options: [
+      { label: '死扛等回本再卖，绝不割肉', feedback: '❌ 掉进了【被剥夺超级反应倾向（损失厌恶）+ 沉没成本】双重陷阱！股票根本不知道你是多少钱买的。为了不想承认“账面亏损”，死抱一家烂公司往往会从亏 50% 变成亏 90%。' },
+      { label: '立刻忘掉买入价，问自己“如果现在手里是现金，我还会买它吗？”', feedback: '🌟 满分破局！这就是段永平“持有 = 买入”和芒格逆向思考的精髓：一旦公司变质，果断换到更好的资产，绝不和过去的成本价较劲。' }
+    ]
+  },
+  {
+    quote: '【陷阱 2】你本来对加密货币和某热门妖股一窍不通，但最近办公室同事、微信群友天天晒翻倍截图，连楼下保安都在讨论，你突然觉得“是不是就我一个人太保守错过了时代红利？”',
+    options: [
+      { label: '先买一点跟着上车，大家都买了应该错不了', feedback: '❌ 掉进了芒格极力警告的【社会认同倾向（从众）】！人类在困惑和焦虑时会自动模仿周围人，而市场里“连最不懂的人都在狂欢”的时刻，往往就是泡沫破裂的前夜。' },
+      { label: '拉响警报！越是人声鼎沸且我看不懂的地方，越要坚决远离', feedback: '🌟 极度清醒！记住芒格的话：别人狂热时你保持冷静，守住自己的能力圈，就能避开 90% 的群体踩踏灾难。' }
+    ]
+  },
+  {
+    quote: '【陷阱 3】你花了一周时间研究并重仓了一家心仪的公司。之后你刷手机时，看到夸它的文章就立刻点赞收藏觉得“真有深度”；看到质疑它财务造假或竞争恶化的文章，你第一反应是“这博主肯定踏空了在瞎黑”。',
+    options: [
+      { label: '坚定信念，屏蔽一切唱空噪音', feedback: '❌ 典型的【确认偏见（避免不一致性倾向）】！人一旦公开立场或投入真金白银，大脑就会自动过滤反面证据，直到暴雷才如梦初醒。' },
+      { label: '像达尔文一样，专门把最有逻辑的“看空报告”找来逐条核实', feedback: '🌟 顶级理性！芒格最推崇达尔文的习惯——“越是珍惜自己的观点，越要拼命寻找能推翻它的反面证据”。能经得起反方猛烈炮火的逻辑，才配得上你的真金白银。' }
+    ]
+  },
+  {
+    quote: '【陷阱 4】一个“权威专家”在高端酒会上告诉你：只要用 3 倍杠杆买某只“稳赚不赔”的明星股，明天就封盘不让进了（稀缺感），现场 50 个老板已经抢着签了合同（从众）。',
+    options: [
+      { label: '大咖背书 + 马上截止 + 大家都在抢，赶紧签！', feedback: '❌ 你刚刚目睹了芒格最著名的【Lollapalooza 效应】！权威影响 + 稀缺焦虑 + 社会认同 + 贪婪奖励四种心理倾向同向叠加，瞬间摧毁理性，这几乎是所有金融骗局的标配剧本。' },
+      { label: '凡是催着我“立刻决定、加杠杆、稳赚不赔”的，一律直接拉黑', feedback: '🌟 终极防错免疫！用逆向思考建立铁律：真正的好机会从不需要催你立刻签字，也不需要你借钱加杠杆。' }
+    ]
+  }
+];
+
+let currentPsyIdx = 0;
+
+function renderPsyCase() {
+  const box = document.getElementById('psyText');
+  if (!box) return;
+  const item = psyCases[currentPsyIdx];
+  document.getElementById('psyCounter').textContent = `陷阱 ${currentPsyIdx + 1} / ${psyCases.length}`;
+  box.textContent = item.quote;
+
+  const optBox = document.getElementById('psyOptions');
+  const fbBox = document.getElementById('psyFeedback');
+  fbBox.classList.remove('show');
+  fbBox.textContent = '';
+
+  optBox.style.gridTemplateColumns = '1fr 1fr';
+  optBox.innerHTML = item.options.map((opt, idx) => `
+    <button class="choice-btn" onclick="selectPsyOption(${idx})">${opt.label}</button>
+  `).join('');
+
+  document.getElementById('psyPrevBtn').disabled = currentPsyIdx === 0;
+  document.getElementById('psyNextBtn').textContent =
+    currentPsyIdx === psyCases.length - 1 ? '重新测验 ↺' : '下一题 →';
+}
+
+function selectPsyOption(idx) {
+  const item = psyCases[currentPsyIdx];
+  document.querySelectorAll('#psyOptions .choice-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
+  const fbBox = document.getElementById('psyFeedback');
+  fbBox.textContent = item.options[idx].feedback;
+  fbBox.classList.add('show');
+}
+
+function movePsyCase(delta) {
+  currentPsyIdx = (delta > 0 && currentPsyIdx === psyCases.length - 1)
+    ? 0
+    : Math.max(0, Math.min(psyCases.length - 1, currentPsyIdx + delta));
+  renderPsyCase();
 }
 
 // ==================== 初始化 ====================
@@ -536,9 +869,15 @@ document.addEventListener('DOMContentLoaded', () => {
   syncProgressUI();
   initNotes();
   renderMentorArchives();
+
+  // 初始化全部 7 个交互实验室
   renderCompoundLab();
   renderDrawdownLab();
   renderScenario();
+  renderCircleCase();
+  renderMarginLab();
+  renderMoatRadar();
+  renderPsyCase();
 
   ['inPrincipal', 'inRate', 'inYears', 'toggleShock'].forEach(id => {
     const el = document.getElementById(id);
@@ -548,4 +887,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const ddInput = document.getElementById('inDrawdown');
   if (ddInput) ddInput.addEventListener('input', renderDrawdownLab);
+
+  ['inBuyPrice', 'inStorm'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', renderMarginLab);
+  });
+
+  [0, 1, 2, 3, 4].forEach(i => {
+    const el = document.getElementById(`mIn${i}`);
+    if (el) el.addEventListener('input', renderMoatRadar);
+  });
 });

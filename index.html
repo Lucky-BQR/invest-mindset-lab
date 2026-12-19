@@ -14,14 +14,18 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">长期主义与底层投资认知修炼场 · v1.0</span>
+          <span class="brand-sub">长期主义与底层投资认知修炼场 · v2.0</span>
         </div>
       </div>
 
       <nav class="nav-links" aria-label="主导航">
-        <button class="nav-btn active" data-view="home" onclick="switchView('home')">认知路线图</button>
-        <button class="nav-btn" data-view="lesson1" onclick="switchView('lesson1')">第一课：复利与底线</button>
-        <button class="nav-btn" data-view="lesson2" onclick="switchView('lesson2')">第二课：买公司思维</button>
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">路线图</button>
+        <button class="nav-btn" data-view="lesson1" onclick="switchView('lesson1')">01 复利</button>
+        <button class="nav-btn" data-view="lesson2" onclick="switchView('lesson2')">02 买公司</button>
+        <button class="nav-btn" data-view="lesson3" onclick="switchView('lesson3')">03 能力圈</button>
+        <button class="nav-btn" data-view="lesson4" onclick="switchView('lesson4')">04 安全边际</button>
+        <button class="nav-btn" data-view="lesson5" onclick="switchView('lesson5')">05 护城河</button>
+        <button class="nav-btn" data-view="lesson6" onclick="switchView('lesson6')">06 人性弱点</button>
         <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记与书单</button>
       </nav>
 
@@ -96,66 +100,66 @@
         </article>
 
         <!-- Lesson 3 -->
-        <article class="course-card upcoming">
+        <article class="course-card available" onclick="switchView('lesson3')">
           <div>
             <div class="course-top">
               <span class="course-num">LESSON 03</span>
-              <span class="badge badge-soon">v1.1 即将迭代</span>
+              <span class="badge badge-live" id="badge-lesson3">已上线 · 可精读</span>
             </div>
             <h3>能力圈与“不懂不做”</h3>
-            <p>承认无知不是懦弱，而是强者的边界。学习如何画出自己的能力圈、建立“不为清单（Stop Doing List）”。</p>
+            <p>承认无知不是懦弱，而是强者的边界。亲手测绘自己的能力圈边界，学会用“能否判断未来 5~10 年现金流”检验真懂与假懂。</p>
           </div>
           <div class="course-meta">
-            <span>取材：《大道》《投资至简》</span>
-            <span>待解锁</span>
+            <span>取材：《投资至简》《大道》</span>
+            <strong>进入学习 →</strong>
           </div>
         </article>
 
         <!-- Lesson 4 -->
-        <article class="course-card upcoming">
+        <article class="course-card available" onclick="switchView('lesson4')">
           <div>
             <div class="course-top">
               <span class="course-num">LESSON 04</span>
-              <span class="badge badge-soon">v1.2 即将迭代</span>
+              <span class="badge badge-live" id="badge-lesson4">已上线 · 可精读</span>
             </div>
             <h3>市场先生与安全边际</h3>
-            <p>为什么好公司也会暴跌？学会把喜怒无常的“市场先生”当成你的仆人而不是老师，为每一次判断留足安全垫。</p>
+            <p>盯住“市场先生”的皮夹子而不是他的脑瓜子。用桥梁承重模拟器亲手体验：为什么足够的安全边际既能抗风险又能赚大钱。</p>
           </div>
           <div class="course-meta">
             <span>取材：《穿过迷雾》《投资至简》</span>
-            <span>待解锁</span>
+            <strong>进入学习 →</strong>
           </div>
         </article>
 
         <!-- Lesson 5 -->
-        <article class="course-card upcoming">
+        <article class="course-card available" onclick="switchView('lesson5')">
           <div>
             <div class="course-top">
               <span class="course-num">LESSON 05</span>
-              <span class="badge badge-soon">v1.3 即将迭代</span>
+              <span class="badge badge-live" id="badge-lesson5">已上线 · 可精读</span>
             </div>
             <h3>好生意的标准与护城河</h3>
-            <p>什么生意能长青十年？拆解商业模式、经常性收入、自由现金流与“本分”的企业文化。</p>
+            <p>什么生意能长青十年？用五维护城河雷达给身边的企业做一次体检，拆解经济特许权、自由现金流与“加宽护城河”。</p>
           </div>
           <div class="course-meta">
-            <span>取材：《大道》《复利的智慧》</span>
-            <span>待解锁</span>
+            <span>取材：《投资至简》《穿过迷雾》《大道》</span>
+            <strong>进入学习 →</strong>
           </div>
         </article>
 
         <!-- Lesson 6 -->
-        <article class="course-card upcoming">
+        <article class="course-card available" onclick="switchView('lesson6')">
           <div>
             <div class="course-top">
               <span class="course-num">LESSON 06</span>
-              <span class="badge badge-soon">v1.4 即将迭代</span>
+              <span class="badge badge-live" id="badge-lesson6">已上线 · 可精读</span>
             </div>
             <h3>逆向思考与人性弱点</h3>
-            <p>走进查理·芒格的“人类误判心理学”实验室：识破从众、确认偏误、沉没成本与过度自信。</p>
+            <p>走进查理·芒格的“人类误判心理学”实验室：识破被剥夺超级反应、社会认同与确认偏见，学会“反过来想，总是反过来想”。</p>
           </div>
           <div class="course-meta">
             <span>取材：《穷查理宝典》</span>
-            <span>待解锁</span>
+            <strong>进入学习 →</strong>
           </div>
         </article>
       </div>
@@ -171,16 +175,16 @@
         </div>
         <ul class="changelog-list">
           <li>
-            <span class="ver-tag">v1.0</span>
-            <span>搭建认知成长总蓝图；精读《复利的智慧》《大道》，上线第 1、2 课图文讲解 + 3 个交互实验室 + 本地笔记系统。</span>
+            <span class="ver-tag">v2.0</span>
+            <span>六大投资认知基石全部解锁！新增第 3~6 课定制插画、4 个交互实验室（能力圈/安全边际/护城河雷达/芒格心理陷阱），并归档第一、二课导师复盘档案。</span>
           </li>
           <li>
             <span class="ver-tag">v1.1</span>
-            <span>计划精读《投资至简》与《大道》能力圈章节，上线第 3 课「能力圈与不为清单」及自测工具。</span>
+            <span>上线默认纯黑护眼模式（OLED Pure Black）与一键浅/深切换；新增「导师复盘档案库」永久沉淀个人认知演化史。</span>
           </li>
           <li>
-            <span class="ver-tag">v1.2+</span>
-            <span>逐步融入《穷查理宝典》《穿过迷雾》《货币未来》及你的个人复盘案例库。</span>
+            <span class="ver-tag">v1.0</span>
+            <span>搭建认知成长总蓝图；精读《复利的智慧》《大道》，上线第 1、2 课图文讲解 + 3 个交互实验室 + 本地笔记系统。</span>
           </li>
         </ul>
       </div>
@@ -405,6 +409,9 @@
             </div>
           </div>
         </div>
+
+        <!-- 第一课导师复盘档案（自动渲染） -->
+        <div id="mentor-archive-lesson1"></div>
       </div>
     </section>
 
@@ -561,13 +568,658 @@
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button class="btn btn-gold" onclick="copyNote('lesson2')">复制笔记去和 AI 讨论</button>
               <button class="btn btn-primary" id="doneBtn-lesson2" onclick="toggleLessonDone('lesson2')">✓ 打卡完成第二课</button>
-              <button class="btn btn-secondary" onclick="switchView('notes')">查看笔记与书单 →</button>
+              <button class="btn btn-secondary" onclick="switchView('lesson3')">继续第三课 →</button>
             </div>
           </div>
         </div>
 
         <!-- 第二课导师复盘档案（自动渲染） -->
         <div id="mentor-archive-lesson2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 4：第三课 能力圈与“不懂不做” ==================== -->
+    <section id="view-lesson3" class="view">
+      <div class="lesson-wrapper">
+        <div class="lesson-header">
+          <button class="back-link" onclick="switchView('home')">← 返回认知路线图</button>
+          <div class="eyebrow">LESSON 03 · 取材自《投资至简》《大道：段永平投资问答录》</div>
+          <h1 class="lesson-title">能力圈与“不懂不做”</h1>
+          <p class="lesson-lead">
+            投资里最贵的学费，往往不是因为“懂得太少”，而是因为<strong>“以为自己懂了”</strong>。巴菲特说，能力圈有多大并不重要，<strong>清楚地知道边界在哪里</strong>才最重要。
+          </p>
+          <div class="lesson-banner">
+            <img src="assets/lesson3-circle.jpg" alt="能力圈边界与迷雾概念插画" />
+          </div>
+          <p class="img-caption">图解隐喻：灯塔照亮的石墙庭院是你的确定性边界；墙外迷雾再大、海浪再热闹，也不轻易踏出一步。</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 01 · 直觉故事</div>
+          <h2>为什么“高智商的跨界者”反而在市场里亏得最惨？</h2>
+          <p>
+            想象一位顶尖的心脏外科医生，在手术台上是绝对的权威。但他听说最近“量子计算概念”暴涨，凭着自己极高的智商，看了两篇研报就觉得“逻辑挺通顺”，把十年积蓄重仓投了进去。
+          </p>
+          <p>
+            结果半年后行业技术路线突变、股价腰斩，他完全无法判断这家公司到底是被错杀还是彻底完蛋。<strong>在投资世界里，没有难度系数分</strong>——做对一道你完全懂的“小学应用题”，和做对一道极复杂的“高数压轴题”，赚到的钱一模一样；但做错后者，代价却是毁灭性的。
+          </p>
+          <div class="highlight-box">
+            <strong>核心标准：</strong>《投资至简》把“懂”定义得极其犀利——所谓能力圈，不是背出一家公司有几个工厂，而是<strong>“你能否以较大把握，大致判断它未来 5~10 年的经济特征和自由现金流”</strong>。判断不了，就老老实实放进“太难了”的筐里。
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 02 · 图文拆解与交互实验室</div>
+          <h2>画清自己的三层认知边界</h2>
+
+          <div class="infographic">
+            <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="能力圈三层边界图">
+              <rect class="svg-card-primary" x="14" y="18" width="230" height="154" rx="14" stroke-width="1.6"/>
+              <text class="svg-text-primary" x="129" y="52" text-anchor="middle" font-size="13" font-weight="700">核心区 · 圈内真懂</text>
+              <text class="svg-text-primary" x="129" y="82" text-anchor="middle" font-size="18" font-weight="700">敢重仓、能拿十年</text>
+              <text class="svg-text-muted" x="129" y="114" text-anchor="middle" font-size="12.5">看清商业模式与企业文化</text>
+              <text class="svg-text-muted" x="129" y="136" text-anchor="middle" font-size="12.5">大跌时能独立判断真假利空</text>
+
+              <rect class="svg-card-gold" x="265" y="18" width="230" height="154" rx="14" stroke-width="1.6"/>
+              <text class="svg-text-gold" x="380" y="52" text-anchor="middle" font-size="13" font-weight="700">危险区 · 边缘半懂</text>
+              <text class="svg-text-gold" x="380" y="82" text-anchor="middle" font-size="18" font-weight="700">只学习、绝不重仓</text>
+              <text class="svg-text-muted" x="380" y="114" text-anchor="middle" font-size="12.5">听过名字、看过几篇热门文章</text>
+              <text class="svg-text-muted" x="380" y="136" text-anchor="middle" font-size="12.5">最容易产生“我懂了”的错觉</text>
+
+              <rect class="svg-card-danger" x="516" y="18" width="230" height="154" rx="14" stroke-width="1.6"/>
+              <text class="svg-text-danger" x="631" y="52" text-anchor="middle" font-size="13" font-weight="700">禁区 · 圈外不懂</text>
+              <text class="svg-text-danger" x="631" y="82" text-anchor="middle" font-size="18" font-weight="700">坚决放进“不为清单”</text>
+              <text class="svg-text-muted" x="631" y="114" text-anchor="middle" font-size="12.5">看不懂怎么赚钱、看不清 5 年后</text>
+              <text class="svg-text-muted" x="631" y="136" text-anchor="middle" font-size="12.5">别人赚再多也绝不眼红跟风</text>
+            </svg>
+          </div>
+
+          <!-- 交互实验室 ④：个人能力圈边界判定演练 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ④：「能力圈边界」真假懂判定演练</div>
+              <span class="lab-tag">5 个高频认知陷阱</span>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-muted); margin-bottom: 16px;">
+              面对以下 5 个常见商业/投资机会，请诚实判断它属于你的哪一层边界，看看导师的检验标准：
+            </p>
+            <div class="scenario-card">
+              <div class="scenario-progress">
+                <span id="ccCounter">案例 1 / 5</span>
+                <span style="color: var(--primary); font-weight: 600;">检验标准：能否大致看清未来 5~10 年</span>
+              </div>
+              <div class="scenario-quote" id="ccText"></div>
+              <div class="scenario-options" id="ccOptions"></div>
+              <div class="scenario-feedback" id="ccFeedback"></div>
+              <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+                <button class="btn btn-secondary" id="ccPrevBtn" onclick="moveCircleCase(-1)" style="padding: 8px 14px; font-size: 13px;">上一案例</button>
+                <button class="btn btn-primary" id="ccNextBtn" onclick="moveCircleCase(1)" style="padding: 8px 14px; font-size: 13px;">下一案例 →</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 28px;">经典原著金句摘录</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <div class="quote-text">所谓“能力圈”，就是我们能够判断现金流折现的范围。一个人的能力圈的大小不重要，知道能力圈的边界在哪里最重要。能力圈的第一原则就是，严格限制自己在边界之内，不懂的千万不能碰。</div>
+              <div class="quote-source">
+                <span>—— 静逸投资</span>
+                <span>出自《投资至简》· 第一章 / 第二章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">我投资中的不为清单（Stop Doing List）很简单，就是不懂不碰。懂主要集中在两个方面：商业模式和企业文化。</div>
+              <div class="quote-source">
+                <span>—— 段永平（2020-10-10）</span>
+                <span>出自《大道：段永平投资问答录》· 第一章</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 03 · 正反案例对照</div>
+          <h2>守住边界 vs 盲目跨界</h2>
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>✅ 敬畏能力圈（一生只需打好几个孔）</h4>
+              <ul>
+                <li><strong>承认无知是力量</strong>：巴菲特桌面常年放着一个“太难了（Too Hard）”文件筐，99% 的公司直接扔进去。</li>
+                <li><strong>少即是多</strong>：人生不需要看懂 500 家公司，真正深透看懂 3~5 家好公司就足够实现财务自由。</li>
+                <li><strong>慢慢拓展边界</strong>：把看不懂的行业先当知识学，绝不用真金白银去“边亏边学”。</li>
+              </ul>
+            </div>
+            <div class="compare-card bad">
+              <h4>❌ 伪能力圈错觉</h4>
+              <ul>
+                <li><strong>把“听说过”当成“懂”</strong>：看了几条短视频、听朋友吹了一句，就觉得掌握了行业机密。</li>
+                <li><strong>害怕错过（FOMO）</strong>：看到不懂的板块暴涨就心里发痒，生怕自己落后于时代，结果高位接盘。</li>
+                <li><strong>把专业跨界当万能</strong>：在自己本职领域很优秀，就误以为能轻松看懂陌生金融衍生品或陌生赛道。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 04 · 认知内化与复盘</div>
+          <h2>动手画出你的第一版“能力圈地图”</h2>
+          <div class="question-list">
+            <div class="question-item"><strong>思考 1：</strong>结合你的工作经历和日常生活，目前有哪 <strong>1~2 个行业或商业领域</strong>，你比大街上 80% 的普通人更有真实体感和判断力？</div>
+            <div class="question-item"><strong>思考 2：</strong>最近一年里，有没有哪个特别火的概念或赚钱机会，让你心里痒痒的，但冷静下来其实你完全说不清它怎么赚钱？</div>
+            <div class="question-item"><strong>思考 3：</strong>如果未来 3 年你想把自己的能力圈往外稳稳拓展一圈，你最想深耕研究哪一个看得见、摸得着的行业？</div>
+          </div>
+          <textarea id="note-lesson3" class="note-area" placeholder="写下你的能力圈边界思考（自动保存，写完一键复制发给我，我们一起复盘并归档）..."></textarea>
+          <div class="lesson-footer-actions">
+            <span class="save-hint" id="saveHint-lesson3">笔记会自动保存在本机</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-gold" onclick="copyNote('lesson3')">复制笔记去和 AI 讨论</button>
+              <button class="btn btn-primary" id="doneBtn-lesson3" onclick="toggleLessonDone('lesson3')">✓ 打卡完成第三课</button>
+              <button class="btn btn-secondary" onclick="switchView('lesson4')">继续第四课 →</button>
+            </div>
+          </div>
+        </div>
+        <div id="mentor-archive-lesson3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 5：第四课 市场先生与安全边际 ==================== -->
+    <section id="view-lesson4" class="view">
+      <div class="lesson-wrapper">
+        <div class="lesson-header">
+          <button class="back-link" onclick="switchView('home')">← 返回认知路线图</button>
+          <div class="eyebrow">LESSON 04 · 取材自《穿过迷雾：巴菲特投资与经营思想之我见》《投资至简》</div>
+          <h1 class="lesson-title">市场先生与安全边际</h1>
+          <p class="lesson-lead">
+            看懂一家好公司只是前半场；后半场最考验定力的，是如何和喜怒无常的<strong>“市场先生”</strong>打交道，并在出价时给自己留足<strong>“就算算错了也不会受重伤”</strong>的安全垫。
+          </p>
+          <div class="lesson-banner">
+            <img src="assets/lesson4-margin.jpg" alt="安全边际石桥承重概念插画" />
+          </div>
+          <p class="img-caption">图解隐喻：设计一座能承重 3 万磅的坚固石桥，却只让 1 万磅的马车从容驶过——多出来的 2 万磅，就是安全边际。</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 01 · 直觉故事</div>
+          <h2>建造一座 3 万磅的桥，只开 1 万磅的车</h2>
+          <p>
+            格雷厄姆和巴菲特最喜欢用造桥来打比方：工程师在设计桥梁时，如果预计通行卡车最重 1 万磅，他绝不会按“刚好承重 10,050 磅”去造桥，而是按 <strong>3 万磅</strong>的标准去建。
+          </p>
+          <p>
+            为什么？因为未来充满了不可预测的狂风、老化、极端天气和计算误差。投资也是一样——<strong>哪怕你把一家公司研究得再透，未来依然可能遇到黑天鹅、行业寒冬或自己的估算失误。</strong>
+          </p>
+          <div class="highlight-box">
+            <strong>一箭双雕的魔法：</strong>《投资至简》点出了安全边际的两重威力——价值 100 万的生意用 60 万买下，<strong>往坏里看</strong>，就算以后缩水 30% 你依然没亏；<strong>往好里看</strong>，等市场恢复理性，你还能额外赚到一大笔估值修复的丰厚回报！
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 02 · 图文拆解与交互实验室</div>
+          <h2>盯住市场先生的皮夹子，而不是他的脑瓜子</h2>
+
+          <div class="infographic">
+            <svg viewBox="0 0 760 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="安全边际双曲线概念图">
+              <rect class="svg-card" x="14" y="16" width="732" height="152" rx="14" stroke-width="1.5"/>
+              <line x1="60" y1="126" x2="700" y2="52" stroke="var(--primary)" stroke-width="3" stroke-dasharray="8 5"/>
+              <text class="svg-text-primary" x="565" y="46" font-size="13" font-weight="700">企业内在价值（稳步上升）</text>
+
+              <path d="M 60 112 Q 160 40, 260 118 T 460 128 T 660 36" fill="none" stroke="var(--gold)" stroke-width="3"/>
+              <text class="svg-text-gold" x="130" y="64" font-size="12.5" font-weight="700">狂热高估区（危险·别追高）</text>
+              <circle cx="445" cy="128" r="7" fill="var(--primary)"/>
+              <text class="svg-text-primary" x="355" y="154" font-size="13" font-weight="700">★ 恐惧打折区（巨大安全边际·击球甜点）</text>
+            </svg>
+          </div>
+
+          <!-- 交互实验室 ⑤：安全边际桥梁承重与黑天鹅模拟器 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ⑤：「安全边际」承重与黑天鹅模拟器</div>
+              <span class="lab-tag">拖动出价测试容错力</span>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-muted); margin-bottom: 16px;">
+              假设你认真估算一家好公司的内在价值是 <strong>100 亿元</strong>。试着拖动你的“买入价格”，再看看一旦遭遇“黑天鹅（实际价值比你想的缩水 30%，只剩 70 亿）”时你的最终结局：
+            </p>
+
+            <div class="controls-grid" style="grid-template-columns: 1fr 1fr;">
+              <div class="control-item">
+                <div class="control-top"><span>你的买入价格（市场报价）</span><span class="control-val" id="valBuyPrice">60 亿</span></div>
+                <input type="range" id="inBuyPrice" min="40" max="140" step="5" value="60" />
+              </div>
+              <div class="control-item">
+                <div class="control-top"><span>黑天鹅冲击（估算误差/业绩缩水）</span><span class="control-val" style="color: var(--danger);" id="valStorm">-30%</span></div>
+                <input type="range" id="inStorm" min="0" max="50" step="5" value="30" />
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-card">
+                <div class="metric-label">你的安全边际折扣</div>
+                <div class="metric-value" id="outMosPct">40%</div>
+                <div class="metric-sub" id="outMosLabel">6 折买入好生意</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">正常回归内在价值（100亿）收益</div>
+                <div class="metric-value" id="outNormalRet">+66.7%</div>
+                <div class="metric-sub">估值修复空间</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">遭遇黑天鹅后的真实盈亏</div>
+                <div class="metric-value" id="outStormRet">+16.7%</div>
+                <div class="metric-sub" id="outStormStatus">就算算错 30% 依然赚钱！</div>
+              </div>
+            </div>
+
+            <div class="bridge-visual">
+              <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-muted);">
+                <span>桥梁安全余量状态</span>
+                <strong id="bridgeStateText" style="color: var(--primary);">极度稳健 · 攻守兼备</strong>
+              </div>
+              <div class="bridge-meter">
+                <div class="bridge-fill" id="bridgeFill" style="width: 80%; background: var(--primary);"></div>
+              </div>
+              <p id="bridgeInsight" style="font-size: 13.5px; color: var(--text-muted); margin-top: 8px;"></p>
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 28px;">经典原著金句摘录</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <div class="quote-text">市场先生只是你的侍从，绝不是你的引路人。你要利用的是他口袋里的皮夹子，而不是他的脑瓜子。你可以选择利用他或者不理他，但千万不要被他愚蠢的想法所吸引，否则你的下场会很惨。</div>
+              <div class="quote-source">
+                <span>—— 沃伦·巴菲特（1987 年致股东信）</span>
+                <span>出自《穿过迷雾：巴菲特投资与经营思想之我见》· 第二章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">对投资人来说，如果买进一家优秀企业的价格过高，那么有可能抵消掉公司未来 10 年的发展成果。</div>
+              <div class="quote-source">
+                <span>—— 沃伦·巴菲特（1982 年致股东信）</span>
+                <span>出自《穿过迷雾：巴菲特投资与经营思想之我见》· 第一章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">预留一些空间，哪怕事情不如预期，也不至于损失那么大。所以，安全边际既是控制风险的办法，也是提高收益的办法。</div>
+              <div class="quote-source">
+                <span>—— 静逸投资</span>
+                <span>出自《投资至简》· 第一章</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 03 · 正反案例对照</div>
+          <h2>真正的安全边际 vs “低价烂公司”陷阱</h2>
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>✅ 真正的安全边际（好生意 + 好价格）</h4>
+              <ul>
+                <li><strong>先看质量、再看价格</strong>：给一家不断成长的伟大公司打折买入，时间会帮你把安全垫越垫越厚。</li>
+                <li><strong>宁愿错过、绝不追高</strong>：市场狂热到 130 亿时礼貌说“谢谢，太贵了”，耐心等下一个击球好球。</li>
+                <li><strong>承认自己会算错</strong>：永远不靠精确到小数点后两位的公式，而是靠肉眼可见的巨大折扣保护自己。</li>
+              </ul>
+            </div>
+            <div class="compare-card bad">
+              <h4>❌ 常见的“便宜陷阱”（估值陷阱）</h4>
+              <ul>
+                <li><strong>只看低市盈率/股价跌得多</strong>：一家正在被时代淘汰的烂公司，从 100 跌到 30 看似打了 3 折，但它的内在价值可能正在归零。</li>
+                <li><strong>好公司无脑买在泡沫顶</strong>：在全网狂欢、市盈率 100 倍时冲进去，结果公司辛苦赚 10 年钱都在帮你解套。</li>
+                <li><strong>把市场报价当真理</strong>：跌了就怀疑人生，涨了就觉得自己看对了，完全被市场先生牵着走。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 04 · 认知内化与复盘</div>
+          <h2>把“安全边际”带进你的决策与生活</h2>
+          <div class="question-list">
+            <div class="question-item"><strong>思考 1：</strong>除了买股票，你在日常生活、职业选择或财务规划中，有没有哪些事也是必须提前留出“安全边际”（冗余）的？</div>
+            <div class="question-item"><strong>思考 2：</strong>巴菲特说“买得太贵可能抵消掉好公司未来 10 年的努力”。如果你极度喜欢一家公司，但它现在贵得离谱，你会怎么管住自己的手？</div>
+            <div class="question-item"><strong>思考 3：</strong>为什么人们总是容易在“市场先生情绪最狂热”的时候买，在“他最沮丧打折”的时候反而害怕不敢买？</div>
+          </div>
+          <textarea id="note-lesson4" class="note-area" placeholder="写下你对市场先生与安全边际的理解（自动保存，写完一键复制发给我深度复盘）..."></textarea>
+          <div class="lesson-footer-actions">
+            <span class="save-hint" id="saveHint-lesson4">笔记会自动保存在本机</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-gold" onclick="copyNote('lesson4')">复制笔记去和 AI 讨论</button>
+              <button class="btn btn-primary" id="doneBtn-lesson4" onclick="toggleLessonDone('lesson4')">✓ 打卡完成第四课</button>
+              <button class="btn btn-secondary" onclick="switchView('lesson5')">继续第五课 →</button>
+            </div>
+          </div>
+        </div>
+        <div id="mentor-archive-lesson4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 6：第五课 好生意的标准与护城河 ==================== -->
+    <section id="view-lesson5" class="view">
+      <div class="lesson-wrapper">
+        <div class="lesson-header">
+          <button class="back-link" onclick="switchView('home')">← 返回认知路线图</button>
+          <div class="eyebrow">LESSON 05 · 取材自《投资至简》《穿过迷雾》《复利的智慧》《大道》</div>
+          <h1 class="lesson-title">好生意的标准与护城河</h1>
+          <p class="lesson-lead">
+            商业世界是最残酷的修罗场：只要哪个行业赚大钱，无数资本和对手就会立刻蜂拥而入把利润打到地板。唯有拥有<strong>宽阔护城河</strong>的企业，才能让时间成为自己的朋友。
+          </p>
+          <div class="lesson-banner">
+            <img src="assets/lesson5-moat.jpg" alt="经济护城河与城堡概念插画" />
+          </div>
+          <p class="img-caption">图解隐喻：好生意像一座被宽阔护城河环绕的城堡——竞争对手看得见里面的宝藏，却怎么也游不过去。</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 01 · 直觉故事</div>
+          <h2>为什么有的生意“越做越轻松”，有的生意“越做越苦命”？</h2>
+          <p>
+            对比两家同样赚 1 亿元利润的公司：<strong>A 公司</strong>是重资产制造厂，为了明年不被淘汰，它必须把刚赚到的 9000 万全部拿去买新机器、盖新厂房，股东手里一分真金白银也留不下；<strong>B 公司</strong>掌握着医疗耗材配方或强大软件生态，70%~80% 的收入是客户每年自动续费的“经常性收入”，赚来的 1 亿元里，有 8500 万是可以直接分给股东的<strong>自由现金流</strong>。
+          </p>
+          <div class="highlight-box">
+            <strong>看透护城河的一句大白话：</strong>《投资至简》说得最透彻——<em>“我能做的生意你做不了，我能赚的钱你赚不到；即使你知道我是怎么做的，你在相当长时间内也无能为力。”</em>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 02 · 图文拆解与交互实验室</div>
+          <h2>护城河的四大来源 & 五维体检雷达</h2>
+
+          <div class="infographic">
+            <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="护城河四大来源图">
+              <rect class="svg-card" x="10" y="16" width="174" height="136" rx="12" stroke-width="1.5"/>
+              <text class="svg-text-gold" x="97" y="48" text-anchor="middle" font-size="12" font-weight="700">来源 01</text>
+              <text class="svg-text-primary" x="97" y="76" text-anchor="middle" font-size="16" font-weight="700">无形资产/品牌</text>
+              <text class="svg-text-muted" x="97" y="106" text-anchor="middle" font-size="12">独占特许权、强心智</text>
+              <text class="svg-text-muted" x="97" y="126" text-anchor="middle" font-size="12">消费者愿付高溢价</text>
+
+              <rect class="svg-card" x="198" y="16" width="174" height="136" rx="12" stroke-width="1.5"/>
+              <text class="svg-text-gold" x="285" y="48" text-anchor="middle" font-size="12" font-weight="700">来源 02</text>
+              <text class="svg-text-primary" x="285" y="76" text-anchor="middle" font-size="16" font-weight="700">高转换成本</text>
+              <text class="svg-text-muted" x="285" y="106" text-anchor="middle" font-size="12">生态绑定、数据沉淀</text>
+              <text class="svg-text-muted" x="285" y="126" text-anchor="middle" font-size="12">换掉它极其痛苦</text>
+
+              <rect class="svg-card" x="386" y="16" width="174" height="136" rx="12" stroke-width="1.5"/>
+              <text class="svg-text-gold" x="473" y="48" text-anchor="middle" font-size="12" font-weight="700">来源 03</text>
+              <text class="svg-text-primary" x="473" y="76" text-anchor="middle" font-size="16" font-weight="700">网络效应</text>
+              <text class="svg-text-muted" x="473" y="106" text-anchor="middle" font-size="12">用的人越多越值钱</text>
+              <text class="svg-text-muted" x="473" y="126" text-anchor="middle" font-size="12">形成强者恒强飞轮</text>
+
+              <rect class="svg-card" x="574" y="16" width="176" height="136" rx="12" stroke-width="1.5"/>
+              <text class="svg-text-gold" x="662" y="48" text-anchor="middle" font-size="12" font-weight="700">来源 04</text>
+              <text class="svg-text-primary" x="662" y="76" text-anchor="middle" font-size="16" font-weight="700">结构性低成本</text>
+              <text class="svg-text-muted" x="662" y="106" text-anchor="middle" font-size="12">规模与工艺压倒对手</text>
+              <text class="svg-text-muted" x="662" y="126" text-anchor="middle" font-size="12">卖同样价仍赚大钱</text>
+            </svg>
+          </div>
+
+          <!-- 交互实验室 ⑥：好生意五维护城河雷达体检器 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ⑥：「好生意」五维护城河雷达体检器</div>
+              <span class="lab-tag">给任意企业做商业体检</span>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-muted); margin-bottom: 12px;">
+              点击下方经典商业样本一键对比，或者自由拖动 5 个滑块，为你心里想研究的那家公司画出专属护城河雷达图：
+            </p>
+
+            <div class="preset-row">
+              <button class="preset-btn active" onclick="applyMoatPreset('apple', this)">🍎 顶级生态型（如苹果）</button>
+              <button class="preset-btn" onclick="applyMoatPreset('danaher', this)">🧬 耗材复购型（如丹纳赫）</button>
+              <button class="preset-btn" onclick="applyMoatPreset('faketech', this)">⚠️ 伪科技讲故事型</button>
+              <button class="preset-btn" onclick="applyMoatPreset('custom', this)">✏️ 自定义我的观察对象</button>
+            </div>
+
+            <div class="radar-layout">
+              <div class="radar-controls">
+                <div class="control-item">
+                  <div class="control-top"><span>1. 产品不可替代性与定价权</span><span class="control-val" id="mVal0">9 分</span></div>
+                  <input type="range" id="mIn0" min="1" max="10" value="9" />
+                </div>
+                <div class="control-item">
+                  <div class="control-top"><span>2. 用户转换成本 / 生态粘性</span><span class="control-val" id="mVal1">10 分</span></div>
+                  <input type="range" id="mIn1" min="1" max="10" value="10" />
+                </div>
+                <div class="control-item">
+                  <div class="control-top"><span>3. 经常性复购（70%+ 最佳）</span><span class="control-val" id="mVal2">8 分</span></div>
+                  <input type="range" id="mIn2" min="1" max="10" value="8" />
+                </div>
+                <div class="control-item">
+                  <div class="control-top"><span>4. 自由现金流充沛度（不烧钱）</span><span class="control-val" id="mVal3">10 分</span></div>
+                  <input type="range" id="mIn3" min="1" max="10" value="10" />
+                </div>
+                <div class="control-item">
+                  <div class="control-top"><span>5. 企业文化本分与管理稳定</span><span class="control-val" id="mVal4">9 分</span></div>
+                  <input type="range" id="mIn4" min="1" max="10" value="9" />
+                </div>
+              </div>
+
+              <div class="radar-stage">
+                <svg id="moatRadar" viewBox="0 0 320 290"></svg>
+                <div class="radar-verdict" id="moatVerdict"></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 28px;">经典原著金句摘录</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <div class="quote-text">护城河就是一家企业所具有的竞争壁垒。通俗地说，就是我能做的生意你做不了，我能赚的钱你赚不到，即使你知道我是如何做的，你在相当长时间内也无能为力。</div>
+              <div class="quote-source">
+                <span>—— 静逸投资</span>
+                <span>出自《投资至简》· 第二章《企业的护城河分析》</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">每一天，我们旗下每一家公司的竞争地位要么变得更强，要么变得更弱。当短期目标与长期利益冲突时，加宽护城河必须放在优先的地位。</div>
+              <div class="quote-source">
+                <span>—— 沃伦·巴菲特（2005 年致股东信）</span>
+                <span>出自《穿过迷雾：巴菲特投资与经营思想之我见》· 第一章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">我们看重的其中一个指标是经常性收入，大约在 70% 到 80% 之间。一旦通过技术规格认证成为其供应商，就能获得长达 15 年的年金式收入流。</div>
+              <div class="quote-source">
+                <span>—— 米切尔·雷尔斯（丹纳赫联合创始人）</span>
+                <span>出自《复利的智慧》· 领导力</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 03 · 正反案例对照</div>
+          <h2>真护城河 vs 假护城河</h2>
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>✅ 真正的护城河（越来越宽）</h4>
+              <ul>
+                <li><strong>提价不丢客</strong>：温和涨价后用户依然愿意买单，说明拥有定价权。</li>
+                <li><strong>赚真金白银</strong>：扣除维持设备/研发支出后，自由现金流（股东利润）依然源源不断。</li>
+                <li><strong>危机后更强</strong>：行业寒冬淘汰了弱对手，龙头反而抢到更大市场份额。</li>
+              </ul>
+            </div>
+            <div class="compare-card bad">
+              <h4>❌ 常见的假护城河（一碰就碎）</h4>
+              <ul>
+                <li><strong>单纯靠风口或补贴</strong>：一旦停止发券烧钱，用户立刻跑去对手那里。</li>
+                <li><strong>纸面利润、现金流为负</strong>：账面利润好看，全是收不回来的应收账款，还要不停融资续命。</li>
+                <li><strong>靠牺牲口碑换短期利润</strong>：偷工减料、压榨员工或客户，看似赚了今年，实则在亲手填平护城河。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 04 · 认知内化与复盘</div>
+          <h2>用五维雷达给身边的生意打打分</h2>
+          <div class="question-list">
+            <div class="question-item"><strong>思考 1：</strong>试着用上面的五维雷达，给一家你非常熟悉的消费品牌或互联网平台（比如微信、瑞幸、茅台或某家你常去的店）打个分，它最宽和最窄的维度分别是什么？</div>
+            <div class="question-item"><strong>思考 2：</strong>你觉得一家公司“规模大”就一定等于“有护城河”吗？能不能举一个规模很大但其实很苦命、没什么护城河的行业例子？</div>
+            <div class="question-item"><strong>思考 3：</strong>把“护城河”概念迁移到个人成长上——你觉得一个普通人在 AI 时代，可以怎样不断“加宽自己的个人护城河”？</div>
+          </div>
+          <textarea id="note-lesson5" class="note-area" placeholder="记录你对好生意与护城河的观察（自动保存，写完一键复制发给我深度复盘）..."></textarea>
+          <div class="lesson-footer-actions">
+            <span class="save-hint" id="saveHint-lesson5">笔记会自动保存在本机</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-gold" onclick="copyNote('lesson5')">复制笔记去和 AI 讨论</button>
+              <button class="btn btn-primary" id="doneBtn-lesson5" onclick="toggleLessonDone('lesson5')">✓ 打卡完成第五课</button>
+              <button class="btn btn-secondary" onclick="switchView('lesson6')">继续第六课 →</button>
+            </div>
+          </div>
+        </div>
+        <div id="mentor-archive-lesson5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 7：第六课 逆向思考与人性弱点 ==================== -->
+    <section id="view-lesson6" class="view">
+      <div class="lesson-wrapper">
+        <div class="lesson-header">
+          <button class="back-link" onclick="switchView('home')">← 返回认知路线图</button>
+          <div class="eyebrow">LESSON 06 · 取材自《穷查理宝典》</div>
+          <h1 class="lesson-title">逆向思考与人性弱点</h1>
+          <p class="lesson-lead">
+            懂了复利、懂了公司、懂了安全边际，为什么聪明人依然会在关键时刻犯下愚蠢的错误？因为<strong>我们的大脑是几百万年前为了在草原上逃命进化出来的，天生不适合直接拿来做投资</strong>。
+          </p>
+          <div class="lesson-banner">
+            <img src="assets/lesson6-inversion.jpg" alt="逆向思考与棱镜迷宫概念插画" />
+          </div>
+          <p class="img-caption">图解隐喻：当正面看迷宫一头雾水时，试着把问题倒过来想——先避开所有必死之路，剩下的就是坦途。</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 01 · 直觉故事</div>
+          <h2>“如果我知道我会死在哪里，我就永远不去那个地方”</h2>
+          <p>
+            查理·芒格在哈佛大学毕业典礼上，没有给年轻人讲“如何获得幸福与成功”，反而一本正经地演讲了<strong>《如何保证自己过上痛苦的生活》</strong>——比如：沉迷成瘾、嫉妒怨恨、反复推卸责任、只从自己的错误里学习而不吸取别人的教训。
+          </p>
+          <p>
+            这就是数学家雅各比著名的智慧：<strong>“反过来想，总是反过来想。”</strong>在投资里，正面寻找“必涨十倍的秘密”往往虚无缥缈；但反过来列出一张<strong>“一定会让我亏大钱的愚蠢行为清单”</strong>（加杠杆、听小道消息、盲目从众、死扛烂公司），然后把它们全部避开，你就已经赢了绝大多数人。
+          </p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 02 · 图文拆解与交互实验室</div>
+          <h2>芒格的“多元思维模型”与四大高频认知陷阱</h2>
+
+          <div class="infographic">
+            <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四大人类误判心理学陷阱图">
+              <rect class="svg-card-danger" x="10" y="16" width="174" height="136" rx="12" stroke-width="1.5"/>
+              <text class="svg-text-danger" x="97" y="48" text-anchor="middle" font-size="12" font-weight="700">陷阱 01</text>
+              <text class="svg-text-primary" x="97" y="76" text-anchor="middle" font-size="15.5" font-weight="700">被剥夺超级反应</text>
+              <text class="svg-text-muted" x="97" y="106" text-anchor="middle" font-size="12">失去的痛远大于得到</text>
+              <text class="svg-text-muted" x="97" y="126" text-anchor="middle" font-size="12">导致死扛烂股或乱赌</text>
+
+              <rect class="svg-card-danger" x="198" y="16" width="174" height="136" rx="12" stroke-width="1.5"/>
+              <text class="svg-text-danger" x="285" y="48" text-anchor="middle" font-size="12" font-weight="700">陷阱 02</text>
+              <text class="svg-text-primary" x="285" y="76" text-anchor="middle" font-size="15.5" font-weight="700">社会认同（从众）</text>
+              <text class="svg-text-muted" x="285" y="106" text-anchor="middle" font-size="12">越困惑越爱模仿别人</text>
+              <text class="svg-text-muted" x="285" y="126" text-anchor="middle" font-size="12">牛市顶峰集体接盘</text>
+
+              <rect class="svg-card-danger" x="386" y="16" width="174" height="136" rx="12" stroke-width="1.5"/>
+              <text class="svg-text-danger" x="473" y="48" text-anchor="middle" font-size="12" font-weight="700">陷阱 03</text>
+              <text class="svg-text-primary" x="473" y="76" text-anchor="middle" font-size="15.5" font-weight="700">确认偏见</text>
+              <text class="svg-text-muted" x="473" y="106" text-anchor="middle" font-size="12">只看支持自己的利好</text>
+              <text class="svg-text-muted" x="473" y="126" text-anchor="middle" font-size="12">自动屏蔽反面证据</text>
+
+              <rect class="svg-card-danger" x="574" y="16" width="176" height="136" rx="12" stroke-width="1.5"/>
+              <text class="svg-text-danger" x="662" y="48" text-anchor="middle" font-size="12" font-weight="700">陷阱 04</text>
+              <text class="svg-text-primary" x="662" y="76" text-anchor="middle" font-size="15.5" font-weight="700">铁锤人 & 叠加效应</text>
+              <text class="svg-text-muted" x="662" y="106" text-anchor="middle" font-size="12">拿着锤子看啥都像钉子</text>
+              <text class="svg-text-muted" x="662" y="126" text-anchor="middle" font-size="12">多倾向叠加引爆灾难</text>
+            </svg>
+          </div>
+
+          <!-- 交互实验室 ⑦：芒格人类误判心理学思维陷阱测验 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ⑦：芒格「人类误判心理学」思维陷阱测验</div>
+              <span class="lab-tag">先凭直觉选，再看大脑如何骗你</span>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-muted); margin-bottom: 16px;">
+              下面 4 个日常与投资情景都藏着经典的人性弱点，凭第一直觉作答，看看能不能识破它们：
+            </p>
+            <div class="scenario-card">
+              <div class="scenario-progress">
+                <span id="psyCounter">陷阱 1 / 4</span>
+                <span style="color: var(--danger); font-weight: 600;">防错检查清单训练</span>
+              </div>
+              <div class="scenario-quote" id="psyText"></div>
+              <div class="scenario-options" id="psyOptions"></div>
+              <div class="scenario-feedback" id="psyFeedback"></div>
+              <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+                <button class="btn btn-secondary" id="psyPrevBtn" onclick="movePsyCase(-1)" style="padding: 8px 14px; font-size: 13px;">上一题</button>
+                <button class="btn btn-primary" id="psyNextBtn" onclick="movePsyCase(1)" style="padding: 8px 14px; font-size: 13px;">下一题 →</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 28px;">经典原著金句摘录</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <div class="quote-text">“反过来想，总是反过来想。”雅各比说。他知道事物的本质决定了许多难题只有在逆向思考的时候才能得到最好的解决。</div>
+              <div class="quote-source">
+                <span>—— 查理·芒格</span>
+                <span>出自《穷查理宝典》· 第四章 第一讲</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">在手里拿着铁锤的人看来，世界就像一颗钉子。你必须知道重要学科的重要理论，并经常使用它们——要全部都用上，而不是只用几种。</div>
+              <div class="quote-source">
+                <span>—— 查理·芒格</span>
+                <span>出自《穷查理宝典》· 第四章 第二讲</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">一个人从 10 美元中得到的快乐的分量，并不正好等于失去 10 美元给他带来的痛苦的分量。也就是说，失去造成的伤害比得到带来的快乐多得多。</div>
+              <div class="quote-source">
+                <span>—— 查理·芒格</span>
+                <span>出自《穷查理宝典》· 第四章 第十一讲《人类误判心理学》</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 03 · 正反案例对照</div>
+          <h2>驯服人性 vs 被情绪操控</h2>
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>✅ 芒格式的理性防错系统</h4>
+              <ul>
+                <li><strong>像达尔文一样主动找反证</strong>：越喜欢一个观点或一家公司，越逼着自己写出 3 条“它为什么会失败”的理由。</li>
+                <li><strong>用“检查清单”代替临场拍脑袋</strong>：在情绪平静时提前写好纪律，绝不在市场暴涨暴跌时临时做大决定。</li>
+                <li><strong>跨学科看问题</strong>：结合数学复利、心理学人性、商业竞争多角度交叉验证。</li>
+              </ul>
+            </div>
+            <div class="compare-card bad">
+              <h4>❌ 落入 Lollapalooza 群体狂热</h4>
+              <ul>
+                <li><strong>只看想看的消息</strong>：买了某资产后，只关注唱多的大 V，把提醒风险的人全拉黑。</li>
+                <li><strong>死不认错的沉没成本</strong>：明知公司基本面已经彻底烂了，只因为“还没回本”就死死扛到退市。</li>
+                <li><strong>在喧嚣中做决定</strong>：周围亲戚朋友都在晒收益时焦虑冲进去，情绪、权威与从众叠加引爆大亏。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 04 · 认知内化与复盘</div>
+          <h2>做完六大基石的最后一块拼图</h2>
+          <div class="question-list">
+            <div class="question-item"><strong>思考 1：</strong>在“被剥夺超级反应（怕亏）、社会认同（从众）、确认偏见（只信自己想信的）”这几个心理倾向里，你自省觉得<strong>自己平时最容易掉进哪一个</strong>？</div>
+            <div class="question-item"><strong>思考 2：</strong>试着用一次“逆向思考”：如果不谈如何变富，你觉得一个普通人未来 5 年<strong>怎样做最容易把自己的积蓄败光</strong>？</div>
+            <div class="question-item"><strong>思考 3：</strong>走完这六大投资认知基石，你现在对“投资”这件事的整体感受，和刚开始学习之前相比，最大的变化是什么？</div>
+          </div>
+          <textarea id="note-lesson6" class="note-area" placeholder="写下你的第六课反思与全系列总结（自动保存，写完一键复制发给我，完成六课大复盘）..."></textarea>
+          <div class="lesson-footer-actions">
+            <span class="save-hint" id="saveHint-lesson6">笔记会自动保存在本机</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-gold" onclick="copyNote('lesson6')">复制笔记去和 AI 讨论</button>
+              <button class="btn btn-primary" id="doneBtn-lesson6" onclick="toggleLessonDone('lesson6')">✓ 打卡完成第六课</button>
+              <button class="btn btn-secondary" onclick="switchView('notes')">查看全部笔记与档案 →</button>
+            </div>
+          </div>
+        </div>
+        <div id="mentor-archive-lesson6"></div>
       </div>
     </section>
 
@@ -628,20 +1280,20 @@
               <tr>
                 <td><strong>《投资至简》</strong></td>
                 <td>体系化价值投资框架、能力圈、护城河与估值直觉</td>
-                <td>第三课 / 第四课</td>
-                <td><span class="badge badge-soon">v1.1 计划精读</span></td>
+                <td>第三课 / 第四课 / 第五课</td>
+                <td><span class="badge badge-live">v2.0 已融入</span></td>
               </tr>
               <tr>
                 <td><strong>《穿过迷雾：巴菲特投资与经营思想之我见》</strong></td>
-                <td>市场先生、安全边际、企业经营与资本配置</td>
+                <td>市场先生、安全边际、企业经营与自由现金流</td>
                 <td>第四课 / 第五课</td>
-                <td><span class="badge badge-soon">v1.2 计划精读</span></td>
+                <td><span class="badge badge-live">v2.0 已融入</span></td>
               </tr>
               <tr>
                 <td><strong>《穷查理宝典》</strong></td>
                 <td>多元思维模型、逆向思考、人类误判心理学</td>
                 <td>第六课</td>
-                <td><span class="badge badge-soon">v1.4 计划精读</span></td>
+                <td><span class="badge badge-live">v2.0 已融入</span></td>
               </tr>
               <tr>
                 <td><strong>《富爸爸财务自由之路》/《货币未来》/《逻辑与哲学》</strong></td>
