@@ -2,6 +2,11 @@
   --bg: #FBF8F3;
   --bg-subtle: #F3EDE2;
   --surface: #FFFFFF;
+  --surface-muted: rgba(255, 255, 255, 0.55);
+  --nav-bg: rgba(251, 248, 243, 0.92);
+  --lab-bg: #F6F2EA;
+  --quote-bg-start: #FBF8F3;
+  --quote-bg-end: #FFFFFF;
   --border: #E8E0D5;
   --border-strong: #D6C9B8;
   --text: #1F2421;
@@ -10,17 +15,57 @@
   --primary: #1B4332;
   --primary-hover: #143326;
   --primary-soft: #E9F2EC;
+  --primary-soft-border: #C7DEC9;
+  --on-primary: #FBF8F3;
   --gold: #C5935B;
+  --gold-text: #8A5D2A;
   --gold-soft: #FAF1E4;
+  --gold-border: #E7CFAF;
+  --gold-hover: #F4E4CE;
   --danger: #C85A32;
   --danger-soft: #FCEEE8;
+  --danger-border: #ECCBC0;
   --shadow-sm: 0 2px 10px rgba(27, 67, 50, 0.05);
   --shadow-md: 0 10px 30px rgba(27, 67, 50, 0.08);
+  --img-filter: none;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* 纯黑护眼模式（OLED Pure Black） */
+[data-theme="dark"] {
+  --bg: #000000;
+  --bg-subtle: #141414;
+  --surface: #0D0D0D;
+  --surface-muted: #080808;
+  --nav-bg: rgba(0, 0, 0, 0.92);
+  --lab-bg: #111111;
+  --quote-bg-start: #121212;
+  --quote-bg-end: #0B0B0B;
+  --border: #222222;
+  --border-strong: #333333;
+  --text: #E2E5E3;
+  --text-muted: #A3ACA7;
+  --text-light: #78827D;
+  --primary: #52B788;
+  --primary-hover: #67C99A;
+  --primary-soft: #0D2218;
+  --primary-soft-border: #1D4532;
+  --on-primary: #04120B;
+  --gold: #E0B276;
+  --gold-text: #E5BA82;
+  --gold-soft: #1E170E;
+  --gold-border: #3E2E1A;
+  --gold-hover: #2A2013;
+  --danger: #EA7B54;
+  --danger-soft: #24120D;
+  --danger-border: #4D2418;
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.85);
+  --img-filter: brightness(0.84) contrast(1.04);
 }
 
 * {
@@ -46,7 +91,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(251, 248, 243, 0.92);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
@@ -76,7 +121,7 @@ body {
   height: 38px;
   border-radius: 11px;
   background: var(--primary);
-  color: #FBF8F3;
+  color: var(--on-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,7 +176,35 @@ body {
 
 .nav-btn.active {
   background: var(--primary);
-  color: #FBF8F3;
+  color: var(--on-primary);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .progress-pill {
@@ -202,7 +275,7 @@ body {
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--gold-soft);
-  color: #8A5D2A;
+  color: var(--gold-text);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.6px;
@@ -246,7 +319,7 @@ body {
 
 .btn-primary {
   background: var(--primary);
-  color: #FBF8F3;
+  color: var(--on-primary);
 }
 
 .btn-primary:hover {
@@ -266,12 +339,12 @@ body {
 
 .btn-gold {
   background: var(--gold-soft);
-  color: #7D5120;
-  border-color: #E7CFAF;
+  color: var(--gold-text);
+  border-color: var(--gold-border);
 }
 
 .btn-gold:hover {
-  background: #F4E4CE;
+  background: var(--gold-hover);
 }
 
 .hero-visual {
@@ -285,6 +358,8 @@ body {
   width: 100%;
   height: auto;
   display: block;
+  filter: var(--img-filter);
+  transition: filter 0.25s ease;
 }
 
 /* 分节标题 */
@@ -341,7 +416,7 @@ body {
 }
 
 .course-card.upcoming {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--surface-muted);
   border-style: dashed;
 }
 
@@ -373,8 +448,8 @@ body {
 }
 
 .badge-done {
-  background: #1B4332;
-  color: #FBF8F3;
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .badge-soon {
@@ -504,6 +579,8 @@ body {
 .lesson-banner img {
   width: 100%;
   display: block;
+  filter: var(--img-filter);
+  transition: filter 0.25s ease;
 }
 
 .img-caption {
@@ -581,7 +658,7 @@ body {
 }
 
 .quote-card {
-  background: linear-gradient(135deg, #FBF8F3 0%, #FFFFFF 100%);
+  background: linear-gradient(135deg, var(--quote-bg-start) 0%, var(--quote-bg-end) 100%);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 20px 24px;
@@ -618,7 +695,7 @@ body {
   gap: 8px;
 }
 
-/* 信息图容器 */
+/* 信息图容器与主题适配类 */
 .infographic {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -633,9 +710,34 @@ body {
   display: block;
 }
 
+.svg-card {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+}
+
+.svg-card-primary {
+  fill: var(--surface);
+  stroke: var(--primary);
+}
+
+.svg-card-gold {
+  fill: var(--surface);
+  stroke: var(--gold);
+}
+
+.svg-card-danger {
+  fill: var(--danger-soft);
+  stroke: var(--danger);
+}
+
+.svg-text-primary { fill: var(--primary); }
+.svg-text-gold { fill: var(--gold); }
+.svg-text-danger { fill: var(--danger); }
+.svg-text-muted { fill: var(--text-muted); }
+
 /* 交互实验室 */
 .lab-box {
-  background: #F6F2EA;
+  background: var(--lab-bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   padding: 26px;
@@ -664,7 +766,7 @@ body {
   font-size: 11.5px;
   font-weight: 700;
   background: var(--primary);
-  color: #FBF8F3;
+  color: var(--on-primary);
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -828,12 +930,12 @@ input[type="range"] {
 
 .compare-card.good {
   background: var(--primary-soft);
-  border-color: #C7DEC9;
+  border-color: var(--primary-soft-border);
 }
 
 .compare-card.bad {
   background: var(--danger-soft);
-  border-color: #ECCBC0;
+  border-color: var(--danger-border);
 }
 
 .compare-card h4 {
@@ -914,14 +1016,14 @@ input[type="range"] {
 
 .choice-btn.selected {
   background: var(--primary);
-  color: #FBF8F3;
+  color: var(--on-primary);
   border-color: var(--primary);
 }
 
 .scenario-feedback {
   display: none;
   background: var(--primary-soft);
-  border: 1px solid #C7DEC9;
+  border: 1px solid var(--primary-soft-border);
   border-radius: 10px;
   padding: 16px;
   font-size: 14px;
@@ -1012,7 +1114,7 @@ input[type="range"] {
   bottom: 28px;
   right: 28px;
   background: var(--primary);
-  color: #FBF8F3;
+  color: var(--on-primary);
   padding: 12px 20px;
   border-radius: 12px;
   font-size: 14px;

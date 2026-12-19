@@ -1,5 +1,38 @@
 // ==================== 全局状态与持久化 ====================
 const STORAGE_KEY = 'zhixing_invest_mindset_v1';
+const THEME_KEY = 'zhixing_invest_theme';
+
+function applyTheme(theme) {
+  const isDark = theme !== 'light';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) {
+    btn.textContent = isDark ? '☀️ 浅色' : '🌙 纯黑';
+  }
+  try {
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch {
+    // 忽略存储异常
+  }
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  renderCompoundLab();
+  showToast(next === 'dark' ? '已切换至纯黑护眼模式 🌙' : '已切换至宣纸浅色模式 ☀️');
+}
+
+function initTheme() {
+  let saved = 'dark';
+  try {
+    saved = localStorage.getItem(THEME_KEY) || 'dark';
+  } catch {
+    saved = 'dark';
+  }
+  applyTheme(saved);
+}
 
 const defaultState = {
   completed: {}, // { lesson1: true, lesson2: false }
@@ -250,43 +283,52 @@ function renderCompoundLab() {
   const areaNormal = `${pathNormal} L${xPos(years).toFixed(1)},${(padT + plotH).toFixed(1)} L${xPos(0).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
   const pathShock = pointsShock.map((p, i) => `${i === 0 ? 'M' : 'L'}${xPos(p.y).toFixed(1)},${yPos(p.v).toFixed(1)}`).join(' ');
 
+  // 根据当前主题动态取色
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const cPrimary = isDark ? '#52B788' : '#1B4332';
+  const cDanger = isDark ? '#EA7B54' : '#C85A32';
+  const cGold = isDark ? '#E0B276' : '#C5935B';
+  const cGoldText = isDark ? '#E5BA82' : '#9A6B34';
+  const cGrid = isDark ? '#262626' : '#E8E0D5';
+  const cAxis = isDark ? '#8C9691' : '#828A84';
+
   // Y轴参考线
   const gridLines = [0, 0.25, 0.5, 0.75, 1].map(ratio => {
     const val = maxVal * ratio;
     const yy = yPos(val);
     return `
-      <line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#E8E0D5" stroke-dasharray="3 3"/>
-      <text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#828A84">${formatMoney(val)}</text>
+      <line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="${cGrid}" stroke-dasharray="3 3"/>
+      <text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${cAxis}">${formatMoney(val)}</text>
     `;
   }).join('');
 
   // 第 10 年分水岭标记
   const year10Marker = years > 10 ? `
-    <line x1="${xPos(10).toFixed(1)}" y1="${padT}" x2="${xPos(10).toFixed(1)}" y2="${padT + plotH}" stroke="#C5935B" stroke-width="1.4" stroke-dasharray="4 4"/>
-    <text x="${(xPos(10) + 6).toFixed(1)}" y="${padT + 14}" font-size="11.5" font-weight="600" fill="#9A6B34">第10年分水岭</text>
+    <line x1="${xPos(10).toFixed(1)}" y1="${padT}" x2="${xPos(10).toFixed(1)}" y2="${padT + plotH}" stroke="${cGold}" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <text x="${(xPos(10) + 6).toFixed(1)}" y="${padT + 14}" font-size="11.5" font-weight="600" fill="${cGoldText}">第10年分水岭</text>
   ` : '';
 
   const shockSvg = showShock ? `
-    <path d="${pathShock}" fill="none" stroke="#C85A32" stroke-width="2.5" stroke-dasharray="6 4"/>
-    <circle cx="${xPos(years).toFixed(1)}" cy="${yPos(finalShock).toFixed(1)}" r="4.5" fill="#C85A32"/>
+    <path d="${pathShock}" fill="none" stroke="${cDanger}" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="${xPos(years).toFixed(1)}" cy="${yPos(finalShock).toFixed(1)}" r="4.5" fill="${cDanger}"/>
   ` : '';
 
   svg.innerHTML = `
     <defs>
       <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1B4332" stop-opacity="0.24"/>
-        <stop offset="100%" stop-color="#1B4332" stop-opacity="0.02"/>
+        <stop offset="0%" stop-color="${cPrimary}" stop-opacity="${isDark ? '0.28' : '0.24'}"/>
+        <stop offset="100%" stop-color="${cPrimary}" stop-opacity="0.02"/>
       </linearGradient>
     </defs>
     ${gridLines}
     ${year10Marker}
     <path d="${areaNormal}" fill="url(#greenGrad)"/>
-    <path d="${pathNormal}" fill="none" stroke="#1B4332" stroke-width="3"/>
-    <circle cx="${xPos(years).toFixed(1)}" cy="${yPos(finalNormal).toFixed(1)}" r="5" fill="#1B4332"/>
+    <path d="${pathNormal}" fill="none" stroke="${cPrimary}" stroke-width="3"/>
+    <circle cx="${xPos(years).toFixed(1)}" cy="${yPos(finalNormal).toFixed(1)}" r="5" fill="${cPrimary}"/>
     ${shockSvg}
-    <text x="${padL}" y="${H - 8}" font-size="11" fill="#828A84">第 0 年</text>
-    <text x="${xPos(Math.floor(years / 2)).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#828A84">第 ${Math.floor(years / 2)} 年</text>
-    <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="#828A84">第 ${years} 年</text>
+    <text x="${padL}" y="${H - 8}" font-size="11" fill="${cAxis}">第 0 年</text>
+    <text x="${xPos(Math.floor(years / 2)).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${cAxis}">第 ${Math.floor(years / 2)} 年</text>
+    <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="${cAxis}">第 ${years} 年</text>
   `;
 }
 
@@ -392,6 +434,7 @@ function moveScenario(delta) {
 
 // ==================== 初始化 ====================
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   syncProgressUI();
   initNotes();
   renderCompoundLab();

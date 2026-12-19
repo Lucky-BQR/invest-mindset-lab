@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,9 +25,12 @@
         <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记与书单</button>
       </nav>
 
-      <div class="progress-pill">
-        <span class="progress-dot"></span>
-        <span id="progressText">已修习 0 / 6 课</span>
+      <div class="nav-right">
+        <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换纯黑护眼 / 宣纸浅色模式">☀️ 浅色</button>
+        <div class="progress-pill">
+          <span class="progress-dot"></span>
+          <span id="progressText">已修习 0 / 6 课</span>
+        </div>
       </div>
     </div>
   </header>
@@ -222,27 +225,27 @@
           <!-- SVG 信息图 -->
           <div class="infographic">
             <svg viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="复利三要素结构图">
-              <rect x="10" y="18" width="215" height="138" rx="14" fill="#FFFFFF" stroke="#D6C9B8" stroke-width="1.5"/>
-              <text x="117" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#C5935B">引擎一</text>
-              <text x="117" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#1B4332">足够长的时间</text>
-              <text x="117" y="112" text-anchor="middle" font-size="12.5" fill="#5A635D">以 10~30 年为尺度思考</text>
-              <text x="117" y="132" text-anchor="middle" font-size="12.5" fill="#5A635D">熬过前期的平缓蓄力期</text>
+              <rect class="svg-card" x="10" y="18" width="215" height="138" rx="14" stroke-width="1.5"/>
+              <text class="svg-text-gold" x="117" y="54" text-anchor="middle" font-size="13" font-weight="700">引擎一</text>
+              <text class="svg-text-primary" x="117" y="84" text-anchor="middle" font-size="18" font-weight="700">足够长的时间</text>
+              <text class="svg-text-muted" x="117" y="112" text-anchor="middle" font-size="12.5">以 10~30 年为尺度思考</text>
+              <text class="svg-text-muted" x="117" y="132" text-anchor="middle" font-size="12.5">熬过前期的平缓蓄力期</text>
 
-              <text x="247" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#C5935B">×</text>
+              <text class="svg-text-gold" x="247" y="96" text-anchor="middle" font-size="24" font-weight="700">×</text>
 
-              <rect x="270" y="18" width="215" height="138" rx="14" fill="#FFFFFF" stroke="#D6C9B8" stroke-width="1.5"/>
-              <text x="377" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#C5935B">引擎二</text>
-              <text x="377" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#1B4332">可持续的回报</text>
-              <text x="377" y="112" text-anchor="middle" font-size="12.5" fill="#5A635D">不追求一年翻倍的暴利</text>
-              <text x="377" y="132" text-anchor="middle" font-size="12.5" fill="#5A635D">依靠抗周期的优质资产</text>
+              <rect class="svg-card" x="270" y="18" width="215" height="138" rx="14" stroke-width="1.5"/>
+              <text class="svg-text-gold" x="377" y="54" text-anchor="middle" font-size="13" font-weight="700">引擎二</text>
+              <text class="svg-text-primary" x="377" y="84" text-anchor="middle" font-size="18" font-weight="700">可持续的回报</text>
+              <text class="svg-text-muted" x="377" y="112" text-anchor="middle" font-size="12.5">不追求一年翻倍的暴利</text>
+              <text class="svg-text-muted" x="377" y="132" text-anchor="middle" font-size="12.5">依靠抗周期的优质资产</text>
 
-              <text x="507" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#C5935B">×</text>
+              <text class="svg-text-gold" x="507" y="96" text-anchor="middle" font-size="24" font-weight="700">×</text>
 
-              <rect x="530" y="18" width="220" height="138" rx="14" fill="#FCEEE8" stroke="#C85A32" stroke-width="1.5"/>
-              <text x="640" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#C85A32">生死底线</text>
-              <text x="640" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#C85A32">绝不中断 / 不大亏</text>
-              <text x="640" y="112" text-anchor="middle" font-size="12.5" fill="#5A635D">乘数里只要出现一次 0</text>
-              <text x="640" y="132" text-anchor="middle" font-size="12.5" fill="#5A635D">前面所有积累瞬间归零</text>
+              <rect class="svg-card-danger" x="530" y="18" width="220" height="138" rx="14" stroke-width="1.5"/>
+              <text class="svg-text-danger" x="640" y="54" text-anchor="middle" font-size="13" font-weight="700">生死底线</text>
+              <text class="svg-text-danger" x="640" y="84" text-anchor="middle" font-size="18" font-weight="700">绝不中断 / 不大亏</text>
+              <text class="svg-text-muted" x="640" y="112" text-anchor="middle" font-size="12.5">乘数里只要出现一次 0</text>
+              <text class="svg-text-muted" x="640" y="132" text-anchor="middle" font-size="12.5">前面所有积累瞬间归零</text>
             </svg>
           </div>
 
@@ -444,19 +447,19 @@
           <!-- SVG 信息图：两双眼睛 -->
           <div class="infographic">
             <svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="看懂公司的两个核心维度">
-              <rect x="16" y="16" width="346" height="172" rx="14" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.6"/>
-              <text x="189" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#C5935B">抓手一 · 看骨架</text>
-              <text x="189" y="80" text-anchor="middle" font-size="20" font-weight="700" fill="#1B4332">商业模式（好生意）</text>
-              <text x="42" y="114" font-size="13.5" fill="#5A635D">• 赚钱是不是很“轻松”且有差异化？</text>
-              <text x="42" y="140" font-size="13.5" fill="#5A635D">• 能不能产生实实在在的自由现金流？</text>
-              <text x="42" y="166" font-size="13.5" fill="#5A635D">• 10 年后这个产品还会被用户需要吗？</text>
+              <rect class="svg-card-primary" x="16" y="16" width="346" height="172" rx="14" stroke-width="1.6"/>
+              <text class="svg-text-gold" x="189" y="50" text-anchor="middle" font-size="13" font-weight="700">抓手一 · 看骨架</text>
+              <text class="svg-text-primary" x="189" y="80" text-anchor="middle" font-size="20" font-weight="700">商业模式（好生意）</text>
+              <text class="svg-text-muted" x="42" y="114" font-size="13.5">• 赚钱是不是很“轻松”且有差异化？</text>
+              <text class="svg-text-muted" x="42" y="140" font-size="13.5">• 能不能产生实实在在的自由现金流？</text>
+              <text class="svg-text-muted" x="42" y="166" font-size="13.5">• 10 年后这个产品还会被用户需要吗？</text>
 
-              <rect x="398" y="16" width="346" height="172" rx="14" fill="#FFFFFF" stroke="#C5935B" stroke-width="1.6"/>
-              <text x="571" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#C5935B">抓手二 · 看灵魂</text>
-              <text x="571" y="80" text-anchor="middle" font-size="20" font-weight="700" fill="#1B4332">企业文化（本分）</text>
-              <text x="424" y="114" font-size="13.5" fill="#5A635D">• 是否“做对的事情，把事情做对”？</text>
-              <text x="424" y="140" font-size="13.5" fill="#5A635D">• 是否真正用户导向，有“利润之上的追求”？</text>
-              <text x="424" y="166" font-size="13.5" fill="#5A635D">• 管理层是不是能托付十年的正直伙伴？</text>
+              <rect class="svg-card-gold" x="398" y="16" width="346" height="172" rx="14" stroke-width="1.6"/>
+              <text class="svg-text-gold" x="571" y="50" text-anchor="middle" font-size="13" font-weight="700">抓手二 · 看灵魂</text>
+              <text class="svg-text-primary" x="571" y="80" text-anchor="middle" font-size="20" font-weight="700">企业文化（本分）</text>
+              <text class="svg-text-muted" x="424" y="114" font-size="13.5">• 是否“做对的事情，把事情做对”？</text>
+              <text class="svg-text-muted" x="424" y="140" font-size="13.5">• 是否真正用户导向，有“利润之上的追求”？</text>
+              <text class="svg-text-muted" x="424" y="166" font-size="13.5">• 管理层是不是能托付十年的正直伙伴？</text>
             </svg>
           </div>
 
