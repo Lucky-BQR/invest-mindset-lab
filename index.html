@@ -19,7 +19,7 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">42 堂认知学院 · 12 本传世名著 · v7.0</span>
+          <span class="brand-sub">六大卷宗 · 42 堂认知藏书楼 · v7.1</span>
         </div>
       </div>
 
@@ -90,126 +90,15 @@
         </div>
       </div>
 
-      <!-- 六大卷快速筛选导航（默认聚焦第一卷，告别冗长首页） -->
-      <div class="vol-tabs" id="volTabs">
-        <button class="vol-tab-btn active" onclick="filterHomeVolume('1', this)">卷一 · 六大基石 (6)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('2', this)">卷二 · 格局宏观 (6)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('3', this)">卷三 · 商业财报 (6)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('4', this)">卷四 · 估值风控 (6)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('5', this)">卷五 · 周期修行 (6)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('6', this)">卷六 · 传世名著 (12)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('all', this)">展开全部 (42)</button>
-      </div>
-
-      <div class="vol-section" data-vol="1">
+      <!-- 藏书楼 · 六大卷宗大厅（极简 6 张封面卡） -->
       <div class="section-head">
         <div>
-          <h2 class="section-title">第一卷 · 价值投资六大基石（01–06 课）</h2>
-          <p class="section-sub">先立底层骨架：复利、买公司、能力圈、安全边际、护城河与人性弱点。</p>
+          <h2 class="section-title">藏书楼 · 六大认知卷宗</h2>
+          <p class="section-sub">共收录 42 堂深度精读课与 12 本传世名著。点击任意卷宗封面，翻阅该卷完整目录。</p>
         </div>
       </div>
 
-      <div class="roadmap-grid">
-        <!-- Lesson 1 -->
-        <article class="course-card available" onclick="switchView('lesson1')">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 01</span>
-              <span class="badge badge-live" id="badge-lesson1">已上线 · 可精读</span>
-            </div>
-            <h3>财富的真相与复利的魔法</h3>
-            <p>为什么丹纳赫创始人说“10年后才真正开始收获复利”？亲手做一次滚雪球与回撤实验，彻底理解“不亏大钱”的铁律。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《复利的智慧》《大道》</span>
-            <strong>进入学习 →</strong>
-          </div>
-        </article>
-
-        <!-- Lesson 2 -->
-        <article class="course-card available" onclick="switchView('lesson2')">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 02</span>
-              <span class="badge badge-live" id="badge-lesson2">已上线 · 可精读</span>
-            </div>
-            <h3>买股票就是买公司</h3>
-            <p>穿透红绿跳动的股价迷雾，用“合伙开一家街角咖啡馆”的真实情景演练，把段永平与巴菲特的第一性原理刻进直觉。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《大道：段永平投资问答录》</span>
-            <strong>进入学习 →</strong>
-          </div>
-        </article>
-
-        <!-- Lesson 3 -->
-        <article class="course-card available" onclick="switchView('lesson3')">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 03</span>
-              <span class="badge badge-live" id="badge-lesson3">已上线 · 可精读</span>
-            </div>
-            <h3>能力圈与“不懂不做”</h3>
-            <p>承认无知不是懦弱，而是强者的边界。亲手测绘自己的能力圈边界，学会用“能否判断未来 5~10 年现金流”检验真懂与假懂。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《投资至简》《大道》</span>
-            <strong>进入学习 →</strong>
-          </div>
-        </article>
-
-        <!-- Lesson 4 -->
-        <article class="course-card available" onclick="switchView('lesson4')">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 04</span>
-              <span class="badge badge-live" id="badge-lesson4">已上线 · 可精读</span>
-            </div>
-            <h3>市场先生与安全边际</h3>
-            <p>盯住“市场先生”的皮夹子而不是他的脑瓜子。用桥梁承重模拟器亲手体验：为什么足够的安全边际既能抗风险又能赚大钱。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《穿过迷雾》《投资至简》</span>
-            <strong>进入学习 →</strong>
-          </div>
-        </article>
-
-        <!-- Lesson 5 -->
-        <article class="course-card available" onclick="switchView('lesson5')">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 05</span>
-              <span class="badge badge-live" id="badge-lesson5">已上线 · 可精读</span>
-            </div>
-            <h3>好生意的标准与护城河</h3>
-            <p>什么生意能长青十年？用五维护城河雷达给身边的企业做一次体检，拆解经济特许权、自由现金流与“加宽护城河”。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《投资至简》《穿过迷雾》《大道》</span>
-            <strong>进入学习 →</strong>
-          </div>
-        </article>
-
-        <!-- Lesson 6 -->
-        <article class="course-card available" onclick="switchView('lesson6')">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 06</span>
-              <span class="badge badge-live" id="badge-lesson6">已上线 · 可精读</span>
-            </div>
-            <h3>逆向思考与人性弱点</h3>
-            <p>走进查理·芒格的“人类误判心理学”实验室：识破被剥夺超级反应、社会认同与确认偏见，学会“反过来想，总是反过来想”。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《穷查理宝典》</span>
-            <strong>进入学习 →</strong>
-          </div>
-        </article>
-      </div>
-      </div>
-
-      <!-- 第二卷至第五卷（07-30课，由引擎自动分卷渲染） -->
-      <div id="extraVolumesContainer"></div>
+      <div class="bookshelf-grid" id="bookshelfGrid"></div>
 
       <!-- 持续迭代日志 -->
       <div class="changelog-box">
@@ -235,6 +124,11 @@
           </li>
         </ul>
       </div>
+    </section>
+
+    <!-- ==================== 视图：独立卷宗目录页 ==================== -->
+    <section id="view-volume" class="view">
+      <div id="volumePageMount"></div>
     </section>
 
     <!-- ==================== 视图 2：第一课 ==================== -->
@@ -1873,6 +1767,6 @@
   <script src="wiki/data-part1.js?v=5.0"></script>
   <script src="wiki/data-part2.js?v=5.0"></script>
   <script src="wiki/wiki-app.js?v=5.0"></script>
-  <script src="app.js?v=7.0"></script>
+  <script src="app.js?v=7.1"></script>
 </body>
 </html>
