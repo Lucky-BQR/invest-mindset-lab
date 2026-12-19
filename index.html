@@ -19,7 +19,7 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">全领域词条百科 · v5.1</span>
+          <span class="brand-sub">30 堂认知学院 · 全领域百科 · v6.0</span>
         </div>
       </div>
 
@@ -34,7 +34,7 @@
         <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换纯黑护眼 / 宣纸浅色模式">☀️ 浅色</button>
         <div class="progress-pill">
           <span class="progress-dot"></span>
-          <span><span class="progress-prefix">已修习 </span><span id="progressText">0/8</span><span class="progress-suffix"> 课</span></span>
+          <span><span class="progress-prefix">已修习 </span><span id="progressText">0/30</span><span class="progress-suffix"> 课</span></span>
         </div>
       </div>
     </div>
@@ -65,8 +65,8 @@
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 投资基石</span>
-            <span class="kpi-num" id="kpiLessons">0 / 8 课</span>
-            <span class="kpi-sub">8 门深度精读 + 9 个交互实验室 →</span>
+            <span class="kpi-num" id="kpiLessons">0 / 30 课</span>
+            <span class="kpi-sub">五大卷 30 门深度精读 + 12 个交互实验室 →</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
@@ -90,10 +90,21 @@
         </div>
       </div>
 
+      <!-- 五大卷快速筛选导航 -->
+      <div class="vol-tabs" id="volTabs">
+        <button class="vol-tab-btn active" onclick="filterHomeVolume('all', this)">全部 30 课</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('1', this)">第一卷 · 六大基石 (01-06)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('2', this)">第二卷 · 格局宏观 (07-12)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('3', this)">第三卷 · 商业财报 (13-18)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('4', this)">第四卷 · 估值风控 (19-24)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('5', this)">第五卷 · 周期修行 (25-30)</button>
+      </div>
+
+      <div class="vol-section" data-vol="1">
       <div class="section-head">
         <div>
-          <h2 class="section-title">六大投资认知基石 · 成长地图</h2>
-          <p class="section-sub">先立骨架，逐课精雕细琢。每学透一课，我们就继续迭代点亮下一座里程碑。</p>
+          <h2 class="section-title">第一卷 · 价值投资六大基石（01–06 课）</h2>
+          <p class="section-sub">先立底层骨架：复利、买公司、能力圈、安全边际、护城河与人性弱点。</p>
         </div>
       </div>
 
@@ -194,64 +205,10 @@
           </div>
         </article>
       </div>
-
-      <!-- 第二卷：财富格局跃迁 -->
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">第二卷 · 财富格局跃迁（v5.1 新篇）</h2>
-          <p class="section-sub">跳出微观选股，从个人现金流系统与宏观货币史两大维度拉开财富大视野。</p>
-        </div>
       </div>
 
-      <div class="roadmap-grid">
-        <!-- Lesson 7 -->
-        <article class="course-card available" onclick="switchView('lesson7')">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 07</span>
-              <span class="badge badge-live" id="badge-lesson7">已上线 · 可精读</span>
-            </div>
-            <h3>现金流象限与资产真相</h3>
-            <p>看懂 ESBI 现金流四象限与真假资产的唯一判准：为什么“房子可能是负债”？亲手测算你的财务自由覆盖率与财富天数。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《富爸爸财务自由之路》</span>
-            <strong>进入学习 →</strong>
-          </div>
-        </article>
-
-        <!-- Lesson 8 -->
-        <article class="course-card available" onclick="switchView('lesson8')">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 08</span>
-              <span class="badge badge-live" id="badge-lesson8">已上线 · 可精读</span>
-            </div>
-            <h3>货币的真相与通胀暗流</h3>
-            <p>从雅浦岛石币、黄金到纸币与数字时代，揭开“存量-增量比”与软通货陷阱；亲手模拟 30 年通胀如何悄悄吞噬现金。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《货币未来：从金本位到区块链》</span>
-            <strong>进入学习 →</strong>
-          </div>
-        </article>
-
-        <!-- Lesson 9 预告 -->
-        <article class="course-card upcoming">
-          <div>
-            <div class="course-top">
-              <span class="course-num">LESSON 09</span>
-              <span class="badge badge-soon">v5.2 计划迭代</span>
-            </div>
-            <h3>多元思维模型与决策清单</h3>
-            <p>深挖跨学科思维网格（临界点、工程冗余、达尔文进化）与终身防错检查清单，把理性变成生活与投资的操作系统。</p>
-          </div>
-          <div class="course-meta">
-            <span>取材：《穷查理宝典》《逻辑与哲学》</span>
-            <span>待解锁</span>
-          </div>
-        </article>
-      </div>
+      <!-- 第二卷至第五卷（07-30课，由引擎自动分卷渲染） -->
+      <div id="extraVolumesContainer"></div>
 
       <!-- 持续迭代日志 -->
       <div class="changelog-box">
@@ -264,16 +221,16 @@
         </div>
         <ul class="changelog-list">
           <li>
+            <span class="ver-tag">v6.0</span>
+            <span>重磅升级为「五大卷 · 30 堂完整投资与财富认知学院」！融入《逻辑与哲学》《股票大作手操盘术》《王文财富心得》《自卑与超越》及财报排雷、估值风控、周期修行全套课程。</span>
+          </li>
+          <li>
             <span class="ver-tag">v5.1</span>
-            <span>开启第二卷「财富格局跃迁」：精读《富爸爸财务自由之路》与《货币未来》，上线第 7、8 课定制插画 + 现金流自由度体检器 + 30 年通胀暗流模拟器。</span>
+            <span>开启第二卷：上线《富爸爸财务自由之路》《货币未来》第 7、8 课定制插画与 2 个全新交互实验室。</span>
           </li>
           <li>
             <span class="ver-tag">v5.0</span>
             <span>发布全领域人类核心词条百科（18 大领域 × 171 核心词条 + 一键 AI 深挖），并完成第一卷六大认知基石全部导师复盘归档。</span>
-          </li>
-          <li>
-            <span class="ver-tag">v2.0</span>
-            <span>六大投资认知基石全部解锁，上线默认纯黑护眼模式、App 级移动端适配与导师复盘档案系统。</span>
           </li>
         </ul>
       </div>
@@ -1663,12 +1620,17 @@
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button class="btn btn-gold" onclick="copyNote('lesson8')">复制笔记去和 AI 讨论</button>
               <button class="btn btn-primary" id="doneBtn-lesson8" onclick="toggleLessonDone('lesson8')">✓ 打卡完成第八课</button>
-              <button class="btn btn-secondary" onclick="switchView('notes')">查看全部笔记与档案 →</button>
+              <button class="btn btn-secondary" onclick="switchView('lesson9')">继续第九课 →</button>
             </div>
           </div>
         </div>
         <div id="mentor-archive-lesson8"></div>
       </div>
+    </section>
+
+    <!-- ==================== 视图：动态课程精读容器（第 09–30 课） ==================== -->
+    <section id="view-dynamic-lesson" class="view">
+      <div class="lesson-wrapper" id="dynamicLessonMount"></div>
     </section>
 
     <!-- ==================== 视图：📚 全领域人类核心词条百科 (v5.0) ==================== -->
@@ -1708,8 +1670,8 @@
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 投资基石</span>
-            <span class="kpi-num" id="kpiLessons">0 / 8 课</span>
-            <span class="kpi-sub">8 门深度精读 + 9 个交互实验室 →</span>
+            <span class="kpi-num" id="kpiLessons">0 / 30 课</span>
+            <span class="kpi-sub">五大卷 30 门深度精读 + 12 个交互实验室 →</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
@@ -1817,9 +1779,27 @@
               </tr>
               <tr>
                 <td><strong>《逻辑与哲学：现代逻辑导论》</strong></td>
-                <td>严密逻辑思考工具、识破谬误与独立判断</td>
-                <td>第九课 / 番外拓展</td>
-                <td><span class="badge badge-soon">v5.2 计划精读</span></td>
+                <td>论证与解释区分、警惕归纳跳跃、识破权威与逻辑谬误</td>
+                <td>第九课</td>
+                <td><span class="badge badge-live">v6.0 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《股票大作手操盘术》/《万倍叔王文财富心得》</strong></td>
+                <td>市场人性规律、持币等待纪律、白天管资产晚上管情绪</td>
+                <td>第十课</td>
+                <td><span class="badge badge-live">v6.0 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《自卑与超越》</strong>（阿尔弗雷德·阿德勒）</td>
+                <td>超越比较焦虑、课题分离、社会兴趣与本分贡献</td>
+                <td>第十一课</td>
+                <td><span class="badge badge-live">v6.0 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《黑天鹅》《反脆弱》《投资最重要的事》等专题</strong></td>
+                <td>利率周期、财报排雷、杜邦ROE、估值陷阱、凯利仓位与复盘系统</td>
+                <td>第十二至三十课</td>
+                <td><span class="badge badge-live">v6.0 已融入</span></td>
               </tr>
             </tbody>
           </table>
@@ -1868,9 +1848,11 @@
 
   <div id="toast" class="toast"></div>
 
+  <script src="courses/vol2-3.js?v=6.0"></script>
+  <script src="courses/vol4-5.js?v=6.0"></script>
   <script src="wiki/data-part1.js?v=5.0"></script>
   <script src="wiki/data-part2.js?v=5.0"></script>
   <script src="wiki/wiki-app.js?v=5.0"></script>
-  <script src="app.js?v=5.1"></script>
+  <script src="app.js?v=6.0"></script>
 </body>
 </html>

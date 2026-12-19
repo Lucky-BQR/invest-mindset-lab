@@ -2,15 +2,39 @@
 const STORAGE_KEY = 'zhixing_invest_mindset_v1';
 const THEME_KEY = 'zhixing_invest_theme';
 
+const EXTRA_COURSES = [
+  ...(window.EXTRA_COURSES_PART1 || []),
+  ...(window.EXTRA_COURSES_PART2 || [])
+];
+
+const EXTRA_COURSE_MAP = {};
+EXTRA_COURSES.forEach(c => { EXTRA_COURSE_MAP[c.id] = c; });
+
+const VOLUMES_META = [
+  { vol: 1, title: '第一卷 · 价值投资六大基石（01–06 课）', sub: '先立底层骨架：复利、买公司、能力圈、安全边际、护城河与人性弱点。' },
+  { vol: 2, title: '第二卷 · 财富格局与宏观视野（07–12 课）', sub: '现金流象限、货币史、逻辑防错、市场人性、阿德勒心态与利率周期。' },
+  { vol: 3, title: '第三卷 · 看懂商业与财报排雷（13–18 课）', sub: '轻重商业模式、自由现金流、杜邦ROE、资产负债表排雷、管理层与定价权。' },
+  { vol: 4, title: '第四卷 · 估值直觉与仓位风控（19–24 课）', sub: 'DCF毛估估、PE/PB陷阱、凯利仓位、卖出三原则、机会成本与反脆弱。' },
+  { vol: 5, title: '第五卷 · 周期博弈与投资修行（25–30 课）', sub: '市场情绪周期、逆向布局、信息降噪、检查清单、决策复盘与终极归宿。' }
+];
+
 const LESSONS = [
-  { id: 'lesson1', num: '一', title: '第一课：财富的真相与复利的魔法' },
-  { id: 'lesson2', num: '二', title: '第二课：买股票就是买公司' },
-  { id: 'lesson3', num: '三', title: '第三课：能力圈与“不懂不做”' },
-  { id: 'lesson4', num: '四', title: '第四课：市场先生与安全边际' },
-  { id: 'lesson5', num: '五', title: '第五课：好生意的标准与护城河' },
-  { id: 'lesson6', num: '六', title: '第六课：逆向思考与人性弱点' },
-  { id: 'lesson7', num: '七', title: '第七课：现金流象限与资产真相' },
-  { id: 'lesson8', num: '八', title: '第八课：货币的真相与通胀暗流' }
+  { id: 'lesson1', num: '01', vol: 1, title: '第一课：财富的真相与复利的魔法', source: '《复利的智慧》《大道》', desc: '理解第 10 年复利分水岭与不亏大钱铁律。' },
+  { id: 'lesson2', num: '02', vol: 1, title: '第二课：买股票就是买公司', source: '《大道：段永平投资问答录》', desc: '穿透 K 线，用股东视角看懂生意。' },
+  { id: 'lesson3', num: '03', vol: 1, title: '第三课：能力圈与“不懂不做”', source: '《投资至简》《大道》', desc: '画清边界，用现金流视角检验真假懂。' },
+  { id: 'lesson4', num: '04', vol: 1, title: '第四课：市场先生与安全边际', source: '《穿过迷雾》《投资至简》', desc: '用安全边际实现进可攻、退可守。' },
+  { id: 'lesson5', num: '05', vol: 1, title: '第五课：好生意的标准与护城河', source: '《投资至简》《穿过迷雾》', desc: '五维护城河雷达给企业做商业体检。' },
+  { id: 'lesson6', num: '06', vol: 1, title: '第六课：逆向思考与人性弱点', source: '《穷查理宝典》', desc: '识破人类误判心理学，总是反过来想。' },
+  { id: 'lesson7', num: '07', vol: 2, title: '第七课：现金流象限与资产真相', source: '《富爸爸财务自由之路》', desc: '看懂 ESBI 现金流四象限与真假资产的唯一判准，测算你的财务自由覆盖率。' },
+  { id: 'lesson8', num: '08', vol: 2, title: '第八课：货币的真相与通胀暗流', source: '《货币未来：从金本位到区块链》', desc: '揭开存量-增量比与软通货陷阱，亲手模拟 30 年通胀如何悄悄吞噬现金。' },
+  ...EXTRA_COURSES.map(c => ({
+    id: c.id,
+    num: c.num,
+    vol: c.vol,
+    title: `第${c.num}课：${c.title}`,
+    source: c.source,
+    desc: c.lead
+  }))
 ];
 
 // ==================== 主题系统（默认纯黑护眼模式） ====================
@@ -112,7 +136,11 @@ let currentViewName = 'home';
 function switchView(viewName) {
   currentViewName = viewName;
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
-  const target = document.getElementById(`view-${viewName}`);
+  let target = document.getElementById(`view-${viewName}`);
+  if (!target && EXTRA_COURSE_MAP[viewName]) {
+    renderDynamicLesson(viewName);
+    target = document.getElementById('view-dynamic-lesson');
+  }
   if (target) target.classList.add('active');
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -170,19 +198,213 @@ function closeCourseSheet() {
 function renderMobileSheetList() {
   const list = document.getElementById('mobileSheetList');
   if (!list) return;
-  list.innerHTML = LESSONS.map((l, idx) => {
-    const isDone = Boolean(appState.completed[l.id]);
-    const isCur = currentViewName === l.id;
+  list.innerHTML = VOLUMES_META.map(vm => {
+    const groupLessons = LESSONS.filter(l => l.vol === vm.vol);
+    const itemsHtml = groupLessons.map(l => {
+      const isDone = Boolean(appState.completed[l.id]);
+      const isCur = currentViewName === l.id;
+      return `
+        <button class="sheet-course-btn ${isCur ? 'active' : ''}" onclick="switchView('${l.id}')">
+          <div>
+            <span class="sheet-course-num">LESSON ${l.num}</span>
+            <span class="sheet-course-title">${escapeHtml(l.title.replace(/^第.+?课：/, ''))}</span>
+          </div>
+          <span class="badge ${isDone ? 'badge-done' : 'badge-live'}">${isDone ? '已完成 ✓' : (isCur ? '当前阅读' : '进入 →')}</span>
+        </button>
+      `;
+    }).join('');
+    return `<div class="sheet-vol-title">${escapeHtml(vm.title)}</div>${itemsHtml}`;
+  }).join('');
+}
+
+// ==================== 首页第二至五卷渲染与筛选 ====================
+function renderExtraVolumes() {
+  const container = document.getElementById('extraVolumesContainer');
+  if (!container) return;
+
+  container.innerHTML = VOLUMES_META.filter(vm => vm.vol >= 2).map(vm => {
+    const cards = LESSONS.filter(l => l.vol === vm.vol).map(l => {
+      const isDone = Boolean(appState.completed[l.id]);
+      return `
+        <article class="course-card available" onclick="switchView('${l.id}')">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON ${l.num}</span>
+              <span class="badge ${isDone ? 'badge-done' : 'badge-live'}" id="badge-${l.id}">${isDone ? '已完成 ✓' : '已上线 · 可精读'}</span>
+            </div>
+            <h3>${escapeHtml(l.title.replace(/^第.+?课：/, ''))}</h3>
+            <p>${escapeHtml(l.desc)}</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：${escapeHtml(l.source)}</span>
+            <strong>进入学习 →</strong>
+          </div>
+        </article>
+      `;
+    }).join('');
+
     return `
-      <button class="sheet-course-btn ${isCur ? 'active' : ''}" onclick="switchView('${l.id}')">
-        <div>
-          <span class="sheet-course-num">LESSON 0${idx + 1}</span>
-          <span class="sheet-course-title">${escapeHtml(l.title.replace(/^第.课：/, ''))}</span>
+      <div class="vol-section" data-vol="${vm.vol}">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">${escapeHtml(vm.title)}</h2>
+            <p class="section-sub">${escapeHtml(vm.sub)}</p>
+          </div>
         </div>
-        <span class="badge ${isDone ? 'badge-done' : 'badge-live'}">${isDone ? '已完成 ✓' : (isCur ? '当前阅读' : '进入 →')}</span>
-      </button>
+        <div class="roadmap-grid">${cards}</div>
+      </div>
     `;
   }).join('');
+}
+
+function filterHomeVolume(vol, btnEl) {
+  document.querySelectorAll('#volTabs .vol-tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  document.querySelectorAll('.vol-section').forEach(sec => {
+    const show = vol === 'all' || sec.dataset.vol === String(vol);
+    sec.classList.toggle('hidden', !show);
+  });
+}
+
+// ==================== 动态渲染第 09–30 课完整精读视图 ====================
+function selectDynamicQuiz(lessonId, idx) {
+  const course = EXTRA_COURSE_MAP[lessonId];
+  if (!course || !course.step2.quiz) return;
+  document.querySelectorAll('#dynQuizOptions .choice-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
+  const fb = document.getElementById('dynQuizFeedback');
+  if (fb) {
+    fb.textContent = course.step2.quiz.options[idx].feedback;
+    fb.classList.add('show');
+  }
+}
+
+function renderDynamicLesson(lessonId) {
+  const mount = document.getElementById('dynamicLessonMount');
+  const c = EXTRA_COURSE_MAP[lessonId];
+  if (!mount || !c) return;
+
+  const idx = LESSONS.findIndex(l => l.id === lessonId);
+  const prevLesson = idx > 0 ? LESSONS[idx - 1] : null;
+  const nextLesson = idx >= 0 && idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+  const isDone = Boolean(appState.completed[lessonId]);
+  const noteVal = appState.notes[lessonId] || '';
+
+  const bannerHtml = c.banner ? `
+    <div class="lesson-banner"><img src="${c.banner}" alt="${escapeHtml(c.title)}" /></div>
+    <p class="img-caption">${escapeHtml(c.bannerCaption || '')}</p>
+  ` : '';
+
+  const colsClass = c.step2.cards.length === 4 ? 'cols-4' : (c.step2.cards.length === 2 ? 'cols-2' : 'cols-3');
+  const cardsHtml = c.step2.cards.map(card => `
+    <div class="info-card ${card.tone ? 'tone-' + card.tone : ''}">
+      <span class="info-kicker">${escapeHtml(card.kicker)}</span>
+      <h4>${escapeHtml(card.title)}</h4>
+      <p>${escapeHtml(card.text)}</p>
+    </div>
+  `).join('');
+
+  const quizHtml = c.step2.quiz ? `
+    <div class="lab-box">
+      <div class="lab-header">
+        <div class="lab-title">${escapeHtml(c.step2.quiz.title)}</div>
+        <span class="lab-tag">${escapeHtml(c.step2.quiz.tag)}</span>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-quote">${escapeHtml(c.step2.quiz.prompt)}</div>
+        <div class="scenario-options cols-2" id="dynQuizOptions">
+          ${c.step2.quiz.options.map((opt, i) => `<button class="choice-btn" onclick="selectDynamicQuiz('${lessonId}', ${i})">${escapeHtml(opt.label)}</button>`).join('')}
+        </div>
+        <div class="scenario-feedback" id="dynQuizFeedback"></div>
+      </div>
+    </div>
+  ` : '';
+
+  const quotesHtml = (c.step2.quotes || []).map(q => `
+    <div class="quote-card">
+      <div class="quote-text">${escapeHtml(q.text)}</div>
+      <div class="quote-source">
+        <span>—— ${escapeHtml(q.author)}</span>
+        <span>${escapeHtml(q.source)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  const matchedArchives = mentorArchives.filter(a => a.lessonId === lessonId);
+  const archivesHtml = matchedArchives.map(renderMentorArchiveCard).join('');
+
+  mount.innerHTML = `
+    <div class="lesson-header">
+      <button class="back-link" onclick="switchView('home')">← 返回 30 课总路线图</button>
+      <div class="eyebrow">LESSON ${c.num} · ${escapeHtml(c.volName)} · 取材自${escapeHtml(c.source)}</div>
+      <h1 class="lesson-title">${escapeHtml(c.title)}</h1>
+      <p class="lesson-lead">${escapeHtml(c.lead)}</p>
+      ${bannerHtml}
+    </div>
+
+    <div class="step-block">
+      <div class="step-label">STEP 01 · 直觉故事</div>
+      <h2>${escapeHtml(c.step1.title)}</h2>
+      ${c.step1.paragraphs.map(p => `<p>${p}</p>`).join('')}
+      <div class="highlight-box">${c.step1.highlight}</div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-label">STEP 02 · 核心逻辑与原著精粹</div>
+      <h2>${escapeHtml(c.step2.title)}</h2>
+      <div class="info-grid ${colsClass}">${cardsHtml}</div>
+      ${quizHtml}
+      ${quotesHtml ? `<h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 24px;">经典原著金句摘录</h3><div class="quote-grid">${quotesHtml}</div>` : ''}
+    </div>
+
+    <div class="step-block">
+      <div class="step-label">STEP 03 · 正反案例对照</div>
+      <h2>${escapeHtml(c.step3.title)}</h2>
+      <div class="compare-grid">
+        <div class="compare-card good">
+          <h4>${escapeHtml(c.step3.goodTitle)}</h4>
+          <ul>${c.step3.goodItems.map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>
+        </div>
+        <div class="compare-card bad">
+          <h4>${escapeHtml(c.step3.badTitle)}</h4>
+          <ul>${c.step3.badItems.map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-label">STEP 04 · 认知内化与复盘</div>
+      <h2>${escapeHtml(c.step4.title)}</h2>
+      <div class="question-list">
+        ${c.step4.questions.map((q, i) => `<div class="question-item"><strong>思考 ${i + 1}：</strong>${escapeHtml(q)}</div>`).join('')}
+      </div>
+      <textarea id="note-${lessonId}" class="note-area" placeholder="${escapeHtml(c.step4.placeholder)}">${escapeHtml(noteVal)}</textarea>
+      <div class="lesson-footer-actions">
+        <span class="save-hint" id="saveHint-${lessonId}">笔记会自动保存在本机</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          ${prevLesson ? `<button class="btn btn-secondary" onclick="switchView('${prevLesson.id}')">← 上一课</button>` : ''}
+          <button class="btn btn-gold" onclick="copyNote('${lessonId}')">复制笔记去和 AI 讨论</button>
+          <button class="btn btn-primary" id="doneBtn-${lessonId}" onclick="toggleLessonDone('${lessonId}')">${isDone ? '已完成（点击取消打卡）' : `✓ 打卡完成第 ${c.num} 课`}</button>
+          ${nextLesson ? `<button class="btn btn-secondary" onclick="switchView('${nextLesson.id}')">下一课 →</button>` : `<button class="btn btn-secondary" onclick="switchView('notes')">查看全部笔记与档案 →</button>`}
+        </div>
+      </div>
+    </div>
+    <div id="mentor-archive-${lessonId}">${archivesHtml}</div>
+  `;
+
+  // 绑定动态生成的笔记框自动保存事件
+  const area = document.getElementById(`note-${lessonId}`);
+  const hint = document.getElementById(`saveHint-${lessonId}`);
+  if (area) {
+    area.addEventListener('input', () => {
+      appState.notes[lessonId] = area.value;
+      saveState();
+      if (hint) {
+        const now = new Date();
+        const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        hint.textContent = `已自动保存于 ${t}`;
+      }
+    });
+  }
 }
 
 function syncDashboardKPIs() {
@@ -1259,6 +1481,7 @@ function renderInflationLab() {
 // ==================== 初始化 ====================
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  renderExtraVolumes();
   syncProgressUI();
   initNotes();
   renderMentorArchives();
