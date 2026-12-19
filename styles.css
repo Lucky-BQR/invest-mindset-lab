@@ -2025,19 +2025,25 @@ input[type="range"] {
   transform: translateY(0);
 }
 
-/* v7.2 藏书楼六卷大厅封面卡（黑曜石金线极简美学） */
+/* v10.0 藏书楼十六卷大厅封面卡（4×4 黄金对称黑曜石金线美学） */
 .bookshelf-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
   margin-bottom: 44px;
+}
+
+@media (max-width: 1024px) {
+  .bookshelf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .volume-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 26px 24px 22px;
+  border-radius: 16px;
+  padding: 22px 20px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2046,7 +2052,7 @@ input[type="range"] {
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  min-height: 228px;
+  min-height: 206px;
 }
 
 [data-theme="dark"] .volume-card {

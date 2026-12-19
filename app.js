@@ -7,7 +7,9 @@ const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_PART2 || []),
   ...(window.EXTRA_COURSES_VOL6 || []),
   ...(window.EXTRA_COURSES_VOL7_9 || []),
-  ...(window.EXTRA_COURSES_VOL10_12 || [])
+  ...(window.EXTRA_COURSES_VOL10_12 || []),
+  ...(window.EXTRA_COURSES_VOL13_14 || []),
+  ...(window.EXTRA_COURSES_VOL15_16 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -25,7 +27,11 @@ const VOLUMES_META = [
   { vol: 9, tag: 'VOL. 09', roman: 'IX', shortTitle: '家庭配置与人生实战', title: '第九卷 · 个人资产配置与人生实战（55–60 课）', sub: '宽基指数躺赢逻辑、家庭资产四笔钱、保险避坑、房产租售比、场外现金流杠杆与个人宪法。' },
   { vol: 10, tag: 'VOL. 10', roman: 'X', shortTitle: '财报深度与资本配置', title: '第十卷 · 财报深度与资本配置硬核课（61–66 课）', sub: '三表勾稽密码、CEO 资本配置五条出路、ROIC vs WACC 真假增长、注销式回购、负营运资本与财务诡计排雷。' },
   { vol: 11, tag: 'VOL. 11', roman: 'XI', shortTitle: '全球大类资产与宏观定价', title: '第十一卷 · 全球大类资产与宏观定价深度（67–72 课）', sub: '10年期美债锚、黄金实际利率与央行购金、美元潮汐、A/港/美股基因对比、资源 Capex 周期与美林时钟。' },
-  { vol: 12, tag: 'VOL. 12', roman: 'XII', shortTitle: '顶级大师与复杂系统', title: '第十二卷 · 顶级大师思想与复杂系统深度（73–78 课）', sub: '索罗斯反身性、巴菲特经济商誉、芒格 Lollapalooza 叠加效应、卡拉曼绝对收益、复杂系统涌现与十年知行。' }
+  { vol: 12, tag: 'VOL. 12', roman: 'XII', shortTitle: '顶级大师与复杂系统', title: '第十二卷 · 顶级大师思想与复杂系统深度（73–78 课）', sub: '索罗斯反身性、巴菲特经济商誉、芒格 Lollapalooza 叠加效应、卡拉曼绝对收益、复杂系统涌现与十年知行。' },
+  { vol: 13, tag: 'VOL. 13', roman: 'XIII', shortTitle: '六大超级产业深度解剖', title: '第十三卷 · 产业解剖与未来十年超级赛道（79–84 课）', sub: '半导体硅周期、AI 四层价值分层、创新药与医疗耗材、互联网网络效应、新能源电力格局与银行保险浮存金。' },
+  { vol: 14, tag: 'VOL. 14', roman: 'XIV', shortTitle: '地缘人口与大国兴衰', title: '第十四卷 · 地缘政治、人口结构与大国兴衰大周期（85–90 课）', sub: '人口结构慢变量、达利欧500年世界秩序、效率转安全地缘博弈、债务大周期化债、60年康波与全球化出海。' },
+  { vol: 15, tag: 'VOL. 15', roman: 'XV', shortTitle: '博弈论与硬核决策科学', title: '第十五卷 · 博弈论、概率论与硬核决策科学（91–96 课）', sub: '贝叶斯动态概率、囚徒困境与纳什均衡、遍历性与时间复利、正凸性不对称赔率、凯恩斯选美与二阶效应。' },
+  { vol: 16, tag: 'VOL. 16', roman: 'XVI', shortTitle: '金融工具与高阶财富哲学', title: '第十六卷 · 金融工具进阶与高阶财富哲学（97–102 课）', sub: '债券久期与可转债、期权卖Put本质、REITs永续收息农场、百课四维总图、家族财富传承与无限游戏终章。' }
 ];
 
 const LESSONS = [
