@@ -8,7 +8,9 @@ const LESSONS = [
   { id: 'lesson3', num: '三', title: '第三课：能力圈与“不懂不做”' },
   { id: 'lesson4', num: '四', title: '第四课：市场先生与安全边际' },
   { id: 'lesson5', num: '五', title: '第五课：好生意的标准与护城河' },
-  { id: 'lesson6', num: '六', title: '第六课：逆向思考与人性弱点' }
+  { id: 'lesson6', num: '六', title: '第六课：逆向思考与人性弱点' },
+  { id: 'lesson7', num: '七', title: '第七课：现金流象限与资产真相' },
+  { id: 'lesson8', num: '八', title: '第八课：货币的真相与通胀暗流' }
 ];
 
 // ==================== 主题系统（默认纯黑护眼模式） ====================
@@ -32,6 +34,7 @@ function toggleTheme() {
   applyTheme(next);
   renderCompoundLab();
   renderMoatRadar();
+  renderInflationLab();
   if (typeof drawKnowledgeGraph === 'function') {
     drawKnowledgeGraph();
     if (typeof renderKgDetail === 'function' && typeof kgState !== 'undefined') {
@@ -1116,6 +1119,143 @@ function movePsyCase(delta) {
   renderPsyCase();
 }
 
+// ==================== 实验室 ⑧：现金流自由度与真假资产体检（第七课） ====================
+function renderCashflowLab() {
+  const expEl = document.getElementById('cfInExp');
+  if (!expEl) return;
+  const exp = Number(expEl.value);
+  const cap = Number(document.getElementById('cfInCap').value);
+  const yld = Number(document.getElementById('cfInYield').value) / 100;
+
+  document.getElementById('cfValExp').textContent = `${exp.toFixed(1)} 万`;
+  document.getElementById('cfValCap').textContent = `${cap} 万`;
+  document.getElementById('cfValYield').textContent = `${Math.round(yld * 100)}%`;
+
+  const monthlyPassive = (cap * yld) / 12;
+  const ratio = exp > 0 ? (monthlyPassive / exp) * 100 : 0;
+
+  document.getElementById('cfOutPassive').textContent = `${monthlyPassive.toFixed(2)} 万`;
+  const ratioEl = document.getElementById('cfOutRatio');
+  ratioEl.textContent = `${ratio.toFixed(1)}%`;
+  ratioEl.className = ratio >= 100 ? 'metric-value' : (ratio >= 30 ? 'metric-value' : 'metric-value danger');
+  document.getElementById('cfOutRatioSub').textContent = ratio >= 100
+    ? '🌟 恭喜！被动现金流已完全覆盖基本生活'
+    : `还差 ${(exp - monthlyPassive).toFixed(2)} 万/月 即可实现基础自由`;
+
+  const daysEl = document.getElementById('cfOutDays');
+  const daysSub = document.getElementById('cfOutDaysSub');
+  if (monthlyPassive >= exp) {
+    daysEl.textContent = '∞ 永续';
+    daysEl.className = 'metric-value';
+    daysSub.textContent = '本金不消耗，永远覆盖生活开支';
+  } else {
+    const netBurnPerMonth = exp - monthlyPassive;
+    const months = cap > 0 ? cap / netBurnPerMonth : 0;
+    daysEl.textContent = months >= 12 ? `${(months / 12).toFixed(1)} 年` : `${Math.round(months)} 个月`;
+    daysEl.className = months >= 24 ? 'metric-value' : 'metric-value danger';
+    daysSub.textContent = `按富爸爸定义：停工后还能从容生存约 ${Math.round(months * 30)} 天`;
+  }
+}
+
+const assetQuizMap = {
+  home: '⚠️ 按现金流方向看，【自住按揭房】属于“负债”！只要你住在里面，它每月都在从你口袋掏走月供、物业费、维修费和税费；哪怕还清房贷，依然在持续流出维护成本。它是“家”和消费品，而非产生现金流的资产。',
+  car: '❌ 典型的【纯负债】！从开出 4S 店那一刻就开始折旧，还要持续从口袋掏走月供、油费/电费、保险、停车费和保养费。',
+  dividend: '🌟 真正的【右侧资产】！当你用合理安全边际买入拥有宽护城河的好公司，哪怕你在睡觉，成千上万员工也在创造自由现金流并源源不断往你口袋分红。',
+  shop: '✅ 如果租金收入扣除按揭、税费和空置维修后，每个月依然有正结余流进你口袋，它就是实打实的【生息资产】；但如果月供高于租金，它就变成了负现金流负债！'
+};
+
+function checkAssetItem(key, btnEl) {
+  document.querySelectorAll('#assetQuizRow .preset-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const fb = document.getElementById('assetQuizFeedback');
+  if (fb && assetQuizMap[key]) {
+    fb.textContent = assetQuizMap[key];
+    fb.classList.add('show');
+  }
+}
+
+// ==================== 实验室 ⑨：30年通胀暗流购买力吞噬模拟器（第八课） ====================
+function renderInflationLab() {
+  const baseEl = document.getElementById('infInBase');
+  if (!baseEl) return;
+  const base = Number(baseEl.value);
+  const infRate = Number(document.getElementById('infInRate').value) / 100;
+  const years = Number(document.getElementById('infInYears').value);
+  const assetNominal = 0.10; // 10% 优质生息资产长期名义年化
+
+  document.getElementById('infValBase').textContent = `${base} 万`;
+  document.getElementById('infValRate').textContent = `${Math.round(infRate * 100)}%`;
+  document.getElementById('infValYears').textContent = `${years} 年`;
+
+  const ptsCash = [];
+  const ptsAsset = [];
+  for (let y = 0; y <= years; y++) {
+    const deflator = Math.pow(1 + infRate, y);
+    const cashReal = base / deflator;
+    const assetReal = (base * Math.pow(1 + assetNominal, y)) / deflator;
+    ptsCash.push({ y, v: cashReal });
+    ptsAsset.push({ y, v: assetReal });
+  }
+
+  const finalCash = ptsCash[years].v;
+  const finalAsset = ptsAsset[years].v;
+  const shrinkPct = ((base - finalCash) / base) * 100;
+
+  document.getElementById('infOutCash').textContent = formatMoney(finalCash);
+  document.getElementById('infOutShrink').textContent = `购买力蒸发 ${shrinkPct.toFixed(1)}%`;
+  document.getElementById('infOutAsset').textContent = formatMoney(finalAsset);
+  document.getElementById('infOutGap').textContent = `${(finalAsset / Math.max(0.01, finalCash)).toFixed(1)} 倍`;
+
+  const svg = document.getElementById('inflationChart');
+  if (!svg) return;
+  const isMobile = window.innerWidth <= 640;
+  const W = isMobile ? 360 : 720;
+  const H = isMobile ? 220 : 230;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  const padL = isMobile ? 54 : 58;
+  const padR = isMobile ? 16 : 24;
+  const padT = 22, padB = 32;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxVal = Math.max(finalAsset, base * 1.25);
+  const axisFont = isMobile ? 11.5 : 11;
+
+  const xPos = y => padL + (y / years) * plotW;
+  const yPos = v => padT + plotH - (v / maxVal) * plotH;
+
+  const pathAsset = ptsAsset.map((p, i) => `${i === 0 ? 'M' : 'L'}${xPos(p.y).toFixed(1)},${yPos(p.v).toFixed(1)}`).join(' ');
+  const pathCash = ptsCash.map((p, i) => `${i === 0 ? 'M' : 'L'}${xPos(p.y).toFixed(1)},${yPos(p.v).toFixed(1)}`).join(' ');
+
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const cPrimary = isDark ? '#52B788' : '#1B4332';
+  const cDanger = isDark ? '#EA7B54' : '#C85A32';
+  const cGrid = isDark ? '#262626' : '#E8E0D5';
+  const cAxis = isDark ? '#8C9691' : '#828A84';
+
+  const gridLines = [0, 0.25, 0.5, 0.75, 1].map(ratio => {
+    const val = maxVal * ratio;
+    const yy = yPos(val);
+    return `
+      <line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="${cGrid}" stroke-dasharray="3 3"/>
+      <text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="${axisFont}" fill="${cAxis}">${formatMoney(val)}</text>
+    `;
+  }).join('');
+
+  svg.innerHTML = `
+    ${gridLines}
+    <path d="${pathAsset}" fill="none" stroke="${cPrimary}" stroke-width="3"/>
+    <circle cx="${xPos(years).toFixed(1)}" cy="${yPos(finalAsset).toFixed(1)}" r="5" fill="${cPrimary}"/>
+    <text x="${(xPos(years) - 6).toFixed(1)}" y="${Math.max(padT + 12, yPos(finalAsset) - 10).toFixed(1)}" text-anchor="end" font-size="${axisFont}" font-weight="700" fill="${cPrimary}">优质资产 ${formatMoney(finalAsset)}</text>
+    <path d="${pathCash}" fill="none" stroke="${cDanger}" stroke-width="3" stroke-dasharray="6 4"/>
+    <circle cx="${xPos(years).toFixed(1)}" cy="${yPos(finalCash).toFixed(1)}" r="5" fill="${cDanger}"/>
+    <text x="${(xPos(years) - 6).toFixed(1)}" y="${Math.min(padT + plotH - 6, yPos(finalCash) - 10).toFixed(1)}" text-anchor="end" font-size="${axisFont}" font-weight="700" fill="${cDanger}">只存现金 ${formatMoney(finalCash)}</text>
+    <text x="${padL}" y="${H - 8}" font-size="${axisFont}" fill="${cAxis}">第 0 年</text>
+    <text x="${xPos(Math.floor(years / 2)).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="${axisFont}" fill="${cAxis}">第 ${Math.floor(years / 2)} 年</text>
+    <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="${axisFont}" fill="${cAxis}">第 ${years} 年</text>
+  `;
+}
+
 // ==================== 初始化 ====================
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -1126,12 +1266,13 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => {
     syncProgressUI();
     renderCompoundLab();
+    renderInflationLab();
   });
 
   window.addEventListener('scroll', updateReadProgressBar, { passive: true });
   updateReadProgressBar();
 
-  // 初始化全部 7 个交互实验室
+  // 初始化全部 9 个交互实验室
   renderCompoundLab();
   renderDrawdownLab();
   renderScenario();
@@ -1139,6 +1280,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderMarginLab();
   renderMoatRadar();
   renderPsyCase();
+  renderCashflowLab();
+  renderInflationLab();
 
   ['inPrincipal', 'inRate', 'inYears', 'toggleShock'].forEach(id => {
     const el = document.getElementById(id);
@@ -1157,5 +1300,15 @@ document.addEventListener('DOMContentLoaded', () => {
   [0, 1, 2, 3, 4].forEach(i => {
     const el = document.getElementById(`mIn${i}`);
     if (el) el.addEventListener('input', renderMoatRadar);
+  });
+
+  ['cfInExp', 'cfInCap', 'cfInYield'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', renderCashflowLab);
+  });
+
+  ['infInBase', 'infInRate', 'infInYears'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', renderInflationLab);
   });
 });

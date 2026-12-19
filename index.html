@@ -19,13 +19,13 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">全领域词条百科 · v5.0</span>
+          <span class="brand-sub">全领域词条百科 · v5.1</span>
         </div>
       </div>
 
       <nav class="nav-links" aria-label="主导航">
         <button class="nav-btn active" data-view="home" onclick="switchView('home')">认知殿堂</button>
-        <button class="nav-btn" id="desktopCoursesBtn" data-view="courses" onclick="openCourseSheet()">六大基石 ▾</button>
+        <button class="nav-btn" id="desktopCoursesBtn" data-view="courses" onclick="openCourseSheet()">核心课程 ▾</button>
         <button class="nav-btn" data-view="graph" onclick="switchView('graph')">📚 全领域词条库</button>
         <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记档案</button>
       </nav>
@@ -34,7 +34,7 @@
         <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换纯黑护眼 / 宣纸浅色模式">☀️ 浅色</button>
         <div class="progress-pill">
           <span class="progress-dot"></span>
-          <span><span class="progress-prefix">已修习 </span><span id="progressText">0 / 6</span><span class="progress-suffix"> 课</span></span>
+          <span><span class="progress-prefix">已修习 </span><span id="progressText">0/8</span><span class="progress-suffix"> 课</span></span>
         </div>
       </div>
     </div>
@@ -65,8 +65,8 @@
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 投资基石</span>
-            <span class="kpi-num" id="kpiLessons">0 / 6 课</span>
-            <span class="kpi-sub">6 门深度精读 + 7 个交互实验室 →</span>
+            <span class="kpi-num" id="kpiLessons">0 / 8 课</span>
+            <span class="kpi-sub">8 门深度精读 + 9 个交互实验室 →</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
@@ -195,6 +195,64 @@
         </article>
       </div>
 
+      <!-- 第二卷：财富格局跃迁 -->
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">第二卷 · 财富格局跃迁（v5.1 新篇）</h2>
+          <p class="section-sub">跳出微观选股，从个人现金流系统与宏观货币史两大维度拉开财富大视野。</p>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <!-- Lesson 7 -->
+        <article class="course-card available" onclick="switchView('lesson7')">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 07</span>
+              <span class="badge badge-live" id="badge-lesson7">已上线 · 可精读</span>
+            </div>
+            <h3>现金流象限与资产真相</h3>
+            <p>看懂 ESBI 现金流四象限与真假资产的唯一判准：为什么“房子可能是负债”？亲手测算你的财务自由覆盖率与财富天数。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《富爸爸财务自由之路》</span>
+            <strong>进入学习 →</strong>
+          </div>
+        </article>
+
+        <!-- Lesson 8 -->
+        <article class="course-card available" onclick="switchView('lesson8')">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 08</span>
+              <span class="badge badge-live" id="badge-lesson8">已上线 · 可精读</span>
+            </div>
+            <h3>货币的真相与通胀暗流</h3>
+            <p>从雅浦岛石币、黄金到纸币与数字时代，揭开“存量-增量比”与软通货陷阱；亲手模拟 30 年通胀如何悄悄吞噬现金。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《货币未来：从金本位到区块链》</span>
+            <strong>进入学习 →</strong>
+          </div>
+        </article>
+
+        <!-- Lesson 9 预告 -->
+        <article class="course-card upcoming">
+          <div>
+            <div class="course-top">
+              <span class="course-num">LESSON 09</span>
+              <span class="badge badge-soon">v5.2 计划迭代</span>
+            </div>
+            <h3>多元思维模型与决策清单</h3>
+            <p>深挖跨学科思维网格（临界点、工程冗余、达尔文进化）与终身防错检查清单，把理性变成生活与投资的操作系统。</p>
+          </div>
+          <div class="course-meta">
+            <span>取材：《穷查理宝典》《逻辑与哲学》</span>
+            <span>待解锁</span>
+          </div>
+        </article>
+      </div>
+
       <!-- 持续迭代日志 -->
       <div class="changelog-box">
         <div>
@@ -206,16 +264,16 @@
         </div>
         <ul class="changelog-list">
           <li>
+            <span class="ver-tag">v5.1</span>
+            <span>开启第二卷「财富格局跃迁」：精读《富爸爸财务自由之路》与《货币未来》，上线第 7、8 课定制插画 + 现金流自由度体检器 + 30 年通胀暗流模拟器。</span>
+          </li>
+          <li>
+            <span class="ver-tag">v5.0</span>
+            <span>发布全领域人类核心词条百科（18 大领域 × 171 核心词条 + 一键 AI 深挖），并完成第一卷六大认知基石全部导师复盘归档。</span>
+          </li>
+          <li>
             <span class="ver-tag">v2.0</span>
-            <span>六大投资认知基石全部解锁！新增第 3~6 课定制插画、4 个交互实验室（能力圈/安全边际/护城河雷达/芒格心理陷阱），并归档第一、二课导师复盘档案。</span>
-          </li>
-          <li>
-            <span class="ver-tag">v1.1</span>
-            <span>上线默认纯黑护眼模式（OLED Pure Black）与一键浅/深切换；新增「导师复盘档案库」永久沉淀个人认知演化史。</span>
-          </li>
-          <li>
-            <span class="ver-tag">v1.0</span>
-            <span>搭建认知成长总蓝图；精读《复利的智慧》《大道》，上线第 1、2 课图文讲解 + 3 个交互实验室 + 本地笔记系统。</span>
+            <span>六大投资认知基石全部解锁，上线默认纯黑护眼模式、App 级移动端适配与导师复盘档案系统。</span>
           </li>
         </ul>
       </div>
@@ -1251,11 +1309,365 @@
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button class="btn btn-gold" onclick="copyNote('lesson6')">复制笔记去和 AI 讨论</button>
               <button class="btn btn-primary" id="doneBtn-lesson6" onclick="toggleLessonDone('lesson6')">✓ 打卡完成第六课</button>
-              <button class="btn btn-secondary" onclick="switchView('notes')">查看全部笔记与档案 →</button>
+              <button class="btn btn-secondary" onclick="switchView('lesson7')">进入第二卷 · 第七课 →</button>
             </div>
           </div>
         </div>
         <div id="mentor-archive-lesson6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 8：第七课 现金流象限与资产真相 ==================== -->
+    <section id="view-lesson7" class="view">
+      <div class="lesson-wrapper">
+        <div class="lesson-header">
+          <button class="back-link" onclick="switchView('home')">← 返回认知路线图</button>
+          <div class="eyebrow">LESSON 07 · 第二卷 · 取材自《富爸爸财务自由之路》</div>
+          <h1 class="lesson-title">现金流象限与资产真相</h1>
+          <p class="lesson-lead">
+            为什么很多人年薪越来越高，却越活越焦虑、根本不敢停下来？罗伯特·清崎在《富爸爸财务自由之路》里一针见血：<strong>决定你命运的不是你赚了多少钱，而是你的钱来自哪一个象限，以及你买的是“资产”还是“负债”。</strong>
+          </p>
+          <div class="lesson-banner">
+            <img src="assets/lesson7-cashflow.jpg" alt="挑水与修建管道概念插画" />
+          </div>
+          <p class="img-caption">图解隐喻：左边是用时间和体力日复一日挑水；右边是跨过认知之桥，亲手修好一套自动流淌的资产水渠系统。</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 01 · 直觉故事</div>
+          <h2>两类人的根本分水岭：你在用“时间换钱”，还是让“系统与钱为你工作”？</h2>
+          <p>
+            想象两个人：<strong>A 君</strong>是拿高薪的资深骨干，每个月工资 3 万，但车贷、房贷、高消费每月也要花掉 2.8 万——只要他停工三个月，生活立刻亮红灯；<strong>B 君</strong>平时克制消费、持续把闲钱投入能产生分红的优质公司股权和稳定收租资产，哪怕他一年不上班，被动现金流依然能覆盖全家的基本生活。
+          </p>
+          <div class="highlight-box">
+            <strong>颠覆常识的财富定义：</strong>《富爸爸财务自由之路》里说，真正的财富不是用“余额”衡量的，而是用<strong>“时间”</strong>衡量的——<strong>“当你完全不工作时，在现有生活水平下你还能生存的天数。”</strong>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 02 · 图文拆解与交互实验室</div>
+          <h2>ESBI 现金流四象限：你在哪一侧？</h2>
+
+          <div class="info-grid cols-2">
+            <div class="info-card">
+              <span class="info-kicker">左侧 · E（Employee 雇员）</span>
+              <h4>拥有一份工作（追求“保障”）</h4>
+              <p>无论高管还是基层，只要靠签雇佣协议出卖时间领薪水都在此象限。核心心理是用“稳定与福利”对抗对不确定性的恐惧。</p>
+            </div>
+            <div class="info-card">
+              <span class="info-kicker">左侧 · S（Self-employed 自由职业者）</span>
+              <h4>做自己的老板（追求“亲力亲为”）</h4>
+              <p>医生、律师、独立开发者、小店主。信奉“没人比我做得更好”，但一旦你停手或生病，收入立刻归零——你不是拥有企业，而是被工作拥有。</p>
+            </div>
+            <div class="info-card tone-primary">
+              <span class="info-kicker">右侧 · B（Business Owner 企业主）</span>
+              <h4>拥有一个别人为你工作的系统</h4>
+              <p>擅长组建团队与制度，哪怕离开一年，系统依然照常运转并产生现金流。核心心法是“雇用比自己更专业的人”。</p>
+            </div>
+            <div class="info-card tone-gold">
+              <span class="info-kicker">右侧 · I（Investor 投资人）</span>
+              <h4>让钱为你工作（财富转化器）</h4>
+              <p>无论你最初在哪个象限挣到第一桶金，最终都要走进 I 象限——正是在 I 象限，辛苦赚来的钱才真正转化为长期复利财富。</p>
+            </div>
+          </div>
+
+          <div class="highlight-box warning">
+            <strong>最容易被误导的真相：</strong>银行经理常说“你的自住房是你的资产”，但他没告诉你全部事实——按揭贷款是<strong>银行资产负债表上的资产</strong>，却是你口袋里的负债！判断资产与负债只有一条铁律：<strong>把钱放进你口袋的叫资产；把钱从你口袋拿走的叫负债。</strong>
+          </div>
+
+          <!-- 交互实验室 ⑧：个人现金流与财务自由度体检器 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ⑧：个人现金流自由度 & 真假资产体检</div>
+              <span class="lab-tag">拖动测算你的“财富天数”</span>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-muted); margin-bottom: 14px;">
+              拖动下方滑块模拟你的月度收支与生息资产，看看距离“右侧象限自由”还差多少，以及资产负债结构如何改变你的安全感：
+            </p>
+
+            <div class="controls-grid">
+              <div class="control-item">
+                <div class="control-top"><span>每月基本生活开支</span><span class="control-val" id="cfValExp">0.8 万</span></div>
+                <input type="range" id="cfInExp" min="0.2" max="5" step="0.1" value="0.8" />
+              </div>
+              <div class="control-item">
+                <div class="control-top"><span>可生息投资本金</span><span class="control-val" id="cfValCap">30 万</span></div>
+                <input type="range" id="cfInCap" min="0" max="500" step="10" value="30" />
+              </div>
+              <div class="control-item">
+                <div class="control-top"><span>资产年化现金流回报</span><span class="control-val" id="cfValYield">6%</span></div>
+                <input type="range" id="cfInYield" min="2" max="15" step="1" value="6" />
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-card">
+                <div class="metric-label">每月被动现金流</div>
+                <div class="metric-value" id="cfOutPassive">0.15 万</div>
+                <div class="metric-sub">睡后自动进账</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">财务自由覆盖率</div>
+                <div class="metric-value" id="cfOutRatio">18.8%</div>
+                <div class="metric-sub" id="cfOutRatioSub">达到 100% 即实现基础自由</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">富爸爸“财富生存时间”</div>
+                <div class="metric-value" id="cfOutDays">3.8 年</div>
+                <div class="metric-sub" id="cfOutDaysSub">假设完全不工作还能撑多久</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 16px;">
+              <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px;"><strong>⚡ 快速辨别：点击下方物品，看清它往你口袋塞钱还是掏钱：</strong></p>
+              <div class="preset-row" id="assetQuizRow">
+                <button class="preset-btn" onclick="checkAssetItem('home', this)">🏠 自住按揭房</button>
+                <button class="preset-btn" onclick="checkAssetItem('car', this)">🚗 分期买的新车</button>
+                <button class="preset-btn" onclick="checkAssetItem('dividend', this)">📈 优质高股息好公司</button>
+                <button class="preset-btn" onclick="checkAssetItem('shop', this)">🏪 正现金流收租商铺</button>
+              </div>
+              <div class="scenario-feedback" id="assetQuizFeedback"></div>
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 28px;">经典原著金句摘录</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <div class="quote-text">资产是能把钱放进你口袋里的东西；负债是把钱从你的口袋里取走的东西。</div>
+              <div class="quote-source">
+                <span>—— 罗伯特·清崎</span>
+                <span>出自《富爸爸财务自由之路》· 第一部分 第六章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">雇员和自由职业者都位于现金流象限图的左侧，那些从自己的企业或投资中获得现金流的人则位于现金流象限的右侧。</div>
+              <div class="quote-source">
+                <span>—— 罗伯特·清崎</span>
+                <span>出自《富爸爸财务自由之路》· 序言 / 第一章</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">S 不喜欢委派工作（因为没有人能做得更好），而真正的 B 则喜欢分配工作。B 的座右铭是：如果你有能力雇用别人为你做事，而且他们能比你做得更好时，为什么还要自己做呢？</div>
+              <div class="quote-source">
+                <span>—— 罗伯特·清崎</span>
+                <span>出自《富爸爸财务自由之路》· 第一部分 第二章</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 03 · 正反案例对照</div>
+          <h2>穷人/中产的现金流路径 vs 富人的现金流路径</h2>
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>✅ 右侧象限思维（先买资产，再享消费）</h4>
+              <ul>
+                <li><strong>收入 → 买入真资产</strong>：发工资后优先留出闲钱，持续买入能产生现金流的优质企业股权或生息资产。</li>
+                <li><strong>用资产收益买单</strong>：想买奢侈品或升级消费时，尽量用资产产生的分红/副业收益去支付，而不是透支未来工资。</li>
+                <li><strong>跨象限成长</strong>：哪怕当下在 E 象限打工，也可以一边做好本职攒本金，一边打磨进入 I 象限的投资认知。</li>
+              </ul>
+            </div>
+            <div class="compare-card bad">
+              <h4>❌ 陷入“老鼠赛跑”陷阱</h4>
+              <ul>
+                <li><strong>加薪 → 立刻加杠杆买负债</strong>：一涨工资就换豪车、背高额消费贷，账面收入高，月底结余依然为零。</li>
+                <li><strong>把消费品当投资品</strong>：误以为“买了房、买了车就是拥有资产”，忽略了持续流出的月供、维护费和折旧。</li>
+                <li><strong>永远不敢停下来</strong>：因为没有任何被动现金流兜底，一生被焦虑和“不敢丢工作”的恐惧牢牢锁死。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 04 · 认知内化与复盘</div>
+          <h2>盘点一次你自己的现金流象限</h2>
+          <div class="question-list">
+            <div class="question-item"><strong>思考 1：</strong>诚实盘点你目前的开销和已购物品里，有哪些曾被你误以为是“资产”，但按现金流方向看其实一直在从你口袋里掏钱？</div>
+            <div class="question-item"><strong>思考 2：</strong>在 E（雇员）、S（自由职业）、B（企业主）、I（投资人）四个象限里，你现在主要在哪一侧？未来 5 年，你最希望自己先打通哪一条往右侧走的桥梁？</div>
+            <div class="question-item"><strong>思考 3：</strong>清崎说“财商不是你挣了多少钱，而是你留住了多少钱、这些钱有多努力为你工作”。为了提高留存率，你现在最容易改掉的一个消费或财务习惯是什么？</div>
+          </div>
+          <textarea id="note-lesson7" class="note-area" placeholder="写下你的第七课思考笔记（自动保存，写完一键复制发给我，我们一起做导师复盘并归档）..."></textarea>
+          <div class="lesson-footer-actions">
+            <span class="save-hint" id="saveHint-lesson7">笔记会自动保存在本机</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-gold" onclick="copyNote('lesson7')">复制笔记去和 AI 讨论</button>
+              <button class="btn btn-primary" id="doneBtn-lesson7" onclick="toggleLessonDone('lesson7')">✓ 打卡完成第七课</button>
+              <button class="btn btn-secondary" onclick="switchView('lesson8')">继续第八课 →</button>
+            </div>
+          </div>
+        </div>
+        <div id="mentor-archive-lesson7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 9：第八课 货币的真相与通胀暗流 ==================== -->
+    <section id="view-lesson8" class="view">
+      <div class="lesson-wrapper">
+        <div class="lesson-header">
+          <button class="back-link" onclick="switchView('home')">← 返回认知路线图</button>
+          <div class="eyebrow">LESSON 08 · 第二卷 · 取材自《货币未来：从金本位到区块链》</div>
+          <h1 class="lesson-title">货币的真相与通胀暗流</h1>
+          <p class="lesson-lead">
+            很多人说：“投资有风险，我把钱老老实实存成现金总最安全吧？”但读完货币演变史你会惊出一身冷汗：<strong>在信用货币时代，“什么都不做、只拿现金”其实是一场注定慢动作缩水的隐性征税。</strong>
+          </p>
+          <div class="lesson-banner">
+            <img src="assets/lesson8-money.jpg" alt="货币演变从黄金到纸币到数字网络插画" />
+          </div>
+          <p class="img-caption">图解隐喻：从沉甸甸的古代金币，到随风飘散的信用纸币，再到算法限量的数字网络——货币史本质是一部“寻找硬通货”的历史。</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 01 · 直觉故事</div>
+          <h2>雅浦岛巨石与“软通货陷阱”：为什么容易增发的东西注定让你变穷？</h2>
+          <p>
+            太平洋上的雅浦岛居民，曾经用从几百公里外划独木舟艰难运回来的巨型石盘（莱石）当货币。因为开采运输极难，几百年间岛上石币总数几乎不变，大家存钱非常安心。
+          </p>
+          <p>
+            直到 1871 年，一个叫奥基弗的船长开着现代大船、带着炸药帮岛民批量开采运回无数巨石——瞬间击穿了石币的稀缺性，岛上原有居民几代人攒下的财富顷刻间大幅缩水！历史上，<strong>贝壳、玻璃珠、白银乃至无数滥发的纸币</strong>，全都死在同一个规律下——<strong>《货币未来》称之为“软通货陷阱”</strong>。
+          </p>
+          <div class="highlight-box">
+            <strong>衡量货币的终极尺子——“存量-增量比”：</strong>已有总量（存量）÷ 每年新产出的量（增量）。比值越高，别人越难随便增发稀释你，货币就越“硬”。黄金几千年来胜出，正因为地球上每年新挖出的黄金只占总存量的 <strong>1.5%~2%</strong>，谁也印不出黄金！
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 02 · 图文拆解与交互实验室</div>
+          <h2>从黄金到法币再到数字时代：钱为什么越来越“软”？</h2>
+
+          <div class="info-grid cols-3">
+            <div class="info-card tone-gold">
+              <span class="info-kicker">第一阶段 · 金本位时代</span>
+              <h4>极高硬度，但难便携</h4>
+              <p>黄金不生锈、无法凭空合成，保护了长期储蓄者的购买力。但实体黄金太重不方便跨国结算，被迫集中存进银行后，逐渐被纸质收据替代。</p>
+            </div>
+            <div class="info-card tone-danger">
+              <span class="info-kicker">第二阶段 · 政府信用法币</span>
+              <h4>脱钩黄金，复利式增发</h4>
+              <p>1971 年美元彻底脱钩黄金后，全球进入纯信用纸币时代。纸币印刷成本几乎为零，各国广义货币（M2）长期复利增长，现金购买力逐年被悄悄稀释。</p>
+            </div>
+            <div class="info-card tone-primary">
+              <span class="info-kicker">第三阶段 · 数字稀缺探索</span>
+              <h4>用算法重建“绝对硬度”</h4>
+              <p>区块链与比特币尝试用密码学设定总量上限与点对点清算，试图同时解决“不被随便增发”与“全球自由转移”两大难题（波动极大，认知未透前切勿盲目重仓）。</p>
+            </div>
+          </div>
+
+          <!-- 交互实验室 ⑨：30 年通胀购买力吞噬模拟器 -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验室 ⑨：「30 年通胀暗流」现金购买力吞噬器</div>
+              <span class="lab-tag">看看“只存现金”的真实代价</span>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-muted); margin-bottom: 16px;">
+              假设你今天手里有 <strong>100 万元现金</strong>。拖动年均货币稀释/通胀率和存放年限，对比<strong>红色曲线（只存现金不投资）</strong>与<strong>绿色曲线（配置能跑赢通胀的优质生息资产）</strong>的真实购买力鸿沟：
+            </p>
+
+            <div class="controls-grid">
+              <div class="control-item">
+                <div class="control-top"><span>初始资金</span><span class="control-val" id="infValBase">100 万</span></div>
+                <input type="range" id="infInBase" min="10" max="500" step="10" value="100" />
+              </div>
+              <div class="control-item">
+                <div class="control-top"><span>年均货币稀释/通胀率</span><span class="control-val" style="color: var(--danger);" id="infValRate">6%</span></div>
+                <input type="range" id="infInRate" min="2" max="12" step="1" value="6" />
+              </div>
+              <div class="control-item">
+                <div class="control-top"><span>跨越年限</span><span class="control-val" id="infValYears">25 年</span></div>
+                <input type="range" id="infInYears" min="5" max="40" step="1" value="25" />
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-card">
+                <div class="metric-label">只拿现金的剩余真实购买力</div>
+                <div class="metric-value danger" id="infOutCash">23.3 万</div>
+                <div class="metric-sub" id="infOutShrink">购买力蒸发 76.7%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">配置优质资产（年化 10%）真实购买力</div>
+                <div class="metric-value" id="infOutAsset">250.9 万</div>
+                <div class="metric-sub">扣除通胀后净增厚购买力</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">两种选择的最终财富鸿沟</div>
+                <div class="metric-value" id="infOutGap">10.8 倍</div>
+                <div class="metric-sub">同样起点，不同认知的结局</div>
+              </div>
+            </div>
+
+            <div class="chart-stage">
+              <svg id="inflationChart" viewBox="0 0 720 230"></svg>
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-serif); font-size: 18px; color: var(--primary); margin-top: 28px;">经典原著金句摘录</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <div class="quote-text">任何物品，一旦被用作价值存储的载体，都会带来供给的增加；任何供给可以轻易大量增加的物品，一旦被选择成为价值存储的载体，都会毁灭存储者的财富。</div>
+              <div class="quote-source">
+                <span>—— 赛费迪安·阿莫斯</span>
+                <span>出自《货币未来：从金本位到区块链》· 第一章《软通货陷阱》</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">在法定货币不再和黄金挂钩之后，纸币的供给量增速高于黄金。1971 年，美国的 M2 约为 6000 亿美元，而如今已超过 12 万亿美元，年均增长 6.7%。</div>
+              <div class="quote-source">
+                <span>—— 赛费迪安·阿莫斯</span>
+                <span>出自《货币未来：从金本位到区块链》· 第四章《政府货币》</span>
+              </div>
+            </div>
+            <div class="quote-card">
+              <div class="quote-text">货币购买力的下降类似于一种税收或征用，在名义价值不变的掩护下，降低了货币的实际价值。</div>
+              <div class="quote-source">
+                <span>—— 赛费迪安·阿莫斯</span>
+                <span>出自《货币未来：从金本位到区块链》· 第五章《货币和时间偏好》</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 03 · 正反案例对照</div>
+          <h2>对抗通胀的正确姿势 vs 错误焦虑</h2>
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>✅ 拥抱“抗通胀硬资产”（低时间偏好）</h4>
+              <ul>
+                <li><strong>优质企业股权</strong>：拥有定价权的好公司，产品可以跟着通胀温和涨价，把货币贬值的压力转嫁出去，同时持续创造自由现金流。</li>
+                <li><strong>留足备用金，余钱配资产</strong>：现金只留够生活应急与等待好机会的子弹，长期闲钱放在优质生息资产里跑赢印钞速度。</li>
+                <li><strong>看清“名义”与“实际”</strong>：不被账面数字不变的幻觉迷惑，用真实购买力衡量长期财富。</li>
+              </ul>
+            </div>
+            <div class="compare-card bad">
+              <h4>❌ 两种极端错误反应</h4>
+              <ul>
+                <li><strong>死守全部现金一辈子</strong>：表面上“一分钱没亏”，25 年后才发现当年的一套房如今只够买半个车位。</li>
+                <li><strong>因害怕通胀而病急乱投医</strong>：听说钱会贬值就恐慌冲进自己完全看不懂的高风险资产或骗局，通胀每年偷你 5%，瞎折腾一年直接亏掉 60%！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">STEP 04 · 认知内化与复盘</div>
+          <h2>站在宏观货币视角，重新审视“为什么要投资”</h2>
+          <div class="question-list">
+            <div class="question-item"><strong>思考 1：</strong>回想你小时候（比如 10~15 年前）一碗面、一杯奶茶或理一次发的价格，再对比今天的价格——这种亲身感受到的购买力变化，让你对“只存现金最安全”有什么新看法？</div>
+            <div class="question-item"><strong>思考 2：</strong>书里提到“高通胀会推高人们的时间偏好（变得急功近利、不想储蓄）”。你观察身边或社会上，有没有哪些现象正是因为大家对钱贬值的焦虑而产生的？</div>
+            <div class="question-item"><strong>思考 3：</strong>把第 1~8 课串起来：既然现金长期贬值，而瞎投资又可能大亏，你现在心目中普通人最稳妥的<strong>“攻守平衡资产配置观念”</strong>应该长什么样？</div>
+          </div>
+          <textarea id="note-lesson8" class="note-area" placeholder="写下你的第八课思考笔记（自动保存，写完一键复制发给我，我们一起深度复盘并归档）..."></textarea>
+          <div class="lesson-footer-actions">
+            <span class="save-hint" id="saveHint-lesson8">笔记会自动保存在本机</span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-gold" onclick="copyNote('lesson8')">复制笔记去和 AI 讨论</button>
+              <button class="btn btn-primary" id="doneBtn-lesson8" onclick="toggleLessonDone('lesson8')">✓ 打卡完成第八课</button>
+              <button class="btn btn-secondary" onclick="switchView('notes')">查看全部笔记与档案 →</button>
+            </div>
+          </div>
+        </div>
+        <div id="mentor-archive-lesson8"></div>
       </div>
     </section>
 
@@ -1296,8 +1708,8 @@
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 投资基石</span>
-            <span class="kpi-num" id="kpiLessons">0 / 6 课</span>
-            <span class="kpi-sub">6 门深度精读 + 7 个交互实验室 →</span>
+            <span class="kpi-num" id="kpiLessons">0 / 8 课</span>
+            <span class="kpi-sub">8 门深度精读 + 9 个交互实验室 →</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
@@ -1392,10 +1804,22 @@
                 <td><span class="badge badge-live">v2.0 已融入</span></td>
               </tr>
               <tr>
-                <td><strong>《富爸爸财务自由之路》/《货币未来》/《逻辑与哲学》</strong></td>
-                <td>财商现金流象限、货币演变史、严密逻辑思考工具</td>
-                <td>番外拓展模块</td>
-                <td><span class="badge badge-soon">持续迭代储备</span></td>
+                <td><strong>《富爸爸财务自由之路》</strong></td>
+                <td>ESBI 现金流四象限、真假资产唯一判准与财富天数</td>
+                <td>第七课</td>
+                <td><span class="badge badge-live">v5.1 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《货币未来：从金本位到区块链》</strong></td>
+                <td>货币硬度（存量-增量比）、软通货陷阱、通胀暗流与时间偏好</td>
+                <td>第八课</td>
+                <td><span class="badge badge-live">v5.1 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《逻辑与哲学：现代逻辑导论》</strong></td>
+                <td>严密逻辑思考工具、识破谬误与独立判断</td>
+                <td>第九课 / 番外拓展</td>
+                <td><span class="badge badge-soon">v5.2 计划精读</span></td>
               </tr>
             </tbody>
           </table>
@@ -1412,7 +1836,7 @@
     </button>
     <button class="tab-item" id="tab-courses" onclick="openCourseSheet()">
       <span class="tab-icon">📖</span>
-      <span>六大课程</span>
+      <span>核心课程</span>
     </button>
     <button class="tab-item" id="tab-graph" onclick="switchView('graph')">
       <span class="tab-icon">📚</span>
@@ -1447,6 +1871,6 @@
   <script src="wiki/data-part1.js?v=5.0"></script>
   <script src="wiki/data-part2.js?v=5.0"></script>
   <script src="wiki/wiki-app.js?v=5.0"></script>
-  <script src="app.js?v=5.0"></script>
+  <script src="app.js?v=5.1"></script>
 </body>
 </html>
