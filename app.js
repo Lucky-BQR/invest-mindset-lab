@@ -246,7 +246,7 @@ function renderExtraVolumes() {
     }).join('');
 
     return `
-      <div class="vol-section" data-vol="${vm.vol}">
+      <div class="vol-section hidden" data-vol="${vm.vol}">
         <div class="section-head">
           <div>
             <h2 class="section-title">${escapeHtml(vm.title)}</h2>

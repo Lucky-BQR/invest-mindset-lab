@@ -2025,12 +2025,30 @@ input[type="range"] {
   transform: translateY(0);
 }
 
-/* v6.0 五大卷 30 课分卷筛选与抽屉分组 */
+/* v6.0 六大卷 42 课分卷筛选与抽屉分组 */
 .vol-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 860px) {
+  .vol-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+  }
+  .vol-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .vol-tab-btn {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    padding: 7px 13px;
+  }
 }
 
 .vol-tab-btn {
