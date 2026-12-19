@@ -166,9 +166,7 @@ function syncProgressUI() {
   const doneCount = LESSONS.filter(l => Boolean(appState.completed[l.id])).length;
   const progressText = document.getElementById('progressText');
   if (progressText) {
-    progressText.textContent = window.innerWidth <= 860
-      ? `${doneCount}/${LESSONS.length}`
-      : `已修习 ${doneCount} / ${LESSONS.length} 课`;
+    progressText.textContent = `${doneCount}/${LESSONS.length}`;
   }
   renderMobileSheetList();
 
@@ -238,15 +236,14 @@ function renderNotesSummary() {
   box.innerHTML = LESSONS.map(item => {
     const content = (appState.notes[item.id] || '').trim();
     const isDone = appState.completed[item.id] ? '已完成 ✓' : '学习中';
+    const bodyText = content ? escapeHtml(content) : '还没有写下思考笔记，去课程末尾记录一下你的感悟吧。';
     return `
-      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px; flex-wrap:wrap;">
-          <strong style="color: var(--primary); font-family: var(--font-serif); font-size: 16px;">${item.title}</strong>
-          <span class="badge ${appState.completed[item.id] ? 'badge-done' : 'badge-live'}">${isDone}</span>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px; flex-wrap:nowrap;">
+          <strong style="color: var(--primary); font-family: var(--font-serif); font-size: 15.5px; min-width: 0;">${item.title}</strong>
+          <span class="badge ${appState.completed[item.id] ? 'badge-done' : 'badge-live'}" style="flex-shrink:0;">${isDone}</span>
         </div>
-        <p style="font-size: 14px; color: ${content ? 'var(--text)' : 'var(--text-light)'}; white-space: pre-wrap;">
-          ${content ? escapeHtml(content) : '还没有写下思考笔记，去课程末尾记录一下你的感悟吧。'}
-        </p>
+        <p style="font-size: 14px; color: ${content ? 'var(--text)' : 'var(--text-light)'}; white-space: pre-wrap;">${bodyText}</p>
       </div>
     `;
   }).join('');
@@ -528,11 +525,17 @@ function renderCompoundLab() {
   document.getElementById('outShockLoss').textContent = `永久蒸发 ${formatMoney(finalNormal - finalShock)}`;
 
   const svg = document.getElementById('compoundChart');
-  const W = 720, H = 230;
-  const padL = 58, padR = 24, padT = 22, padB = 34;
+  const isMobile = window.innerWidth <= 640;
+  const W = isMobile ? 360 : 720;
+  const H = isMobile ? 220 : 230;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const padL = isMobile ? 54 : 58;
+  const padR = isMobile ? 16 : 24;
+  const padT = 22, padB = 32;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const maxVal = Math.max(finalNormal, principal * 2);
+  const axisFont = isMobile ? 11.5 : 11;
 
   const xPos = y => padL + (y / years) * plotW;
   const yPos = v => padT + plotH - (v / maxVal) * plotH;
@@ -554,13 +557,13 @@ function renderCompoundLab() {
     const yy = yPos(val);
     return `
       <line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="${cGrid}" stroke-dasharray="3 3"/>
-      <text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${cAxis}">${formatMoney(val)}</text>
+      <text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="${axisFont}" fill="${cAxis}">${formatMoney(val)}</text>
     `;
   }).join('');
 
   const year10Marker = years > 10 ? `
     <line x1="${xPos(10).toFixed(1)}" y1="${padT}" x2="${xPos(10).toFixed(1)}" y2="${padT + plotH}" stroke="${cGold}" stroke-width="1.4" stroke-dasharray="4 4"/>
-    <text x="${(xPos(10) + 6).toFixed(1)}" y="${padT + 14}" font-size="11.5" font-weight="600" fill="${cGoldText}">第10年分水岭</text>
+    <text x="${(xPos(10) + 6).toFixed(1)}" y="${padT + 14}" font-size="${isMobile ? 11.5 : 11.5}" font-weight="600" fill="${cGoldText}">第10年分水岭</text>
   ` : '';
 
   const shockSvg = showShock ? `
@@ -581,9 +584,9 @@ function renderCompoundLab() {
     <path d="${pathNormal}" fill="none" stroke="${cPrimary}" stroke-width="3"/>
     <circle cx="${xPos(years).toFixed(1)}" cy="${yPos(finalNormal).toFixed(1)}" r="5" fill="${cPrimary}"/>
     ${shockSvg}
-    <text x="${padL}" y="${H - 8}" font-size="11" fill="${cAxis}">第 0 年</text>
-    <text x="${xPos(Math.floor(years / 2)).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${cAxis}">第 ${Math.floor(years / 2)} 年</text>
-    <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="${cAxis}">第 ${years} 年</text>
+    <text x="${padL}" y="${H - 8}" font-size="${axisFont}" fill="${cAxis}">第 0 年</text>
+    <text x="${xPos(Math.floor(years / 2)).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="${axisFont}" fill="${cAxis}">第 ${Math.floor(years / 2)} 年</text>
+    <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="${axisFont}" fill="${cAxis}">第 ${years} 年</text>
   `;
 }
 
@@ -865,7 +868,7 @@ function renderMoatRadar() {
     return v;
   });
 
-  const cx = 160, cy = 148, R = 96;
+  const cx = 180, cy = 152, R = 86;
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   const cPrimary = isDark ? '#52B788' : '#1B4332';
   const cGrid = isDark ? '#2A2A2A' : '#DED4C5';
@@ -881,12 +884,21 @@ function renderMoatRadar() {
     return `<polygon points="${pts}" fill="none" stroke="${cGrid}" stroke-width="1"/>`;
   }).join('');
 
+  const labelAnchors = ['middle', 'start', 'start', 'end', 'end'];
+  const labelOffsets = [
+    [0, -14],
+    [12, 4],
+    [10, 14],
+    [-10, 14],
+    [-12, 4]
+  ];
+
   const axes = [0, 1, 2, 3, 4].map(i => {
     const [x, y] = pt(i, 1);
-    const [lx, ly] = pt(i, 1.24);
+    const [dx, dy] = labelOffsets[i];
     return `
       <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${cGrid}" stroke-width="1"/>
-      <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="${cText}">${moatLabels[i]}</text>
+      <text x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${labelAnchors[i]}" font-size="12.5" font-weight="600" fill="${cText}">${moatLabels[i]}</text>
     `;
   }).join('');
 
@@ -992,7 +1004,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initNotes();
   renderMentorArchives();
   renderMobileSheetList();
-  window.addEventListener('resize', syncProgressUI);
+  window.addEventListener('resize', () => {
+    syncProgressUI();
+    renderCompoundLab();
+  });
 
   // 初始化全部 7 个交互实验室
   renderCompoundLab();

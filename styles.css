@@ -863,7 +863,7 @@ input[type="range"] {
 
 .chart-stage svg {
   width: 100%;
-  height: 230px;
+  height: auto;
   display: block;
 }
 
@@ -1400,6 +1400,12 @@ input[type="range"] {
 
   .brand {
     gap: 9px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .brand-text {
     min-width: 0;
   }
 
@@ -1419,6 +1425,11 @@ input[type="range"] {
   }
 
   .brand-sub {
+    display: none;
+  }
+
+  .progress-prefix,
+  .progress-suffix {
     display: none;
   }
 
@@ -1644,7 +1655,12 @@ input[type="range"] {
   }
 
   .chart-stage svg {
-    height: 195px;
+    height: auto;
+  }
+
+  .course-meta {
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .scenario-card {

@@ -33,7 +33,7 @@
         <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换纯黑护眼 / 宣纸浅色模式">☀️ 浅色</button>
         <div class="progress-pill">
           <span class="progress-dot"></span>
-          <span id="progressText">已修习 0 / 6 课</span>
+          <span><span class="progress-prefix">已修习 </span><span id="progressText">0 / 6</span><span class="progress-suffix"> 课</span></span>
         </div>
       </div>
     </div>
@@ -289,7 +289,7 @@
             </div>
 
             <div class="chart-stage">
-              <svg id="compoundChart" viewBox="0 0 720 230" preserveAspectRatio="none"></svg>
+              <svg id="compoundChart" viewBox="0 0 720 230"></svg>
             </div>
 
             <label class="toggle-row">
@@ -770,15 +770,17 @@
           <h2>盯住市场先生的皮夹子，而不是他的脑瓜子</h2>
 
           <div class="infographic">
-            <svg viewBox="0 0 760 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="安全边际双曲线概念图">
-              <rect class="svg-card" x="14" y="16" width="732" height="152" rx="14" stroke-width="1.5"/>
-              <line x1="60" y1="126" x2="700" y2="52" stroke="var(--primary)" stroke-width="3" stroke-dasharray="8 5"/>
-              <text class="svg-text-primary" x="565" y="46" font-size="13" font-weight="700">企业内在价值（稳步上升）</text>
+            <svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="安全边际双曲线概念图">
+              <rect class="svg-card" x="4" y="4" width="412" height="167" rx="12" stroke-width="1.4"/>
+              <line x1="26" y1="128" x2="394" y2="44" stroke="var(--primary)" stroke-width="3" stroke-dasharray="7 5"/>
+              <text class="svg-text-primary" x="390" y="34" text-anchor="end" font-size="13" font-weight="700">内在价值（稳步上升）</text>
 
-              <path d="M 60 112 Q 160 40, 260 118 T 460 128 T 660 36" fill="none" stroke="var(--gold)" stroke-width="3"/>
-              <text class="svg-text-gold" x="130" y="64" font-size="12.5" font-weight="700">狂热高估区（危险·别追高）</text>
-              <circle cx="445" cy="128" r="7" fill="var(--primary)"/>
-              <text class="svg-text-primary" x="355" y="154" font-size="13" font-weight="700">★ 恐惧打折区（巨大安全边际·击球甜点）</text>
+              <path d="M 26 116 Q 92 26, 158 112 T 280 132 T 394 34" fill="none" stroke="var(--gold)" stroke-width="3"/>
+              <circle cx="94" cy="70" r="5" fill="var(--danger)"/>
+              <text class="svg-text-danger" x="94" y="54" text-anchor="middle" font-size="12" font-weight="700">狂热高估区（别追高）</text>
+
+              <circle cx="272" cy="130" r="6.5" fill="var(--primary)"/>
+              <text class="svg-text-primary" x="256" y="156" text-anchor="middle" font-size="12.5" font-weight="700">★ 恐惧打折区（巨大安全边际）</text>
             </svg>
           </div>
 
@@ -1000,7 +1002,7 @@
               </div>
 
               <div class="radar-stage">
-                <svg id="moatRadar" viewBox="0 0 320 290"></svg>
+                <svg id="moatRadar" viewBox="0 0 360 300"></svg>
                 <div class="radar-verdict" id="moatVerdict"></div>
               </div>
             </div>
