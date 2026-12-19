@@ -12,12 +12,12 @@ const EXTRA_COURSE_MAP = {};
 EXTRA_COURSES.forEach(c => { EXTRA_COURSE_MAP[c.id] = c; });
 
 const VOLUMES_META = [
-  { vol: 1, tag: 'VOL. 01', icon: '🏛️', shortTitle: '价值投资六大基石', title: '第一卷 · 价值投资六大基石（01–06 课）', sub: '先立底层骨架：复利、买公司、能力圈、安全边际、护城河与人性弱点，配 7 个经典交互实验室。' },
-  { vol: 2, tag: 'VOL. 02', icon: '🌐', shortTitle: '财富格局与宏观视野', title: '第二卷 · 财富格局与宏观视野（07–12 课）', sub: '跳出微观选股：现金流四象限、货币史与通胀暗流、逻辑防错、坐赢纪律、阿德勒心态与利率周期。' },
-  { vol: 3, tag: 'VOL. 03', icon: '🔍', shortTitle: '看懂商业与财报排雷', title: '第三卷 · 看懂商业与财报排雷（13–18 课）', sub: '学会看生意家底：轻重商业模式、自由现金流照妖镜、杜邦 ROE、资产负债表排雷、管理层与定价权。' },
-  { vol: 4, tag: 'VOL. 04', icon: '⚖️', shortTitle: '估值直觉与仓位风控', title: '第四卷 · 估值直觉与仓位风控（19–24 课）', sub: '把胜率握在手里：DCF 毛估估、低估值陷阱、凯利仓位、卖出三原则、机会成本与黑天鹅反脆弱。' },
-  { vol: 5, tag: 'VOL. 05', icon: '🧭', shortTitle: '周期博弈与投资修行', title: '第五卷 · 周期博弈与投资修行（25–30 课）', sub: '构建长期系统：市场情绪四季、逆向布局、信息降噪、买入检查清单、决策复盘与人生终极归宿。' },
-  { vol: 6, tag: 'VOL. 06', icon: '📚', shortTitle: '传世名著精读馆', title: '第六卷 · 世界级传世名著精读馆（31–42 课）', sub: '一书一课精读 12 本巅峰神作：格雷厄姆、马克斯、费雪、林奇、塔勒布、卡尼曼、豪泽尔、达利欧、李录、巴菲特、勒庞与纳瓦尔。' }
+  { vol: 1, tag: 'VOL. 01', roman: 'I', shortTitle: '价值投资六大基石', title: '第一卷 · 价值投资六大基石（01–06 课）', sub: '复利、买公司、能力圈、安全边际、护城河与人性弱点，配 7 个经典交互实验室。' },
+  { vol: 2, tag: 'VOL. 02', roman: 'II', shortTitle: '财富格局与宏观视野', title: '第二卷 · 财富格局与宏观视野（07–12 课）', sub: '现金流四象限、货币史与通胀暗流、逻辑防错、坐赢纪律、阿德勒心态与利率周期。' },
+  { vol: 3, tag: 'VOL. 03', roman: 'III', shortTitle: '看懂商业与财报排雷', title: '第三卷 · 看懂商业与财报排雷（13–18 课）', sub: '轻重商业模式、自由现金流照妖镜、杜邦 ROE、资产负债表排雷、管理层与定价权。' },
+  { vol: 4, tag: 'VOL. 04', roman: 'IV', shortTitle: '估值直觉与仓位风控', title: '第四卷 · 估值直觉与仓位风控（19–24 课）', sub: 'DCF 毛估估、低估值陷阱、凯利仓位、卖出三原则、机会成本与黑天鹅反脆弱。' },
+  { vol: 5, tag: 'VOL. 05', roman: 'V', shortTitle: '周期博弈与投资修行', title: '第五卷 · 周期博弈与投资修行（25–30 课）', sub: '市场情绪四季、逆向布局、信息降噪、买入检查清单、决策复盘与人生终极归宿。' },
+  { vol: 6, tag: 'VOL. 06', roman: 'VI', shortTitle: '传世名著精读馆', title: '第六卷 · 世界级传世名著精读馆（31–42 课）', sub: '一书一课精读 12 本巅峰神作：格雷厄姆、马克斯、费雪、林奇、塔勒布、卡尼曼、豪泽尔、达利欧、李录、巴菲特、勒庞与纳瓦尔。' }
 ];
 
 const LESSONS = [
@@ -233,10 +233,10 @@ function renderBookshelf() {
     const pct = volLessons.length ? Math.round((doneCnt / volLessons.length) * 100) : 0;
     return `
       <article class="volume-card" onclick="openVolumePage(${vm.vol})">
+        <span class="volume-roman" aria-hidden="true">${vm.roman}</span>
         <div>
           <div class="volume-card-top">
             <span class="volume-tag">${vm.tag} · ${volLessons.length} 课</span>
-            <span class="volume-icon">${vm.icon}</span>
           </div>
           <h3>${escapeHtml(vm.shortTitle)}</h3>
           <p>${escapeHtml(vm.sub)}</p>
@@ -297,7 +297,7 @@ function openVolumePage(volNum) {
         </div>
       </div>
       <div class="eyebrow">${vm.tag} · 共 ${volLessons.length} 堂深度精读</div>
-      <h1 class="volume-page-title">${vm.icon} ${escapeHtml(vm.title)}</h1>
+      <h1 class="volume-page-title">${escapeHtml(vm.title)}</h1>
       <p class="volume-page-sub">${escapeHtml(vm.sub)}</p>
       <div class="volume-progress-row">
         <span>本卷进度：已修习 ${doneCnt} / ${volLessons.length} 课（${pct}%）</span>
