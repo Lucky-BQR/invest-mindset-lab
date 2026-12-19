@@ -470,19 +470,20 @@ function renderDynamicLesson(lessonId) {
 
 function syncDashboardKPIs() {
   const doneCount = LESSONS.filter(l => Boolean(appState.completed[l.id])).length;
-  const kpiL = document.getElementById('kpiLessons');
-  if (kpiL) kpiL.textContent = `${doneCount} / ${LESSONS.length} 课`;
+  document.querySelectorAll('#kpiLessons').forEach(el => {
+    el.textContent = `${doneCount} / ${LESSONS.length} 课`;
+  });
 
-  const kpiM = document.getElementById('kpiModels');
-  if (kpiM) {
-    if (typeof loadWikiStorage === 'function') loadWikiStorage();
-    const doneCnt = typeof wikiDone !== 'undefined' ? wikiDone.size : 0;
-    const totalTerms = typeof getAllWikiTerms === 'function' ? getAllWikiTerms().length : 170;
-    kpiM.textContent = `${doneCnt} / ${totalTerms} 词条`;
-  }
+  if (typeof loadWikiStorage === 'function') loadWikiStorage();
+  const doneCnt = typeof wikiDone !== 'undefined' ? wikiDone.size : 0;
+  const totalTerms = typeof getAllWikiTerms === 'function' ? getAllWikiTerms().length : 454;
+  document.querySelectorAll('#kpiModels').forEach(el => {
+    el.textContent = `${doneCnt} / ${totalTerms} 词条`;
+  });
 
-  const kpiA = document.getElementById('kpiArchives');
-  if (kpiA) kpiA.textContent = `${mentorArchives.length} 份复盘`;
+  document.querySelectorAll('#kpiArchives').forEach(el => {
+    el.textContent = `${mentorArchives.length} 份复盘`;
+  });
 }
 
 function updateReadProgressBar() {
