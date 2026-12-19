@@ -2,6 +2,7 @@
 const KG_STORAGE_KEY = 'zhixing_kg_explored_v2';
 
 const KG_DOMAINS = {
+  invest:  { label: '投资与财富',   color: '#F59E0B', lightColor: '#B45309' },
   math:    { label: '数学与概率',   color: '#52B788', lightColor: '#1B4332' },
   physics: { label: '物理与工程',   color: '#4EA8DE', lightColor: '#1D5B85' },
   econ:    { label: '商业与经济',   color: '#E0B276', lightColor: '#A66F2C' },
@@ -16,8 +17,50 @@ const KG_DOMAINS = {
   ai:      { label: 'AI 与信息论',  color: '#48CAE4', lightColor: '#0077B6' }
 };
 
-// 100 个跨学科底层模型（含冷门边角料神技）：[id, name, domain, tagline, principle, mapping, example]
+// 110 个跨学科底层模型（含独立“投资与财富”大类 + 冷门边角料神技）：[id, name, domain, tagline, principle, mapping, example]
 const RAW_KG_NODES = [
+  // 零、投资与财富（独立大类 · 10）
+  ['dcf_value', '内在价值与现金流折现（DCF）', 'invest', '一切资产定价的终极锚：公司值多少钱，等于未来一辈子能赚出的自由现金流折现。',
+   '买股票不是买一张彩票，而是买企业未来所有净现金流的现值总和。没有现金流支撑的故事，估值终将归零。',
+   '遇到任何热门题材股，先问：它未来 10 年到底能实打实赚回多少真金白银？算不清就别碰。',
+   '段永平说“不产生现金流的净资产没有价值”；巴菲特估值体系的唯一底层公式。'],
+  ['margin_safety', '安全边际（投资基石）', 'invest', '用 5 毛钱买值 1 块钱的好生意，算错了少受伤，算对了赚大钱。',
+   '格雷厄姆提出的投资第一铁律：承认人类估算必然有误差，因此只在市场报价远低于保守内在价值时才出手。',
+   '好公司买贵了也能套十年；耐心等到打大折的甜点价，安全边际同时兼顾了风控与高回报。',
+   '100 亿价值的生意 60 亿买下，哪怕业绩缩水 30% 依然盈利。'],
+  ['mr_market', '市场先生（价格 vs 价值）', 'invest', '每天上门乱报价的情绪化合伙人——利用他的皮夹子，别听他的脑瓜子。',
+   '短期股市是投票机（由恐惧与贪婪驱动），长期股市是称重机（由企业真实盈利与现金流驱动）。',
+   '暴跌时市场先生恐慌贱卖，正是捡便宜好生意的机会；暴涨狂热时，不妨礼貌地把筹码卖给他。',
+   '1987 年巴菲特致股东信经典寓言；优质公司在宏观恐慌期的黄金坑。'],
+  ['value_trap', '估值陷阱（便宜陷阱）', 'invest', '表面市盈率极低、跌了 70%，实则是正在被时代淘汰的烂公司。',
+   '静态低 PE/PB 反映的只是过去辉煌的利润，如果商业模式已经恶化、盈利持续萎缩，今天的低估值明天会变成超高估值。',
+   '别只因为“跌得够多、看起来很便宜”就抄底；质量永远排在价格前面，烂生意再便宜也别买。',
+   '胶卷时代的柯达、功能机末期的诺基亚，下跌途中市盈率看起来曾极度“便宜”。'],
+  ['owner_earnings', '股东利润（自由现金流）', 'invest', '账面净利润可能是纸面富贵，扣完维持性资本支出剩下的才是真钱。',
+   '巴菲特 1986 年信定义：报告利润 + 折旧摊销 - 维持长期竞争力必需的资本开支。很多重资产公司账面赚钱，现金全拿去买新设备了。',
+   '区分“印钞机”和“苦命厂”：像富士康这类重资产代工自由现金流极薄，而顶级软件与消费品牌现金流滚滚而来。',
+   '苹果与腾讯每年千亿级自由现金流并大笔回购；传统重资产航空与制造业。'],
+  ['asset_alloc', '资产配置与低相关性', 'invest', '金融界唯一的“免费午餐”，是把钱分散在涨跌不同步的大类资产上。',
+   '买 10 只同板块股票不是分散（跌起来一起跌）；真正降低波动又保住复利的是跨资产配置（现金/债券/优质股权/黄金等低相关资产）。',
+   '留足 6~12 个月应急现金 + 长期闲钱配置核心优质资产，让你在任何宏观风暴里都能睡得着觉。',
+   '桥水全天候策略；家庭“应急现金 + 稳健固收 + 长期权益”三层结构。'],
+  ['vol_vs_risk', '波动率 ≠ 永久性本金损失', 'invest', '价格上下晃动不是真风险，本金再也回不来才是唯一真风险。',
+   '学院派金融常用股价波动幅度衡量风险，但价值投资者认为：只要好生意根基未坏，短期下跌 30% 只是波动（甚至机会）；加杠杆爆仓或买到造假退市股才是永久性损失。',
+   '分清“账面浮亏”和“真实亏损”：定投优质资产中途 -28% 是波动，而借钱炒妖股腰斩割肉是真风险。',
+   '巴菲特说：我宁愿要颠簸的 15% 年化回报，也不要平稳的 12%。'],
+  ['fat_pitch', '击球区（等待甜点球）', 'invest', '投资没有“三振出局”规则，你可以放过 99 个平庸球，只等最舒服的那个。',
+   '棒球手不挥棒三次就出局，但投资者可以站在打击区看几百个机会都不出手——直到能力圈内、护城河宽、安全边际足的“甜点球”飞过来再重手一击。',
+   '面对贵得离谱的心仪公司，上上策就是按兵不动、耐心等待，绝不因为手痒去打坏球。',
+   '巴菲特一生最核心的财富，其实只来自不到 20 次重手挥棒。'],
+  ['capital_alloc', '资本配置能力（ROIC）', 'invest', '同样赚 1 亿元，好管理层能再滚出 25% 回报，烂管理层全拿去瞎并购败光。',
+   '企业赚到利润后只有五个去处：再投资主业、并购、还债、分红、回购。长期看，投入资本回报率（ROIC）与管理层资本配置水平直接决定复利上限。',
+   '看公司别只看今年赚多少，看过去 5 年它把赚来的钱花哪去了——是回购分红回馈股东，还是跨界乱投资亏光？',
+   '丹纳赫与伯克希尔堪称人类商业史上最顶级的资本配置机器。'],
+  ['liquidity_mismatch', '流动性与期限错配（爆仓总根源）', 'invest', '用“随时要还的短期钱”去买“长期波动的资产”，是史上所有金融崩溃的总剧本。',
+   '即便底层资产长期极度优质，只要资金期限短于资产兑现周期，一旦市场短期恐慌流动性枯竭，就会被迫在最低点清盘出局。',
+   '为什么必须用“不影响生活和人生进程的闲钱”投资？因为长钱配长资产，永远不会被逼在黎明前割肉。',
+   '2008 雷曼兄弟与硅谷银行倒闭（借短买长）；散户用信用卡/短期借款抄底被强平。'],
+
   // 一、数学与概率 (10)
   ['compounding', '复利效应', 'math', '利滚利的指数爆发，前十年平缓，后二十年惊涛骇浪。',
    '当增量不断重新投入基数产生新增量时，增长曲线呈指数陡升；其最大天敌是中途归零或大回撤。',
@@ -447,8 +490,20 @@ const KG_NODES = RAW_KG_NODES.map(([id, name, domain, tagline, principle, mappin
   id, name, domain, tagline, principle, mapping, example
 }));
 
-// 160+ 条高密度跨学科关联连线（编织真正的复杂认知网络）
+// 250+ 条高密度跨学科关联连线（编织以“投资与财富”为独立核心大类的超级认知网络）
 const KG_EDGES = [
+  // 投资与财富独立大类跨界桥梁
+  ['dcf_value', 'owner_earnings'], ['dcf_value', 'margin_safety'], ['dcf_value', 'compounding'], ['dcf_value', 'first_principles'],
+  ['margin_safety', 'redundancy'], ['margin_safety', 'mr_market'], ['margin_safety', 'asymmetry'], ['margin_safety', 'fat_pitch'],
+  ['mr_market', 'social_proof'], ['mr_market', 'narrative_econ'], ['mr_market', 'mean_reversion'], ['mr_market', 'vol_vs_risk'],
+  ['value_trap', 'moat'], ['value_trap', 'map_territory'], ['value_trap', 'entropy'], ['value_trap', 'gresham'],
+  ['owner_earnings', 'moat'], ['owner_earnings', 'capital_alloc'], ['owner_earnings', 'scale_econ'],
+  ['asset_alloc', 'kelly'], ['asset_alloc', 'antifragile'], ['asset_alloc', 'redundancy'], ['asset_alloc', 'black_swan'],
+  ['vol_vs_risk', 'ergodicity'], ['vol_vs_risk', 'loss_aversion'], ['vol_vs_risk', 'hormesis'],
+  ['fat_pitch', 'circle_comp'], ['fat_pitch', 'opp_cost'], ['fat_pitch', 'inversion'],
+  ['capital_alloc', 'compounding'], ['capital_alloc', 'agency_problem'], ['capital_alloc', 'incentive_compat'], ['capital_alloc', 'feedback_loop'],
+  ['liquidity_mismatch', 'leverage'], ['liquidity_mismatch', 'ergodicity'], ['liquidity_mismatch', 'time_lag'], ['liquidity_mismatch', 'black_swan'],
+
   // 数学概率跨界桥梁
   ['compounding', 'critical_mass'], ['compounding', 'feedback_loop'], ['compounding', 'redundancy'],
   ['compounding', 'time_lag'], ['compounding', 'asymmetry'], ['compounding', 'moat'], ['compounding', 'kelly'],
@@ -976,7 +1031,8 @@ function setKgMode(mode) {
 function updateKgStatsUI() {
   const el = document.getElementById('kgStatsText');
   if (el) {
-    el.textContent = `已点亮 ${kgExplored.size} / ${KG_NODES.length} 个跨学科模型 · 12 大星系 · ${KG_EDGES.length} 条跨界连线`;
+    const domCount = Object.keys(KG_DOMAINS).length;
+    el.textContent = `已点亮 ${kgExplored.size} / ${KG_NODES.length} 个跨学科模型 · ${domCount} 大星系 · ${KG_EDGES.length} 条跨界连线`;
   }
 }
 
@@ -1055,7 +1111,7 @@ function kgResetView() {
 function renderKgFilterButtons() {
   const box = document.getElementById('kgFilterBox');
   if (!box || box.childElementCount > 0) return;
-  const allBtn = `<button class="kg-filter-btn active" data-domain="all" onclick="kgFilterDomain('all', this)">全部 100 模型</button>`;
+  const allBtn = `<button class="kg-filter-btn active" data-domain="all" onclick="kgFilterDomain('all', this)">全部 ${KG_NODES.length} 模型</button>`;
   const domainBtns = Object.entries(KG_DOMAINS).map(([k, d]) => {
     const count = KG_NODES.filter(n => n.domain === k).length;
     return `<button class="kg-filter-btn" data-domain="${k}" onclick="kgFilterDomain('${k}', this)">${d.label} (${count})</button>`;
