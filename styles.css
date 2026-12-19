@@ -2451,6 +2451,16 @@ body {
   height: 68px;
 }
 
+.brand,
+.nav-right {
+  flex-shrink: 0;
+}
+
+.brand-title,
+.brand-sub {
+  white-space: nowrap;
+}
+
 .brand-mark {
   background: linear-gradient(135deg, var(--primary) 0%, #2D6A4F 100%);
   box-shadow: 0 4px 14px rgba(82, 183, 136, 0.25);
