@@ -187,16 +187,114 @@ function renderNotesSummary() {
   }).join('');
 }
 
+// ==================== 导师复盘档案数据（持续迭代沉淀） ====================
+const mentorArchives = [
+  {
+    id: 'lesson2-20261219',
+    lessonId: 'lesson2',
+    lessonTitle: '第二课：买股票就是买公司',
+    date: '2026-12-19 · 经两轮深度复盘沉淀',
+    studentNotes: [
+      '选十年不能卖的公司：苹果，亲身用过 Mac、iPhone、iPad 以及 AirPods 全家桶，生态体验“太舒适了”。',
+      '反面坏生意观察：前司（储能行业），打着科技的名声做着金融的勾当，不在意产品本身、不重视研发创新，企业管理混乱，核心人员持续变动。',
+      '从“硬扛”到“踏实拿着”的差距：本质是认知——要对企业的商业模式和盈利模式有足够了解；真正的价值投资还要兼顾价格合适、时机合适，以及用不影响生活和人生进程的闲钱。'
+    ],
+    mentorPoints: [
+      {
+        title: '一、从“太舒适了”看见护城河，再迈向好生意三要素',
+        paragraphs: [
+          '作为 Mac + iPhone + iPad + AirPods 深度用户，你说的“太舒适了”是一手商业体感——翻译成投资语言，就是苹果最难被逾越的两道护城河：生态协同效应与极高的用户转换成本。',
+          '同时牢记两个重要提醒：① 警惕“借来的信仰”——没用过、只听别人说好的公司，暴跌 35% 时你一定拿不住；② “我喜欢它的产品”只是必要条件，还要看它能否靠产品力轻松赚到真金白银。'
+        ],
+        formula: '顶级公司 = 用户极度舒适（产品力） + 换掉很痛苦（护城河） + 源源不断的自由现金流（好商业模式）'
+      },
+      {
+        title: '二、满分级别的“排雷雷达”：排除坏公司比蒙对牛股更值钱',
+        paragraphs: [
+          '你从前司储能行业亲身总结出的 4 个信号，每一个都是机构尽调最看重的顶级排雷指标：① 打着科技名义做金融勾当（不本分，赚融资/故事的钱而非用户的钱）；② 忽视产品与研发（违背“生意好坏关键且只取决于产品”）；③ 管理混乱；④ 核心骨干持续流失（财报往往滞后一两年，内部人离职是最早的“用脚投票”）。',
+          '这段经历是你专属的商业“照妖镜”，未来看任何硬科技或热门赛道时，能帮你提前避开无数伪科技大坑。'
+        ]
+      },
+      {
+        title: '三、守护生活与人生进程，打磨“时机合适”的本质',
+        paragraphs: [
+          '把“用不影响生活和人生进程的闲钱”写进原则非常珍贵——投资是为人服务的，只有不伤及生活的钱，才能在市场暴跌时守住“平常心”。',
+          '再打磨一个微妙的词“时机合适”：不要把它误解成“精准猜大盘明天涨跌（择时）”。在价值投资者眼里，好价格本身就是好时机——只要好公司因暂时悲观跌到了划算的价格，那就是可以安心陪伴十年的起点。'
+        ]
+      }
+    ]
+  }
+];
+
+function renderMentorArchiveCard(item) {
+  const notesHtml = item.studentNotes.map(n => `<li>${escapeHtml(n)}</li>`).join('');
+  const pointsHtml = item.mentorPoints.map(p => `
+    <div class="mentor-point">
+      <h4>${escapeHtml(p.title)}</h4>
+      ${p.paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join('')}
+      ${p.formula ? `<div class="mentor-formula">${escapeHtml(p.formula)}</div>` : ''}
+    </div>
+  `).join('');
+
+  return `
+    <article class="mentor-archive">
+      <div class="mentor-archive-head">
+        <h3 class="mentor-archive-title">🎓 导师复盘档案 · ${escapeHtml(item.lessonTitle)}</h3>
+        <span class="mentor-date">${escapeHtml(item.date)}</span>
+      </div>
+      <div class="student-note-box">
+        <h4>我的思考笔记（修订沉淀版）</h4>
+        <ol>${notesHtml}</ol>
+      </div>
+      <div class="mentor-points">
+        ${pointsHtml}
+      </div>
+    </article>
+  `;
+}
+
+function renderMentorArchives() {
+  // 渲染到对应课程页
+  ['lesson1', 'lesson2'].forEach(lessonId => {
+    const slot = document.getElementById(`mentor-archive-${lessonId}`);
+    if (!slot) return;
+    const matched = mentorArchives.filter(a => a.lessonId === lessonId);
+    slot.innerHTML = matched.map(renderMentorArchiveCard).join('');
+  });
+
+  // 渲染到「笔记与书单」总览页
+  const allSlot = document.getElementById('allMentorArchives');
+  if (allSlot) {
+    allSlot.innerHTML = mentorArchives.length
+      ? mentorArchives.map(renderMentorArchiveCard).join('')
+      : '<p style="font-size:14px; color:var(--text-light);">暂无已归档的导师复盘记录。</p>';
+  }
+}
+
 function exportAllNotes() {
+  const archiveMd = mentorArchives.map(a => {
+    const stu = a.studentNotes.map((n, i) => `${i + 1}. ${n}`).join('\n');
+    const men = a.mentorPoints.map(p => [
+      `#### ${p.title}`,
+      ...p.paragraphs,
+      p.formula ? `> **核心公式**：${p.formula}` : ''
+    ].filter(Boolean).join('\n\n')).join('\n\n');
+    return `### ${a.lessonTitle}（${a.date}）\n\n**我的思考笔记：**\n${stu}\n\n**导师点评与盲点拆解：**\n\n${men}`;
+  }).join('\n\n---\n\n');
+
   const md = [
-    '# 知行 · 投资认知实验室 — 我的思考笔记',
+    '# 知行 · 投资认知实验室 — 我的思考笔记与导师复盘档案',
     `> 导出时间：${new Date().toLocaleString('zh-CN')}`,
     '',
-    '## 第一课：财富的真相与复利的魔法',
-    appState.notes.lesson1?.trim() || '（暂无笔记）',
+    '## 一、本机实时草稿',
+    '### 第一课：财富的真相与复利的魔法',
+    appState.notes.lesson1?.trim() || '（暂无草稿）',
     '',
-    '## 第二课：买股票就是买公司',
-    appState.notes.lesson2?.trim() || '（暂无笔记）',
+    '### 第二课：买股票就是买公司',
+    appState.notes.lesson2?.trim() || '（暂无草稿）',
+    '',
+    '## 二、已归档的导师复盘档案',
+    archiveMd || '（暂无归档）',
     ''
   ].join('\n');
 
@@ -204,10 +302,10 @@ function exportAllNotes() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = '我的投资认知笔记.md';
+  a.download = '我的投资认知笔记与导师复盘.md';
   a.click();
   URL.revokeObjectURL(url);
-  showToast('已导出《我的投资认知笔记.md》');
+  showToast('已导出《我的投资认知笔记与导师复盘.md》');
 }
 
 function escapeHtml(str) {
@@ -437,6 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   syncProgressUI();
   initNotes();
+  renderMentorArchives();
   renderCompoundLab();
   renderDrawdownLab();
   renderScenario();
