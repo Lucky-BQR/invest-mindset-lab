@@ -113,8 +113,15 @@ function switchView(viewName) {
   if (target) target.classList.add('active');
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.view === viewName);
+    const isCourseTab = btn.dataset.view === 'courses' && viewName.startsWith('lesson');
+    btn.classList.toggle('active', btn.dataset.view === viewName || isCourseTab);
   });
+
+  // 星图页自动切换影院级宽屏容器
+  const mainContainer = document.querySelector('.container');
+  if (mainContainer) {
+    mainContainer.classList.toggle('wide-mode', viewName === 'graph');
+  }
 
   // 同步移动端底部 Tab 状态
   const tabHome = document.getElementById('tab-home');
@@ -135,6 +142,9 @@ function switchView(viewName) {
     renderNotesSummary();
   } else if (viewName === 'graph' && typeof initKnowledgeGraph === 'function') {
     initKnowledgeGraph();
+  }
+  if (viewName === 'home') {
+    syncDashboardKPIs();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -172,6 +182,33 @@ function renderMobileSheetList() {
   }).join('');
 }
 
+function syncDashboardKPIs() {
+  const doneCount = LESSONS.filter(l => Boolean(appState.completed[l.id])).length;
+  const kpiL = document.getElementById('kpiLessons');
+  if (kpiL) kpiL.textContent = `${doneCount} / ${LESSONS.length} 课`;
+
+  const kpiM = document.getElementById('kpiModels');
+  if (kpiM) {
+    if (typeof loadKgExplored === 'function') loadKgExplored();
+    const exploredCount = typeof kgExplored !== 'undefined' ? kgExplored.size : 0;
+    const totalModels = typeof KG_NODES !== 'undefined' ? KG_NODES.length : 100;
+    kpiM.textContent = `${exploredCount} / ${totalModels} 模型`;
+  }
+
+  const kpiA = document.getElementById('kpiArchives');
+  if (kpiA) kpiA.textContent = `${mentorArchives.length} 份复盘`;
+}
+
+function updateReadProgressBar() {
+  const bar = document.getElementById('readProgressBar');
+  if (!bar) return;
+  const doc = document.documentElement;
+  const scrollTop = window.scrollY || doc.scrollTop || 0;
+  const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+  const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+  bar.style.width = `${pct.toFixed(1)}%`;
+}
+
 // ==================== 进度与笔记系统 ====================
 function syncProgressUI() {
   const doneCount = LESSONS.filter(l => Boolean(appState.completed[l.id])).length;
@@ -180,6 +217,7 @@ function syncProgressUI() {
     progressText.textContent = `${doneCount}/${LESSONS.length}`;
   }
   renderMobileSheetList();
+  syncDashboardKPIs();
 
   LESSONS.forEach(l => {
     const isDone = Boolean(appState.completed[l.id]);
@@ -1054,6 +1092,9 @@ document.addEventListener('DOMContentLoaded', () => {
     syncProgressUI();
     renderCompoundLab();
   });
+
+  window.addEventListener('scroll', updateReadProgressBar, { passive: true });
+  updateReadProgressBar();
 
   // 初始化全部 7 个交互实验室
   renderCompoundLab();

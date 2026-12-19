@@ -7,6 +7,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- 顶部极细翡翠金阅读进度条 -->
+  <div class="read-progress-track" aria-hidden="true">
+    <div class="read-progress-bar" id="readProgressBar"></div>
+  </div>
+
   <!-- 顶部导航 -->
   <header class="navbar">
     <div class="nav-inner">
@@ -14,20 +19,15 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">长期主义与跨学科认知宇宙 · v3.0</span>
+          <span class="brand-sub">黑曜石旗舰版 · v3.5</span>
         </div>
       </div>
 
       <nav class="nav-links" aria-label="主导航">
-        <button class="nav-btn active" data-view="home" onclick="switchView('home')">路线图</button>
-        <button class="nav-btn" data-view="lesson1" onclick="switchView('lesson1')">01 复利</button>
-        <button class="nav-btn" data-view="lesson2" onclick="switchView('lesson2')">02 买公司</button>
-        <button class="nav-btn" data-view="lesson3" onclick="switchView('lesson3')">03 能力圈</button>
-        <button class="nav-btn" data-view="lesson4" onclick="switchView('lesson4')">04 安全边际</button>
-        <button class="nav-btn" data-view="lesson5" onclick="switchView('lesson5')">05 护城河</button>
-        <button class="nav-btn" data-view="lesson6" onclick="switchView('lesson6')">06 人性弱点</button>
-        <button class="nav-btn" data-view="graph" onclick="switchView('graph')">🌌 百大知识星图</button>
-        <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记与书单</button>
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">认知殿堂</button>
+        <button class="nav-btn" id="desktopCoursesBtn" data-view="courses" onclick="openCourseSheet()">六大基石 ▾</button>
+        <button class="nav-btn" data-view="graph" onclick="switchView('graph')">🌌 百大星图</button>
+        <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记档案</button>
       </nav>
 
       <div class="nav-right">
@@ -57,6 +57,36 @@
         </div>
         <div class="hero-visual">
           <img src="assets/hero-growth.jpg" alt="长期主义与认知成长视野插画" />
+        </div>
+      </div>
+
+      <!-- 个人认知指挥舱 · 实时数据仪表带 -->
+      <div class="kpi-strip">
+        <div class="kpi-tile" onclick="openCourseSheet()">
+          <div class="kpi-meta">
+            <span class="kpi-label">CORE PILLARS · 投资基石</span>
+            <span class="kpi-num" id="kpiLessons">0 / 6 课</span>
+            <span class="kpi-sub">6 门深度精读 + 7 个交互实验室 →</span>
+          </div>
+          <div class="kpi-icon">🏛️</div>
+        </div>
+
+        <div class="kpi-tile gold-accent" onclick="switchView('graph')">
+          <div class="kpi-meta">
+            <span class="kpi-label">LATTICEWORK · 知识广度星图</span>
+            <span class="kpi-num" id="kpiModels">0 / 100 模型</span>
+            <span class="kpi-sub">12 大人类学科 · 220 条跨界连线 →</span>
+          </div>
+          <div class="kpi-icon">🌌</div>
+        </div>
+
+        <div class="kpi-tile" onclick="switchView('notes')">
+          <div class="kpi-meta">
+            <span class="kpi-label">MENTOR ARCHIVE · 认知沉淀</span>
+            <span class="kpi-num" id="kpiArchives">5 份复盘</span>
+            <span class="kpi-sub">我的笔记与导师点评演化档案 →</span>
+          </div>
+          <div class="kpi-icon">📜</div>
         </div>
       </div>
 
@@ -1274,6 +1304,36 @@
 
     <!-- ==================== 视图 4：我的笔记与经典书单 ==================== -->
     <section id="view-notes" class="view">
+      <!-- 个人认知指挥舱 · 实时数据仪表带 -->
+      <div class="kpi-strip">
+        <div class="kpi-tile" onclick="openCourseSheet()">
+          <div class="kpi-meta">
+            <span class="kpi-label">CORE PILLARS · 投资基石</span>
+            <span class="kpi-num" id="kpiLessons">0 / 6 课</span>
+            <span class="kpi-sub">6 门深度精读 + 7 个交互实验室 →</span>
+          </div>
+          <div class="kpi-icon">🏛️</div>
+        </div>
+
+        <div class="kpi-tile gold-accent" onclick="switchView('graph')">
+          <div class="kpi-meta">
+            <span class="kpi-label">LATTICEWORK · 知识广度星图</span>
+            <span class="kpi-num" id="kpiModels">0 / 100 模型</span>
+            <span class="kpi-sub">12 大人类学科 · 220 条跨界连线 →</span>
+          </div>
+          <div class="kpi-icon">🌌</div>
+        </div>
+
+        <div class="kpi-tile" onclick="switchView('notes')">
+          <div class="kpi-meta">
+            <span class="kpi-label">MENTOR ARCHIVE · 认知沉淀</span>
+            <span class="kpi-num" id="kpiArchives">5 份复盘</span>
+            <span class="kpi-sub">我的笔记与导师点评演化档案 →</span>
+          </div>
+          <div class="kpi-icon">📜</div>
+        </div>
+      </div>
+
       <div class="section-head">
         <div>
           <h2 class="section-title">我的思考笔记 & 经典书单</h2>

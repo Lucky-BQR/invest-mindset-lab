@@ -2371,3 +2371,446 @@ input[type="range"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Obsidian Editorial UI v3.5 · 黑曜石 × 翡翠金旗舰视觉重设计层
+   ========================================================================== */
+
+/* 1. 精致环境光晕与细腻滚动条 */
+body {
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-theme="dark"] body {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -12%, rgba(82, 183, 136, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 35% at 88% 8%, rgba(224, 178, 118, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(27, 67, 50, 0.045), transparent 65%);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* 2. 顶部极细阅读进度条 */
+.read-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 200;
+  background: transparent;
+  pointer-events: none;
+}
+
+.read-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  transition: width 0.08s linear;
+  box-shadow: 0 0 10px rgba(82, 183, 136, 0.55);
+}
+
+/* 3. 极简旗舰顶栏（4 入口居中胶囊） */
+.navbar {
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="dark"] .navbar {
+  background: rgba(5, 6, 5, 0.82);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  height: 68px;
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, var(--primary) 0%, #2D6A4F 100%);
+  box-shadow: 0 4px 14px rgba(82, 183, 136, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nav-links {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+
+[data-theme="dark"] .nav-links {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-btn {
+  padding: 7px 15px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.nav-btn.active {
+  box-shadow: 0 2px 10px rgba(82, 183, 136, 0.25);
+}
+
+/* 4. 容器与影院级宽屏星图切换 */
+.container {
+  max-width: 1160px;
+  transition: max-width 0.25s ease;
+}
+
+.container.wide-mode {
+  max-width: 1380px;
+}
+
+/* 5. 黑曜石玻璃微光卡片统一质感 */
+[data-theme="dark"] .hero-card,
+[data-theme="dark"] .course-card,
+[data-theme="dark"] .step-block,
+[data-theme="dark"] .changelog-box,
+[data-theme="dark"] .kg-detail-card,
+[data-theme="dark"] .mentor-archive {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.012) 100%);
+  border-color: rgba(255, 255, 255, 0.085);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="dark"] .lab-box {
+  background: linear-gradient(180deg, rgba(82, 183, 136, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border-color: rgba(82, 183, 136, 0.22);
+}
+
+[data-theme="dark"] .control-item,
+[data-theme="dark"] .metric-card,
+[data-theme="dark"] .scenario-card,
+[data-theme="dark"] .chart-stage,
+[data-theme="dark"] .radar-stage,
+[data-theme="dark"] .bridge-visual,
+[data-theme="dark"] .bar-row {
+  background: rgba(10, 11, 10, 0.88);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* 6. 首页 Hero 杂志封面化升级 */
+.hero-card {
+  padding: 46px 44px;
+  border-radius: 26px;
+  gap: 42px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-size: 40px;
+  line-height: 1.24;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+}
+
+[data-theme="dark"] .hero-title {
+  background: linear-gradient(135deg, #F4F7F5 0%, #B7E4C7 55%, #E5BA82 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  font-size: 15.5px;
+  line-height: 1.82;
+  margin-bottom: 28px;
+}
+
+.hero-visual {
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+.btn {
+  border-radius: 999px;
+  padding: 12px 24px;
+  letter-spacing: 0.2px;
+}
+
+.btn-primary {
+  box-shadow: 0 6px 20px rgba(82, 183, 136, 0.24);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 26px rgba(82, 183, 136, 0.34);
+}
+
+/* 7. 首页「个人认知指挥舱」3列数据仪表带 */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 46px;
+}
+
+.kpi-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+[data-theme="dark"] .kpi-tile {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.kpi-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.kpi-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: 0.4px;
+}
+
+.kpi-num {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.kpi-sub {
+  font-size: 12.5px;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-soft-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.kpi-tile.gold-accent .kpi-icon {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+}
+
+.kpi-tile.gold-accent .kpi-sub {
+  color: var(--gold);
+}
+
+/* 8. 精装课程卡片升级（顶部微光条 + 优雅悬停） */
+.course-card {
+  border-radius: 20px;
+  padding: 26px;
+  overflow: hidden;
+}
+
+.course-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.course-card.available:hover::before {
+  opacity: 1;
+}
+
+.course-card.available:hover {
+  transform: translateY(-5px);
+  border-color: rgba(82, 183, 136, 0.45);
+}
+
+.course-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+}
+
+/* 9. 桌面端也可优雅唤起的课程目录弹窗（复用 mobile-sheet） */
+@media (min-width: 861px) {
+  .mobile-sheet-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    z-index: 150;
+  }
+
+  .mobile-sheet.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(560px, 92vw);
+    max-height: 82vh;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    padding: 24px 26px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    z-index: 160;
+  }
+
+  .mobile-sheet .sheet-handle {
+    display: none;
+  }
+
+  .mobile-sheet .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .mobile-sheet .sheet-head h3 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    color: var(--primary);
+  }
+
+  .mobile-sheet .sheet-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-sheet .sheet-list {
+    display: grid;
+    gap: 10px;
+    overflow-y: auto;
+  }
+
+  .sheet-item,
+  .sheet-course-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  .sheet-course-btn > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sheet-course-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .sheet-course-title {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .sheet-item:hover,
+  .sheet-item.active,
+  .sheet-course-btn:hover,
+  .sheet-course-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+/* 10. 移动端同步适配 KPI 仪表带 */
+@media (max-width: 860px) {
+  .kpi-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .kpi-tile {
+    padding: 15px 16px;
+    border-radius: 14px;
+  }
+
+  .kpi-num {
+    font-size: 20px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+  }
+}
