@@ -96,8 +96,11 @@ function escapeHtml(str) {
     .replaceAll('>', '&gt;');
 }
 
-// ==================== 视图切换 ====================
+// ==================== 视图切换与移动端抽屉 ====================
+let currentViewName = 'home';
+
 function switchView(viewName) {
+  currentViewName = viewName;
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add('active');
@@ -106,10 +109,56 @@ function switchView(viewName) {
     btn.classList.toggle('active', btn.dataset.view === viewName);
   });
 
+  // 同步移动端底部 Tab 状态
+  const tabHome = document.getElementById('tab-home');
+  const tabCourses = document.getElementById('tab-courses');
+  const tabNotes = document.getElementById('tab-notes');
+  if (tabHome && tabCourses && tabNotes) {
+    tabHome.classList.toggle('active', viewName === 'home');
+    tabCourses.classList.toggle('active', viewName.startsWith('lesson'));
+    tabNotes.classList.toggle('active', viewName === 'notes');
+  }
+
+  closeCourseSheet();
+  renderMobileSheetList();
+
   if (viewName === 'notes') {
     renderNotesSummary();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCourseSheet() {
+  renderMobileSheetList();
+  const bd = document.getElementById('sheetBackdrop');
+  const sh = document.getElementById('courseSheet');
+  if (bd) bd.classList.add('open');
+  if (sh) sh.classList.add('open');
+}
+
+function closeCourseSheet() {
+  const bd = document.getElementById('sheetBackdrop');
+  const sh = document.getElementById('courseSheet');
+  if (bd) bd.classList.remove('open');
+  if (sh) sh.classList.remove('open');
+}
+
+function renderMobileSheetList() {
+  const list = document.getElementById('mobileSheetList');
+  if (!list) return;
+  list.innerHTML = LESSONS.map((l, idx) => {
+    const isDone = Boolean(appState.completed[l.id]);
+    const isCur = currentViewName === l.id;
+    return `
+      <button class="sheet-course-btn ${isCur ? 'active' : ''}" onclick="switchView('${l.id}')">
+        <div>
+          <span class="sheet-course-num">LESSON 0${idx + 1}</span>
+          <span class="sheet-course-title">${escapeHtml(l.title.replace(/^第.课：/, ''))}</span>
+        </div>
+        <span class="badge ${isDone ? 'badge-done' : 'badge-live'}">${isDone ? '已完成 ✓' : (isCur ? '当前阅读' : '进入 →')}</span>
+      </button>
+    `;
+  }).join('');
 }
 
 // ==================== 进度与笔记系统 ====================
@@ -117,8 +166,11 @@ function syncProgressUI() {
   const doneCount = LESSONS.filter(l => Boolean(appState.completed[l.id])).length;
   const progressText = document.getElementById('progressText');
   if (progressText) {
-    progressText.textContent = `已修习 ${doneCount} / ${LESSONS.length} 课`;
+    progressText.textContent = window.innerWidth <= 860
+      ? `${doneCount}/${LESSONS.length}`
+      : `已修习 ${doneCount} / ${LESSONS.length} 课`;
   }
+  renderMobileSheetList();
 
   LESSONS.forEach(l => {
     const isDone = Boolean(appState.completed[l.id]);
@@ -838,7 +890,7 @@ function renderPsyCase() {
   fbBox.classList.remove('show');
   fbBox.textContent = '';
 
-  optBox.style.gridTemplateColumns = '1fr 1fr';
+  optBox.classList.add('cols-2');
   optBox.innerHTML = item.options.map((opt, idx) => `
     <button class="choice-btn" onclick="selectPsyOption(${idx})">${opt.label}</button>
   `).join('');
@@ -869,6 +921,8 @@ document.addEventListener('DOMContentLoaded', () => {
   syncProgressUI();
   initNotes();
   renderMentorArchives();
+  renderMobileSheetList();
+  window.addEventListener('resize', syncProgressUI);
 
   // 初始化全部 7 个交互实验室
   renderCompoundLab();
