@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>知行 · 投资认知实验室</title>
-  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <link rel="stylesheet" href="styles.css?v=5.0" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -19,14 +19,14 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">黑曜石焦点星盘版 · v4.0</span>
+          <span class="brand-sub">全领域词条百科 · v5.0</span>
         </div>
       </div>
 
       <nav class="nav-links" aria-label="主导航">
         <button class="nav-btn active" data-view="home" onclick="switchView('home')">认知殿堂</button>
         <button class="nav-btn" id="desktopCoursesBtn" data-view="courses" onclick="openCourseSheet()">六大基石 ▾</button>
-        <button class="nav-btn" data-view="graph" onclick="switchView('graph')">🌌 百大星图</button>
+        <button class="nav-btn" data-view="graph" onclick="switchView('graph')">📚 全领域词条库</button>
         <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记档案</button>
       </nav>
 
@@ -51,7 +51,7 @@
             这里不是教你追热点、看 K 线赚快钱的地方。所有内容均精读提炼自<strong>经典投资原著</strong>（《大道：段永平投资问答录》《复利的智慧》《穷查理宝典》《投资至简》等），把抽象的大师思想拆解成<strong>直觉故事、交互实验、正反案例与深度思考</strong>，并随着你的成长持续迭代。
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="switchView('graph')">🌌 探索百大跨学科知识星图 →</button>
+            <button class="btn btn-primary" onclick="switchView('graph')">📚 刷 18 大全领域核心词条库 →</button>
             <button class="btn btn-secondary" onclick="switchView('lesson1')">从第一课系统修习</button>
           </div>
         </div>
@@ -73,11 +73,11 @@
 
         <div class="kpi-tile gold-accent" onclick="switchView('graph')">
           <div class="kpi-meta">
-            <span class="kpi-label">LATTICEWORK · 知识广度星图</span>
-            <span class="kpi-num" id="kpiModels">0 / 110 模型</span>
-            <span class="kpi-sub">13 大学科（含独立投资大类）· 257 连线 →</span>
+            <span class="kpi-label">ENCYCLOPEDIA · 全领域词条库</span>
+            <span class="kpi-num" id="kpiModels">0 / 170+ 词条</span>
+            <span class="kpi-sub">18 大学科（中医/佛道/拉康/投资/AI…）→</span>
           </div>
-          <div class="kpi-icon">🌌</div>
+          <div class="kpi-icon">📚</div>
         </div>
 
         <div class="kpi-tile" onclick="switchView('notes')">
@@ -1259,45 +1259,34 @@
       </div>
     </section>
 
-    <!-- ==================== 视图：🌌 百大跨学科焦点思维星盘 (v4.0) ==================== -->
+    <!-- ==================== 视图：📚 全领域人类核心词条百科 (v5.0) ==================== -->
     <section id="view-graph" class="view">
       <div class="kg-header-bar">
         <div>
-          <div class="eyebrow">13 大独立学科（含投资与财富）· 110 个底层模型 · 告别毛线球</div>
-          <h2 class="section-title">跨学科焦点思维星盘（顺藤摸瓜学广度）</h2>
-          <p class="section-sub" id="kgStatsText">已点亮 0 / 110 个模型 · 13 大独立学科 · 每次聚焦 1 个核心及其跨界脉络</p>
+          <div class="eyebrow">18 大人类全领域 · 含中医 / 佛学 / 道教 / 拉康精神分析 / 投资 / 数理 / AI / 艺术 / 语言学</div>
+          <h2 class="section-title">全领域核心词条百科（快速拿钥匙 · 随时点深挖）</h2>
+          <p class="section-sub" id="wikiStatsText">已掌握 0 个核心词条 · 覆盖 18 大人类全领域 · 点击任意词条即可一键复制给 AI 深挖</p>
         </div>
+        <button class="btn btn-gold" style="padding: 9px 18px; font-size: 13.5px;" onclick="wikiRandomTerm()">⚡ 随机抽一个词条盲盒</button>
+      </div>
 
-        <div class="kg-mode-switch" role="tablist" aria-label="视图模式切换">
-          <button class="kg-mode-btn active" id="kgModeGraphBtn" onclick="setKgMode('focus')">🧭 焦点星盘</button>
-          <button class="kg-mode-btn" id="kgModeWallBtn" onclick="setKgMode('wall')">📇 百大极速卡片墙</button>
+      <div class="wiki-topbar">
+        <input type="text" id="wikiSearchInput" class="kg-search" style="max-width: 440px;" placeholder="🔍 秒搜任意词条/人物/流派（如：拉康、六经辨证、阿赖耶识、遍历性、杰文斯）..." />
+        <div class="wiki-status-group">
+          <button class="wiki-status-btn active" onclick="setWikiStatusFilter('all', this)">全部</button>
+          <button class="wiki-status-btn" onclick="setWikiStatusFilter('todo', this)">未掌握</button>
+          <button class="wiki-status-btn" onclick="setWikiStatusFilter('done', this)">✨ 已掌握</button>
         </div>
       </div>
 
-      <div class="kg-toolbar">
-        <div class="kg-search-row">
-          <div class="kg-search-left">
-            <input type="text" id="kgSearchInput" class="kg-search" placeholder="🔍 搜任意概念/关键词（如：安全边际、遍历性、杰文斯、AI、博弈）..." />
-            <button class="btn btn-gold" style="padding: 8px 16px; font-size: 13px;" onclick="kgRandomExplore()">⚡ 30秒随机盲盒涉猎</button>
-          </div>
-        </div>
-        <div class="kg-filters" id="kgFilterBox" style="display: none;"></div>
-      </div>
-
-      <!-- 模式 A：三栏焦点思维星盘（左：13学科目录树 | 中：1+N极清焦点星盘 | 右：大白话精读+个人笔记） -->
-      <div class="kg-focus-workspace" id="kgFocusWorkspace">
-        <aside class="kg-tree-sidebar">
-          <div class="kg-tree-title">13 大学科目录树</div>
-          <div class="kg-tree-list" id="kgTreeList"></div>
+      <div class="wiki-layout">
+        <aside class="wiki-sidebar">
+          <div class="kg-tree-title">18 大人类领域导航</div>
+          <div class="wiki-dom-list" id="wikiDomainList"></div>
         </aside>
 
-        <div class="kg-focus-stage" id="kgFocusStage"></div>
-
-        <aside class="kg-detail-card" id="kgDetailPanel"></aside>
+        <div class="wiki-main" id="wikiTermStage"></div>
       </div>
-
-      <!-- 模式 B：百大极速卡片墙 -->
-      <div id="kgWallContainer" style="display: none;"></div>
     </section>
 
     <!-- ==================== 视图 4：我的笔记与经典书单 ==================== -->
@@ -1315,11 +1304,11 @@
 
         <div class="kpi-tile gold-accent" onclick="switchView('graph')">
           <div class="kpi-meta">
-            <span class="kpi-label">LATTICEWORK · 知识广度星图</span>
-            <span class="kpi-num" id="kpiModels">0 / 110 模型</span>
-            <span class="kpi-sub">13 大学科（含独立投资大类）· 257 连线 →</span>
+            <span class="kpi-label">ENCYCLOPEDIA · 全领域词条库</span>
+            <span class="kpi-num" id="kpiModels">0 / 170+ 词条</span>
+            <span class="kpi-sub">18 大学科（中医/佛道/拉康/投资/AI…）→</span>
           </div>
-          <div class="kpi-icon">🌌</div>
+          <div class="kpi-icon">📚</div>
         </div>
 
         <div class="kpi-tile" onclick="switchView('notes')">
@@ -1426,8 +1415,8 @@
       <span>六大课程</span>
     </button>
     <button class="tab-item" id="tab-graph" onclick="switchView('graph')">
-      <span class="tab-icon">🌌</span>
-      <span>百大星图</span>
+      <span class="tab-icon">📚</span>
+      <span>词条百科</span>
     </button>
     <button class="tab-item" id="tab-notes" onclick="switchView('notes')">
       <span class="tab-icon">📝</span>
@@ -1446,9 +1435,18 @@
     <div class="sheet-list" id="mobileSheetList"></div>
   </aside>
 
+  <!-- 词条精读与一键 AI 深挖模态框 -->
+  <div class="wiki-modal-backdrop" id="wikiModalBackdrop" onclick="closeWikiModal()"></div>
+  <div class="wiki-modal" id="wikiModal" role="dialog" aria-modal="true">
+    <button class="wiki-modal-close" onclick="closeWikiModal()" aria-label="关闭">×</button>
+    <div id="wikiModalBody"></div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
-  <script src="knowledge-graph.js?v=4.0"></script>
-  <script src="app.js?v=4.0"></script>
+  <script src="wiki/data-part1.js?v=5.0"></script>
+  <script src="wiki/data-part2.js?v=5.0"></script>
+  <script src="wiki/wiki-app.js?v=5.0"></script>
+  <script src="app.js?v=5.0"></script>
 </body>
 </html>

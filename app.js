@@ -189,10 +189,10 @@ function syncDashboardKPIs() {
 
   const kpiM = document.getElementById('kpiModels');
   if (kpiM) {
-    if (typeof loadKgExplored === 'function') loadKgExplored();
-    const exploredCount = typeof kgExplored !== 'undefined' ? kgExplored.size : 0;
-    const totalModels = typeof KG_NODES !== 'undefined' ? KG_NODES.length : 100;
-    kpiM.textContent = `${exploredCount} / ${totalModels} 模型`;
+    if (typeof loadWikiStorage === 'function') loadWikiStorage();
+    const doneCnt = typeof wikiDone !== 'undefined' ? wikiDone.size : 0;
+    const totalTerms = typeof getAllWikiTerms === 'function' ? getAllWikiTerms().length : 170;
+    kpiM.textContent = `${doneCnt} / ${totalTerms} 词条`;
   }
 
   const kpiA = document.getElementById('kpiArchives');
