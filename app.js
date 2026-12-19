@@ -32,6 +32,13 @@ function toggleTheme() {
   applyTheme(next);
   renderCompoundLab();
   renderMoatRadar();
+  if (typeof drawKnowledgeGraph === 'function') {
+    drawKnowledgeGraph();
+    if (typeof renderKgDetail === 'function' && typeof kgState !== 'undefined') {
+      renderKgDetail(kgState.selectedId);
+      if (kgState.mode === 'wall' && typeof renderKgWall === 'function') renderKgWall();
+    }
+  }
   showToast(next === 'dark' ? '已切换至纯黑护眼模式 🌙' : '已切换至宣纸浅色模式 ☀️');
 }
 
@@ -112,10 +119,12 @@ function switchView(viewName) {
   // 同步移动端底部 Tab 状态
   const tabHome = document.getElementById('tab-home');
   const tabCourses = document.getElementById('tab-courses');
+  const tabGraph = document.getElementById('tab-graph');
   const tabNotes = document.getElementById('tab-notes');
   if (tabHome && tabCourses && tabNotes) {
     tabHome.classList.toggle('active', viewName === 'home');
     tabCourses.classList.toggle('active', viewName.startsWith('lesson'));
+    if (tabGraph) tabGraph.classList.toggle('active', viewName === 'graph');
     tabNotes.classList.toggle('active', viewName === 'notes');
   }
 
@@ -124,6 +133,8 @@ function switchView(viewName) {
 
   if (viewName === 'notes') {
     renderNotesSummary();
+  } else if (viewName === 'graph' && typeof initKnowledgeGraph === 'function') {
+    initKnowledgeGraph();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
