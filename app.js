@@ -4,7 +4,8 @@ const THEME_KEY = 'zhixing_invest_theme';
 
 const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_PART1 || []),
-  ...(window.EXTRA_COURSES_PART2 || [])
+  ...(window.EXTRA_COURSES_PART2 || []),
+  ...(window.EXTRA_COURSES_VOL6 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -15,7 +16,8 @@ const VOLUMES_META = [
   { vol: 2, title: '第二卷 · 财富格局与宏观视野（07–12 课）', sub: '现金流象限、货币史、逻辑防错、市场人性、阿德勒心态与利率周期。' },
   { vol: 3, title: '第三卷 · 看懂商业与财报排雷（13–18 课）', sub: '轻重商业模式、自由现金流、杜邦ROE、资产负债表排雷、管理层与定价权。' },
   { vol: 4, title: '第四卷 · 估值直觉与仓位风控（19–24 课）', sub: 'DCF毛估估、PE/PB陷阱、凯利仓位、卖出三原则、机会成本与反脆弱。' },
-  { vol: 5, title: '第五卷 · 周期博弈与投资修行（25–30 课）', sub: '市场情绪周期、逆向布局、信息降噪、检查清单、决策复盘与终极归宿。' }
+  { vol: 5, title: '第五卷 · 周期博弈与投资修行（25–30 课）', sub: '市场情绪周期、逆向布局、信息降噪、检查清单、决策复盘与终极归宿。' },
+  { vol: 6, title: '第六卷 · 世界级传世名著精读馆（31–42 课 · 一书一课）', sub: '精读格雷厄姆、马克斯、费雪、林奇、塔勒布、卡尼曼、豪泽尔、达利欧、李录、巴菲特、勒庞与纳瓦尔 12 本巅峰神作。' }
 ];
 
 const LESSONS = [
@@ -334,7 +336,7 @@ function renderDynamicLesson(lessonId) {
 
   mount.innerHTML = `
     <div class="lesson-header">
-      <button class="back-link" onclick="switchView('home')">← 返回 30 课总路线图</button>
+      <button class="back-link" onclick="switchView('home')">← 返回 42 课总路线图</button>
       <div class="eyebrow">LESSON ${c.num} · ${escapeHtml(c.volName)} · 取材自${escapeHtml(c.source)}</div>
       <h1 class="lesson-title">${escapeHtml(c.title)}</h1>
       <p class="lesson-lead">${escapeHtml(c.lead)}</p>

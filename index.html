@@ -19,7 +19,7 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">30 堂认知学院 · 全领域百科 · v6.0</span>
+          <span class="brand-sub">42 堂认知学院 · 12 本传世名著 · v7.0</span>
         </div>
       </div>
 
@@ -34,7 +34,7 @@
         <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换纯黑护眼 / 宣纸浅色模式">☀️ 浅色</button>
         <div class="progress-pill">
           <span class="progress-dot"></span>
-          <span><span class="progress-prefix">已修习 </span><span id="progressText">0/30</span><span class="progress-suffix"> 课</span></span>
+          <span><span class="progress-prefix">已修习 </span><span id="progressText">0/42</span><span class="progress-suffix"> 课</span></span>
         </div>
       </div>
     </div>
@@ -65,8 +65,8 @@
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 投资基石</span>
-            <span class="kpi-num" id="kpiLessons">0 / 30 课</span>
-            <span class="kpi-sub">五大卷 30 门深度精读 + 12 个交互实验室 →</span>
+            <span class="kpi-num" id="kpiLessons">0 / 42 课</span>
+            <span class="kpi-sub">六大卷 42 门精读（含 12 本传世名著）→</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
@@ -90,14 +90,15 @@
         </div>
       </div>
 
-      <!-- 五大卷快速筛选导航 -->
+      <!-- 六大卷快速筛选导航 -->
       <div class="vol-tabs" id="volTabs">
-        <button class="vol-tab-btn active" onclick="filterHomeVolume('all', this)">全部 30 课</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('1', this)">第一卷 · 六大基石 (01-06)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('2', this)">第二卷 · 格局宏观 (07-12)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('3', this)">第三卷 · 商业财报 (13-18)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('4', this)">第四卷 · 估值风控 (19-24)</button>
-        <button class="vol-tab-btn" onclick="filterHomeVolume('5', this)">第五卷 · 周期修行 (25-30)</button>
+        <button class="vol-tab-btn active" onclick="filterHomeVolume('all', this)">全部 42 课</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('1', this)">卷一 · 六大基石 (01-06)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('2', this)">卷二 · 格局宏观 (07-12)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('3', this)">卷三 · 商业财报 (13-18)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('4', this)">卷四 · 估值风控 (19-24)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('5', this)">卷五 · 周期修行 (25-30)</button>
+        <button class="vol-tab-btn" onclick="filterHomeVolume('6', this)">卷六 · 12本传世名著 (31-42)</button>
       </div>
 
       <div class="vol-section" data-vol="1">
@@ -221,16 +222,16 @@
         </div>
         <ul class="changelog-list">
           <li>
-            <span class="ver-tag">v6.0</span>
-            <span>重磅升级为「五大卷 · 30 堂完整投资与财富认知学院」！融入《逻辑与哲学》《股票大作手操盘术》《王文财富心得》《自卑与超越》及财报排雷、估值风控、周期修行全套课程。</span>
+            <span class="ver-tag">v7.0</span>
+            <span>重磅上线第六卷「世界级传世名著精读馆」（31–42 课，一书一课）：完整收录《聪明的投资者》《投资最重要的事》《思考，快与慢》《金钱心理学》《原则》《滚雪球》《纳瓦尔宝典》等 12 本神书！全站跃升至 42 堂深度课。</span>
           </li>
           <li>
-            <span class="ver-tag">v5.1</span>
-            <span>开启第二卷：上线《富爸爸财务自由之路》《货币未来》第 7、8 课定制插画与 2 个全新交互实验室。</span>
+            <span class="ver-tag">v6.0</span>
+            <span>升级为五大卷 30 堂完整投资与财富认知学院，覆盖财报排雷、估值风控与周期修行全链路。</span>
           </li>
           <li>
             <span class="ver-tag">v5.0</span>
-            <span>发布全领域人类核心词条百科（18 大领域 × 171 核心词条 + 一键 AI 深挖），并完成第一卷六大认知基石全部导师复盘归档。</span>
+            <span>发布全领域人类核心词条百科（18 大领域 × 171 核心词条 + 一键 AI 深挖），并完成第一卷六大基石全部导师复盘归档。</span>
           </li>
         </ul>
       </div>
@@ -1670,8 +1671,8 @@
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 投资基石</span>
-            <span class="kpi-num" id="kpiLessons">0 / 30 课</span>
-            <span class="kpi-sub">五大卷 30 门深度精读 + 12 个交互实验室 →</span>
+            <span class="kpi-num" id="kpiLessons">0 / 42 课</span>
+            <span class="kpi-sub">六大卷 42 门精读（含 12 本传世名著）→</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
@@ -1801,6 +1802,24 @@
                 <td>第十二至三十课</td>
                 <td><span class="badge badge-live">v6.0 已融入</span></td>
               </tr>
+              <tr>
+                <td><strong>《聪明的投资者》《投资最重要的事》《怎样选择成长股》《彼得·林奇的成功投资》</strong></td>
+                <td>防御与进攻定位、第二层次思维、闲聊法调研与生活十倍股</td>
+                <td>第 31–34 课</td>
+                <td><span class="badge badge-live">v7.0 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《随机漫步的傻瓜》《思考，快与慢》《金钱心理学》《原则》</strong></td>
+                <td>幸存者偏差、系统1/2、财富本质与全天候决策原则</td>
+                <td>第 35–38 课</td>
+                <td><span class="badge badge-live">v7.0 已融入</span></td>
+              </tr>
+              <tr>
+                <td><strong>《文明、现代化、价值投资与中国》《滚雪球》《乌合之众》《纳瓦尔宝典》</strong></td>
+                <td>文明复利、内部记分牌、反群体狂热与无许可杠杆算法</td>
+                <td>第 39–42 课</td>
+                <td><span class="badge badge-live">v7.0 已融入</span></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -1850,9 +1869,10 @@
 
   <script src="courses/vol2-3.js?v=6.0"></script>
   <script src="courses/vol4-5.js?v=6.0"></script>
+  <script src="courses/vol6-classics.js?v=7.0"></script>
   <script src="wiki/data-part1.js?v=5.0"></script>
   <script src="wiki/data-part2.js?v=5.0"></script>
   <script src="wiki/wiki-app.js?v=5.0"></script>
-  <script src="app.js?v=6.0"></script>
+  <script src="app.js?v=7.0"></script>
 </body>
 </html>
