@@ -226,6 +226,7 @@ function setWikiStatusFilter(status, btnEl) {
 function openWikiTerm(termId) {
   const term = getAllWikiTerms().find(t => t.id === termId);
   if (!term) return;
+  const changedTerm = wikiState.openTermId !== termId;
   wikiState.openTermId = termId;
 
   const modal = document.getElementById('wikiModal');
@@ -268,6 +269,7 @@ function openWikiTerm(termId) {
       </button>
     </div>
 
+    ${window.Study?.termLinks(termId) || ''}
     <div class="kg-detail-section" style="margin-top:8px;">
       <h4>🔗 同领域延伸词条</h4>
       <div class="kg-links-wrap">
@@ -286,6 +288,7 @@ function openWikiTerm(termId) {
 
   backdrop.classList.add('open');
   modal.classList.add('open');
+  if (changedTerm) modal.scrollTop = 0;
 }
 
 function closeWikiModal() {

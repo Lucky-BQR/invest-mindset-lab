@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>项目资料库</title>
   <link rel="stylesheet" href="styles.css?v=10.0" />
+  <link rel="stylesheet" href="study/study.css?v=2" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -90,6 +91,27 @@
         </div>
       </div>
 
+      <div class="info-grid cols-2 study-doors">
+        <div class="info-card tone-primary">
+          <div class="info-kicker">投资实战 · 先判断，再看证据</div>
+          <h4 id="practice-pick">基金的科技仓位下降，经理卖出了吗？</h4>
+          <div class="kg-links-wrap">
+            <button class="btn btn-primary" id="practice-start" data-study="case/weight">开始练习 →</button>
+            <button class="kg-link-chip" data-study="cases">全部案例</button>
+            <button class="kg-link-chip" data-study="journal">我的猜想</button>
+          </div>
+        </div>
+        <div class="info-card tone-gold">
+          <div class="info-kicker">世界探索 · 从一个问题认识不同学科</div>
+          <h4 id="world-pick">为什么十篇文章可能只有一个消息源？</h4>
+          <div class="kg-links-wrap">
+            <button class="btn btn-gold" id="world-start" data-study="trail/echo">沿问题探索 →</button>
+            <button class="kg-link-chip" data-study="world">全部问题</button>
+            <button class="kg-link-chip" data-study="thinkers">思想与流派</button>
+          </div>
+        </div>
+      </div>
+
       <!-- 藏书楼 · 十六大卷宗大厅（4×4 极简黑曜石金线封面卡） -->
       <div class="section-head">
         <div>
@@ -124,6 +146,10 @@
           </li>
         </ul>
       </div>
+    </section>
+
+    <section id="view-study" class="view">
+      <div class="lesson-wrapper" id="study-mount"></div>
     </section>
 
     <!-- ==================== 视图：独立卷宗目录页 ==================== -->
@@ -1536,7 +1562,10 @@
           <h2 class="section-title">全领域核心词条百科（快速拿钥匙 · 随时点深挖）</h2>
           <p class="section-sub" id="wikiStatsText">已掌握 0 / 454 个核心词条 · 覆盖 24 大人类全领域 · 点击任意词条即可一键复制给 AI 深挖</p>
         </div>
-        <button class="btn btn-gold" style="padding: 9px 18px; font-size: 13.5px;" onclick="wikiRandomTerm()">⚡ 随机抽一个词条盲盒</button>
+        <div class="kg-links-wrap">
+          <button class="btn btn-secondary" style="padding: 9px 18px; font-size: 13.5px;" data-study="world">跨学科探索 →</button>
+          <button class="btn btn-gold" style="padding: 9px 18px; font-size: 13.5px;" onclick="wikiRandomTerm()">⚡ 随机抽一个词条盲盒</button>
+        </div>
       </div>
 
       <div class="wiki-topbar">
@@ -1598,6 +1627,7 @@
         <button class="btn btn-primary" onclick="exportAllNotes()">一键导出全部笔记 (.md)</button>
       </div>
 
+      <div id="study-log"></div>
       <div class="step-block">
         <div class="step-label">MY REFLECTIONS</div>
         <h2>已记录的课程思考（本机实时草稿）</h2>
@@ -1796,7 +1826,17 @@
   <script src="wiki/data-part2.js?v=11.0"></script>
   <script src="wiki/data-part3.js?v=11.0"></script>
   <script src="wiki/data-part4.js?v=11.0"></script>
-  <script src="wiki/wiki-app.js?v=11.0"></script>
-  <script src="app.js?v=11.0"></script>
+  <script src="wiki/wiki-app.js?v=11.1"></script>
+  <script src="app.js?v=11.1"></script>
+  <script src="study/sources.js?v=2"></script>
+  <script src="study/readings.js?v=1"></script>
+  <script src="study/world.js?v=1"></script>
+  <script src="study/cases.js?v=1"></script>
+  <script src="study/thinkers.js?v=1"></script>
+  <script src="study/labs.js?v=1"></script>
+  <script src="study/plan.js?v=1"></script>
+  <script src="study/materials.js?v=1"></script>
+  <script src="study/local-library.js?v=2"></script>
+  <script src="study/study.js?v=4"></script>
 </body>
 </html>

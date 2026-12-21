@@ -2,3 +2,7 @@
 Thumbs.db
 desktop.ini
 *.log
+
+# 本机 ima 资料、检索地址和备份不进入网站仓库
+study/*.local.js
+study/*.local.json

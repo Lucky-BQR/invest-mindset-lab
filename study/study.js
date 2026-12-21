@@ -1,0 +1,747 @@
+function createStudy() {
+  const cases = studyCases();
+  const trails = studyWorld();
+  const thinkers = studyThinkers();
+  const {refs, shelves} = studySources();
+  const privateCopy = location.protocol === 'file:' && window.IMA_LOCAL;
+  const local = studyLocalLibrary(privateCopy || window.STUDY_MATERIALS, shelves);
+  const labs = studyLabs();
+  const allocation = allocationExercise();
+  const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
+  const lessons = new Map(LESSONS.map(l => [l.id,l]));
+  const tabs = {cases:'投资实战', world:'世界探索', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引'};
+  const mount = document.getElementById('study-mount');
+  const h = escapeHtml;
+  const getCase = id => cases.find(c => c.id === id);
+  const getTrail = id => trails.find(w => w.id === id);
+  const linkedTrails = id => trails.filter(w => w.cases.includes(id));
+  const linkedCases = key => cases.filter(c => c.views.some(([k]) => k === key));
+  const key = 'zhixing_study_v1';
+  const data = {drafts:{}, records:[], seen:[]};
+  let storageWarning = '';
+  let unreadable = false;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (!saved?.drafts || !Array.isArray(saved.records) || !Array.isArray(saved.seen)) throw Error();
+      Object.assign(data, saved);
+    }
+  } catch {
+    unreadable = true;
+    storageWarning = '无法读取原记录。本次内容暂存在当前页面，请在离开前导出笔记。';
+  }
+  function save() {
+    try {
+      if (!unreadable) {
+        localStorage.setItem(key, JSON.stringify(data));
+        storageWarning = '';
+      }
+    } catch {
+      storageWarning = '浏览器无法保存。请在离开前到笔记档案导出记录。';
+    }
+    const hint = document.getElementById('study-storage');
+    if (hint) hint.textContent = storageWarning;
+  }
+  let route;
+  let stack = [];
+  let courseReturn = null;
+  const filters = {cases:'',world:'',library:''};
+  const currentDraft = () => data.drafts[route] || {};
+  const record = id => data.records.find(r => r.id === id);
+  const mostRecent = id => data.records.find(r => r.scenario === id);
+  const stamp = ms => new Date(ms).toLocaleString('zh-CN',{hour12:false});
+  const updated = r => r.reviews[0]?.time || r.time;
+  const historyList = () => [...data.records].sort((a,b) => updated(b) - updated(a));
+  const button = (dest, label, cls='kg-link-chip') => `<button type="button" class="${cls}" data-study="${dest}">${h(label)}</button>`;
+  const primary = (dest,label) => button(dest,label,'btn btn-primary');
+  const wrap = html => `<div class="kg-links-wrap">${html}</div>`;
+  const text = value => `<p class="study-text">${h(value)}</p>`;
+  const section = (kicker,title,body) => `<section class="step-block"><div class="step-label">${h(kicker)}</div><h2>${h(title)}</h2>${body}</section>`;
+  const card = (kicker,title,body,links='',tone='') => `<div class="info-card ${tone}">
+    <div class="info-kicker">${h(kicker)}</div><h4>${h(title)}</h4>${body}
+    ${links ? wrap(links) : ''}</div>`;
+  const grid = items => `<div class="info-grid cols-2">${items.join('')}</div>`;
+  const termButton = id => button('term/'+id, terms.get(id).name);
+  const lessonButton = n => button('lesson/lesson'+n, lessons.get('lesson'+n).title);
+  const caseButton = c => button('case/'+c.id, c.title);
+  const trailButton = w => button('trail/'+w.id, w.title);
+  const askAI = button('copy','复制 AI 深挖指令');
+  const refLinks = ids => wrap(ids.map(id => {
+    const [name,url] = refs[id];
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="kg-link-chip">${h(name)} ↗</a>`;
+  }).join(''));
+  function materialSource(r) {
+    const sources = [local.publication(r),local.extraSource(r)].filter(Boolean);
+    const link = (name,url) => `<a class="kg-link-chip" target="_blank" rel="noopener noreferrer" href="${h(url)}">${h(name)} ↗</a>`;
+    const original = local.origin(r);
+    return `<div class="study-hint">${h(local.sourceName(r))}</div>` +
+      sources.map(pub=>text('公开材料核对 · '+pub[2])).join('') +
+      ((original || sources.length) ? wrap((original ? link('打开 ima 原库',original) : '') + sources.map(pub=>link(pub[0],pub[1])).join('')) : '');
+  }
+  function materialView(r) {
+    return `<details class="study-stop">
+      <summary>${h(r.topic ? r.topic+' ｜ '+r.title : r.title)}</summary>
+      <div class="info-kicker">${h(r.kind)}${privateCopy ? ' · 未核对库内全文' : r.kind==='自动摘要选编' ? ' · 未核对全文' : ''}</div>
+      ${text(r.summary)}${text('本站追问 · '+r.test)}${materialSource(r)}
+    </details>`;
+  }
+  function relatedView(r) {
+    const list = local.related(r);
+    if (!list.length) return '';
+    return `<details><summary>${privateCopy ? '本机资料' : '资料索引'} · 查看 ${list.length} 条相关材料与出处</summary>
+      ${list.map(({r:item})=>materialView(item)).join('')}</details>`;
+  }
+  const shelfCard = i => {
+    const [title,find,prompt] = shelves[i];
+    const items = local.shelfItems(i,route === 'library' ? filters.library : '');
+    return card(privateCopy ? (i < 24 ? '订阅知识库' : '共享知识库') : '学习专题', title, text(find) + text(prompt) +
+      items.slice(0,3).map(materialView).join('') +
+      (items.length>3 ? `<details><summary>再看 ${items.length-3} 条材料</summary>${items.slice(3).map(materialView).join('')}</details>` : ''),
+      cases.filter(c => c.shelves.includes(i)).map(caseButton).join(''));
+  };
+  const shelfNote = privateCopy ? '以下是根据目录或摘要整理的检索线索。请在 ima 中搜索短标题，核对原文日期、数据和上下文。练习中的推演由本站编写。' :
+    '材料按主题整理，部分题名经过改写。摘要中的数据、预测和交易观点未经逐项核实，仅供学习。练习中的推演由本站编写。';
+  function header(sectionKey,title,lead,kicker) {
+    return `<div class="lesson-header">
+      ${button('back',stack.length ? '← 返回上一页' : '← 返回认知路线图','back-link')}
+      <div class="eyebrow">${h(kicker || '知行 · 学习与实践')}</div>
+      <h1 class="lesson-title">${h(title)}</h1>
+      <p class="lesson-lead">${h(lead)}</p>
+      <nav aria-label="学习路径" class="kg-links-wrap">${Object.entries(tabs).map(([k,v]) =>
+        button(k,v,k === sectionKey ? 'kg-link-chip study-current' : 'kg-link-chip')).join('')}</nav>
+      <div id="study-storage" role="alert">${h(storageWarning)}</div>
+    </div>`;
+  }
+  function pickHome() {
+    const pending = Object.keys(data.drafts).find(k => k.startsWith('case/'));
+    const c = getCase(pending?.split('/')[1]) || cases.find(c => !mostRecent(c.id)) || cases[0];
+    const w = trails.find(w => !data.seen.includes(w.id)) || trails[0];
+    document.getElementById('practice-pick').textContent = c.title;
+    const start = document.getElementById('practice-start');
+    start.dataset.study = 'case/'+c.id;
+    start.textContent = pending ? '继续练习 →' : mostRecent(c.id) ? '回顾练习 →' : '开始练习 →';
+    document.getElementById('world-pick').textContent = w.title;
+    document.getElementById('world-start').dataset.study = 'trail/'+w.id;
+  }
+  function catalog(isWorld) {
+    const items = isWorld ? trails : cases;
+    const tab = isWorld ? 'world' : 'cases';
+    const count = items.filter(x => isWorld ? data.seen.includes(x.id) : mostRecent(x.id)).length;
+    const tags = ['', ...new Set(items.map(x => x.group))];
+    const lead = isWorld ? '选一个感兴趣的问题，顺着三个概念看它们如何关联。读到好奇的地方再展开词条，或把解释带到一个投资案例中试试。'
+      : '先记录你的判断和理由，再看证据、反例与两种不同的思路。练习使用教学情景，历史案例另附原文。';
+    return header(tab, tabs[tab], lead, `${isWorld ? '已探索' : '已判断'} ${count} / ${items.length}`) +
+      (isWorld ? '' : wrap(primary('plan','资产配置 · 推演我的方案 →'))) +
+      `<div class="kg-links-wrap">${tags.map(tag => button('filter/'+tag,tag || '全部',tag === filters[tab] ? 'kg-link-chip study-current' : 'kg-link-chip')).join('')}</div>` +
+      grid(items.filter(x => !filters[tab] || x.group === filters[tab]).map(x => {
+        if (isWorld) {
+          const subjects = x.steps.map(([id]) => terms.get(id).domainName.split(/[（·/]/)[0]).join(' → ');
+          return card(x.group + (data.seen.includes(x.id) ? ' · 已探索' : ''), x.title, text(subjects), button('trail/'+x.id,'沿问题探索 →'));
+        }
+        const draft = data.drafts['case/'+x.id];
+        const latest = mostRecent(x.id);
+        const label = draft ? '继续练习' : latest ? '回顾判断' : '开始练习';
+        return card(x.group+(x.lab ? ' · 交互实验' : '')+(latest ? ' · 已判断' : ''),x.title,text(x.ask),
+          button('case/'+x.id,label+' →')+(latest ? button('retry/'+x.id,'再练一次') : ''));
+      }));
+  }
+  function trail(w) {
+    const seen = data.seen.includes(w.id);
+    return header('world',w.title,w.lead,w.group+' · 世界探索') +
+      section('01 · 三个概念','顺着问题走一遍',w.steps.map(([id,title,why],i) => {
+        const t = terms.get(id);
+        return `<div class="study-stop"><div class="info-kicker">${i+1} / 3 · ${h(t.domainName)}</div>
+          <h3>${h(title)}</h3>${text(why)}${wrap(termButton(id))}</div>`;
+      }).join('')) +
+      section('02 · 换一个情境','用自己的话试一遍',text(w.test) +
+        wrap(primary('seen/'+w.id,seen ? '✓ 已探索，点击撤销' : '标记为已探索') + button('write/trail/'+w.id,'记下我的猜想') + askAI) +
+        (w.refs ? refLinks(w.refs) : '')) +
+      section('03 · 可选练习','换到投资里会怎样？',text(w.bridge) + wrap(w.cases.map(id => caseButton(getCase(id))).join(''))) +
+      wrap(button('world','← 全部问题') + button('trail/'+trails[(trails.indexOf(w)+1)%trails.length].id,'探索下一个问题 →'));
+  }
+  function thinkerIndex() {
+    return header('thinkers',tabs.thinkers,'同一个判断，试着换一套前提再想一次。这里概括各流派的分析方法，案例追问是本站的延伸练习。') +
+      grid(Object.entries(thinkers).map(([id,t]) => card(t.school,t.name,text(t.idea), button('think/'+id,'看边界与案例 →'))));
+  }
+  function thinker(id) {
+    const t = thinkers[id];
+    return header('thinkers',t.name,t.idea,t.school) +
+      section('01 · 适用边界','哪些地方容易看漏？',text(t.limit) + refLinks(t.refs) +
+        wrap(lessonButton(t.lesson) + button('write/think/'+id,'记下我的猜想') + askAI)) +
+      section('02 · 对照思路','同一个问题，从另一面看',linkedCases(id).map(c => {
+        const other = c.views.find(([k]) => k !== id)[0];
+        return `<div class="study-stop"><h3>${h(c.title)}</h3>${wrap(button('case/'+c.id,'先做判断 →') + button('think/'+other,'另一种思路 · '+thinkers[other].name))}</div>`;
+      }).join(''));
+  }
+  function library() {
+    const info = local.items.length ? `${privateCopy ? '本机' : '本站'}收录 ${local.items.length} 条材料。展开标题查看要点和出处。原文选读附公开版本页码。${shelfNote}` : shelfNote;
+    return header('library',tabs.library,'2 个共享库 · 24 个订阅库。'+info) +
+      section(privateCopy ? 'IMA · 资料线索' : '资料线索','按材料寻找对应的练习',
+        `<input id="study-search" class="kg-search" type="search" placeholder="搜书名、公司、案例或主题" aria-label="搜索资料线索">
+        <div id="study-hits" aria-live="polite"></div>`) +
+      section('原文与数据','公开资料',refLinks(Object.keys(refs)));
+  }
+  function search() {
+    const q = filters.library.trim().toLowerCase();
+    const matches = shelves.map((_,i)=>i).reverse().filter(i => [...shelves[i],privateCopy ? (i < 24 ? '订阅' : '共享') : '学习专题',
+      ...cases.filter(c => c.shelves.includes(i)).map(c => c.group+c.title)].join(' ').toLowerCase().includes(q) || local.shelfMatches(i,q));
+    if (q) matches.sort((a,b)=>Number(local.shelfMatches(b,q))-Number(local.shelfMatches(a,q)));
+    document.getElementById('study-hits').innerHTML = matches.length ? grid(matches.map(shelfCard)) : text('没找到相关线索，试试更短的词，如“指数”或“平安”。');
+  }
+
+  function topic(path) {
+    const [type,id] = path.split('/');
+    switch (type) {
+      case 'case': return getCase(id).title;
+      case 'trail': return getTrail(id).title;
+      case 'term': return terms.get(id).name;
+      case 'think': return thinkers[id].name;
+      case 'lesson': return lessons.get(id).title;
+      case 'record': return '复盘 · '+record(id).title;
+      case 'plan': return '资产配置 · 我的情景推演';
+      default: return '自由猜想';
+    }
+  }
+  const textarea = (id,label,placeholder,value='') => `<label for="${id}" class="study-label">${h(label)}</label>
+    <textarea id="${id}" data-field="${id}" class="note-area" placeholder="${h(placeholder)}">${h(value)}</textarea>`;
+  function plan(id) {
+    const previous = record(id);
+    const draft = {...previous?.params,...currentDraft()};
+    return header('cases','资产配置 · 推演我的方案','用假设数字检验自己的配置。先定用钱时间、必要开支和可承受损失，再改动一个条件观察结果。示例比例仅用于演练。','资产配置实验室') +
+      section('01 · 约束与情景','如果明天股债一起跌，钱够用吗？',
+        (previous ? text('上次判断 · '+previous.reason) : '') +
+        textarea('reason','这笔钱什么时候用？为什么这样分配？','如两年后要支付一笔学费。先写下你的理由。',draft.reason) +
+        allocation.form(draft) +
+        text('现金收益按零计算。假定价格先变化、随后支付，债券和股票可按情景价变现。暂不计税费、通胀、汇率及新增收入。') +
+        textarea('falsify','什么情况会让你调整方案？（选填）','如果用钱时间提前，我会……',draft.falsify) +
+        wrap(primary('commit','保存这次推演') + button('cases','返回投资实战'))) +
+      section('02 · 换一个假设','调仓能解决哪些问题？',
+        wrap(['balance','overlap','currency'].map(id => caseButton(getCase(id))).join('')) + refLinks(['balance']));
+  }
+  function scenario(c) {
+    const d = currentDraft();
+    return header('cases',c.title,c.lead,`${c.group} · ${c.id === 'candy' ? '历史案例' : '模拟情景'}`) +
+      section('01 · 独立判断',c.ask,`<div class="scenario-options">${c.choices.map(([title],i) =>
+        `<button data-study="choose/${i}" class="choice-btn ${d.choice === i ? 'selected' : ''}" aria-pressed="${d.choice === i}">${h(title)}</button>`).join('')}</div>` +
+        textarea('reason','你的依据是什么？','写下关键依据，或说说为什么现在还不能确定。',d.reason) +
+        textarea('falsify','什么证据会让你改变想法？（选填）','如果出现……，我会重新判断。',d.falsify) +
+        wrap(primary('commit','记录判断，开始对读 →') + button('cases','返回案例')) +
+        `<p class="section-sub study-hint">草稿自动保存在本机。提交后可追加复盘，重练时保留原判断。</p>`);
+  }
+  const readings = {...studyReadings(),...local.readings};
+  const verdicts = ['保留原判断','修正一部分','改变判断','暂时存疑'];
+  function readingFor(r) {
+    if (r.reading && Object.hasOwn(readings,r.reading.key)) return r.reading;
+    const subject = r.path === 'trail/water' ? 'water' : r.path === 'trail/learning' ? 'learning' : r.compare;
+    const key = r.scenario || subject || 'method';
+    // 只为明确表达了倾向的选项预选。数字答案不推断价值立场。
+    const closest = {
+      weight:[0,1,1], balance:[0,null,null], lease:[null,0,null],
+      candy:[null,0,1], chat:[null,null,1], exit:[null,null,1]
+    };
+    return {key,first:closest[r.scenario]?.[r.choice] ?? null};
+  }
+  function reasoning(side,opposed) {
+    const steps = [
+      [side.material ? side.material.kind+' · 材料要点' : '原作依据',side.source],
+      ['沿着这个思路推演',side.apply],
+      ['这一步的边界',side.boundary]
+    ];
+    return `<div class="info-card study-argument ${opposed ? 'tone-gold' : 'tone-primary'}">
+      <div class="info-kicker">${h(side.author)}</div><h4>${h(side.stance)}</h4>
+      ${steps.map(([label,body],i) => `<p><strong>${i+1} · ${label}</strong>${h(body)}</p>`).join('')}
+      ${side.material ? materialSource(side.material) : refLinks([side.ref])}</div>`;
+  }
+  function dialogue(r) {
+    const {key,first,revealed,skip} = readingFor(r);
+    const pair = readings[key];
+    const picked = pair.sides[first];
+    const selector = `<label class="study-label" for="study-subject">对读问题</label>
+      <select class="kg-search" id="study-subject">
+      ${Object.entries(readings).map(([k,v]) => `<option value="${k}" ${k === key ? 'selected' : ''}>${h(v.title)}</option>`).join('')}</select>`;
+    const directions = `<div class="scenario-options cols-2">${pair.sides.map((side,i) =>
+      button('align/'+i,side.stance,'choice-btn')).join('')}</div>`;
+    const help = local.readings[key] ? (privateCopy ? '根据本机资料整理。推演与反问由本站编写，文中观点请沿下方路径回查。' : '推演与反问由本站编写。材料类型标在各段开头，有公开出处时可点击核对。') :
+      key === 'method' ? '这组比较的是推理方法，不代表两位作者讨论过你的具体问题。' :
+      '原作依据是对文献的概述。下面的情境推演由本站编写，作者未必讨论过这个具体案例。';
+    const controls = wrap((picked ? button('reselect','重新选立场或问题') : '') +
+      (!revealed && !skip ? button('skip-reading',r.scenario ? '直接核对题目与复盘' : '直接写复盘') : ''));
+    if (!picked) {
+      return section('02 · 选定起点','哪句话更接近你的理由？', selector + directions +
+        text('选好后先读相近的思路。若两句都不贴切，可以换个问题，或选择“自由猜想”对照推理方法。') +
+        relatedView(r) + controls);
+    }
+    const firstPanel = section('02 · 不谋而合',pair.title,text(help) + reasoning(picked,false) +
+      wrap(revealed ? button('opposition','回看反对意见 ↓') : primary('opposition','再看最有力的反对意见 ↓')) + controls +
+      (revealed ? '' : relatedView(r)));
+    if (!revealed) return firstPanel;
+    return firstPanel + `<div id="study-opposition" tabindex="-1">` +
+      section('03 · 反对意见','另一方会质疑哪一步？',text(pair.objections[first]) + reasoning(pair.sides[1-first],true) +
+        `<div class="highlight-box"><strong>什么证据能区分两种解释？</strong>${text(pair.test)}</div>` +
+        relatedView(r) + wrap((r.scenario ? button('evidence','先核对案例与证据 ↓') : '') + primary('review','写下我的判断 ↓'))) + '</div>';
+  }
+  function showReading(r,next,destination) {
+    r.reading = next;
+    save();
+    document.getElementById('study-dialogue').innerHTML = dialogue(r);
+    document.getElementById('study-followup').hidden = !next.revealed && !next.skip;
+    const target = document.getElementById(destination);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+  function reviewView(v) {
+    const read = v.reading;
+    const sides = read && readings[read.key]?.sides;
+    return (sides ? text('对读 · '+sides[read.first].author+' → '+sides[1-read.first].author) : '') +
+      (v.verdict ? `<strong>${h(v.verdict)}</strong>` : '') + text(v.note) + (v.lab ? text(v.lab) : '');
+  }
+  function readingNotes(read) {
+    if (!read || read.first == null) return '';
+    const pair = readings[read.key];
+    if (!pair) return '这组对读需要本机资料文件。';
+    const order = read.revealed ? [read.first,1-read.first] : [read.first];
+    return [`#### 对读 · ${pair.title}`,...order.map((i,n) => {
+      const s = pair.sides[i];
+      if (s.material) return [`**${n ? '反对意见' : '相近思路'} · ${s.author}**`,s.stance,
+        n && pair.objections[read.first],local.notes(s.material),'本站推演 · '+s.apply].filter(Boolean).join('\n\n');
+      const [title,url] = refs[s.ref];
+      return [`**${n ? '反对意见' : '相近思路'} · ${s.author}**`,...(n ? [pair.objections[read.first]] : []),s.stance,
+        `原作依据 · ${s.source} [${title}](${url})`,'本站推演 · '+s.apply,'适用边界 · '+s.boundary].join('\n\n');
+    }), read.revealed && '区分两方的证据 · '+pair.test].filter(Boolean).join('\n\n');
+  }
+  function evidence(c,r) {
+    return section('核对证据 · 案例分析',c.ask,text(c.choices[r.choice][1]) + text(c.evidence) +
+      `<div class="highlight-box"><strong>换一个前提</strong>${text(c.counter)}</div>` +
+        labs.render(c.lab,currentDraft().values || r.reviews[0]?.values) +
+        (c.group === '资产配置' ? wrap(button('plan','用自己的假设推演配置 →')) : '') +
+        text(c.practice) + refLinks(c.refs));
+  }
+  function extensions(c) {
+    return section('继续追问','回到更大的问题',wrap(linkedTrails(c.id).map(trailButton).join('')) +
+      `<details><summary>更多思路 · 试试这两种追问</summary>${grid(c.views.map(([id,question]) =>
+        card(thinkers[id].school,thinkers[id].name,text(question),button('think/'+id,'看适用边界 →'))))}</details>` +
+      wrap(c.terms.map(termButton).join('')) + wrap(c.lessons.map(lessonButton).join('')) +
+      `<details><summary>${privateCopy ? '在 ima 中查找相关材料' : '查看相关专题'} · ${c.shelves.length} 条</summary>${text(shelfNote)}${grid(c.shelves.map(shelfCard))}</details>`);
+  }
+  // 只在本地匹配公开案例标签，猜想内容不会发给外部服务。
+  function suggestCase() {
+    const select = document.getElementById('compare');
+    if (!select) return;
+    const keywords = {
+      learning:['例题','主动回忆','重读','复习','背书','读书','学会','记忆'],
+      water:['公共资源','公地','共享资源','取水','水井','公用'],
+      weight:['仓位','持仓','减持','基金经理','季报'],
+      balance:['再平衡','调仓','股债','资产配置'],
+      currency:['汇率','外汇','美元','换汇','人民币'],
+      overlap:['指数','分散','重仓','成分股','集中度'],
+      lease:['咖啡','租金','房东','租约','议价'],
+      chat:['微信','朋友圈','群聊','社交','腾讯','弱连接','网络效应'],
+      candy:['喜诗','品牌','提价','定价权','资本回报'],
+      exit:['清仓','续贷','万科','中国平安','回款','止损'],
+      loss:['回撤','回本','亏损','解套']
+    };
+    const input = document.getElementById('reason').value;
+    const hits = local.lookup(input);
+    const suggested = local.suggest(input,hits) || Object.entries(keywords).find(([,words]) => words.some(w => input.includes(w)))?.[0];
+    const defaultOption = [...select.options].find(o => o.defaultSelected);
+    if (currentDraft().compare === undefined) select.value = suggested || defaultOption?.value || '';
+    const status = hits.length ? `本机找到 ${hits.length} 条相关材料，优先匹配《${hits[0].r.title}》。`
+      : local.items.length && input.trim().length > 1 ? '本机暂未找到直接相关的材料。' : '';
+    document.getElementById('study-match').textContent = status +
+      (select.value && input.trim() ? '对读问题可以更换。' : !hits.length && input.trim() && local.items.length ? '保存后会列为待深入研究。' : '');
+  }
+  function write(path) {
+    const d = currentDraft();
+    const [kind,id] = path.split('/');
+    const related = kind === 'trail' ? getTrail(id).cases.map(getCase) :
+      kind === 'think' ? linkedCases(id) : kind === 'term' ? cases.filter(c => c.terms.includes(id)) :
+      kind === 'lesson' ? cases.filter(c => c.lessons.includes(Number(id.slice(6)))) : [];
+    const existingNote = kind === 'lesson' ? appState.notes[id] : kind === 'term' ? wikiNotes[id] : '';
+    const subject = d.compare ?? (kind === 'trail' && ['water','learning'].includes(id) ? id : related[0]?.id);
+    return header('journal','写下我的猜想','先留住自己的解释。接着读一位与你思路相近的人，再看最有力的异议。最后由你来判断。',topic(path)) +
+      section('我的观察',topic(path),
+        (existingNote ? `<details><summary>展开已有笔记</summary>${text(existingNote)}${button('pull','把笔记追加到猜想')}</details>` : '') +
+        textarea('reason','你注意到了什么？你猜原因是什么？','例如，工作联系人越多，朋友圈会不会越安静？',d.reason) +
+        textarea('falsify','什么观察会削弱这个解释？（选填）','换一个群体、时期、地区或衡量指标再想想。',d.falsify) +
+        `<label class="study-label" for="compare">想对读哪个问题？</label>
+        <select id="compare" class="kg-search" data-field="compare"><option value="">自由猜想 · 对照推理方法</option>
+          ${['learning','water',...[...new Set([...related,...cases])].map(c=>c.id),...Object.keys(local.readings)].map(id => `<option value="${id}" ${subject === id ? 'selected' : ''}>${h(readings[id].title)}</option>`).join('')}
+        </select><div class="study-label" id="study-match" aria-live="polite"></div>` + wrap(primary('commit','保存猜想，继续对读 →')));
+  }
+  function comparison(r) {
+    const [type,key] = r.path.split('/');
+    const c = getCase(readingFor(r).key);
+    let links = '';
+    if (type === 'trail') links = getTrail(key).steps.map(([id]) => termButton(id)).join('');
+    if (type === 'term') links = pathsForTerm(key).map(trailButton).join('');
+    if (type === 'think') links = linkedCases(key).map(caseButton).join('');
+    return section('继续追问','去哪里检验这条猜想？',
+      (c ? wrap(caseButton(c)) : '') +
+      wrap((type !== 'free' && type !== 'plan' ? button(r.path,'回到原问题 · '+topic(r.path)) : '')+links+button('thinkers','思想与流派')+button('world','世界探索')));
+  }
+  function detail(r) {
+    const c = getCase(r.scenario);
+    const d = currentDraft();
+    const last = r.reviews[0];
+    const read = readingFor(r);
+    const visible = read.revealed || read.skip || (!r.reading && (last || d.reviewNote || d.values));
+    return header('journal',r.title,c ? c.lead : '保留最初的解释，每次复盘都能回头对照。',`${c ? '独立判断' : r.plan ? '配置推演' : '我的猜想'} · ${stamp(r.time)}`) +
+      section('01 · 当时的我',c ? r.answer : r.plan ? '配置依据与推演结果' : '我的猜想',text(r.reason) +
+        (r.plan ? text(r.plan) + wrap(primary('plan/'+r.id,'沿用参数，再推演一次 →')) : '') +
+        (r.falsify ? text('改变想法的条件 · '+r.falsify) : '') +
+        wrap((last ? button('review','回看我的判断 ↓') : '') + askAI + (c ? button('retry/'+c.id,'再练一次') : ''))) +
+      `<div id="study-dialogue" tabindex="-1">${dialogue(r)}</div>
+        <div id="study-followup" tabindex="-1" ${visible ? '' : 'hidden'}>` +
+      (c ? evidence(c,r) : '') +
+      `<div id="study-review">` + section('我的判断 · 复盘','现在，你怎么想？',
+        (last ? `<div class="highlight-box"><strong>最近一次 · ${stamp(last.time)}</strong>${reviewView(last)}</div>` : '') +
+        `<div class="kg-links-wrap" role="group" aria-label="我现在的判断">${verdicts.map((v,i) =>
+          `<button type="button" data-study="verdict/${i}" aria-pressed="${d.verdict === v}" class="kg-link-chip ${d.verdict === v ? 'study-current' : ''}">${v}</button>`).join('')}</div>` +
+        textarea('reviewNote','用自己的话写下理由','哪一步最有说服力？哪条反证改变了你的想法？还需要什么证据？',d.reviewNote) +
+        wrap(primary('append','保存我的判断') + askAI + button('journal','全部记录')) +
+        (c?.lab ? `<p class="section-sub study-hint">本次实验参数和结果会随复盘一并保存。</p>` : '') +
+        r.reviews.slice(1).map(v => `<details><summary>${stamp(v.time)} · 历史复盘</summary>${reviewView(v)}</details>`).join('')) +
+      '</div>' + (c ? extensions(c) : comparison(r)) + '</div>';
+  }
+  function pending(r) {
+    return !r.scenario && !r.plan && !r.researched && readingFor(r).key === 'method' &&
+      local.items.length && !local.lookup(r.reason).length;
+  }
+  function recordsList(items) {
+    return items.map(r => `<div class="study-stop">
+      <div class="info-kicker">${stamp(updated(r))} · ${r.scenario ? '投资判断' : r.plan ? '配置推演' : '自由猜想'} · ${r.reviews.length} 次复盘</div>
+      <h3>${h(r.title)}</h3>${text((r.reviews[0]?.note || r.reason).slice(0,105))}
+      ${wrap(button('record/'+r.id,'对照原判断 →') + (pending(r) ? button('resolved/'+r.id,'标记已研究') :
+        r.researched ? button('resolved/'+r.id,'重新列为待研究') : ''))}</div>`).join('');
+  }
+  function journal(compact=false) {
+    const drafts = Object.keys(data.drafts).filter(p => {
+      return Object.values(data.drafts[p]).some(v => v !== '');
+    });
+    const recent = historyList();
+    const todo = recent.filter(pending);
+    const actions = primary('write/free','写下我的猜想') + (compact ? button('journal','全部记录 →') : button('cases','做一次投资判断'));
+    return (compact ? '' : header('journal','我的猜想','把生活中的发现和投资判断记在一起。原判断保留，复盘按时间追加。可从笔记档案导出 Markdown。')) +
+      section('认知成长史',`猜想与投资判断 · ${recent.length} 条`,wrap(actions) +
+        (!compact && todo.length ? `<details id="study-pending"><summary>待深入研究 · ${todo.length} 条</summary>${recordsList(todo)}</details>` : '') +
+        (drafts.length ? wrap(drafts.map(p => button(p,'继续草稿 · '+topic(p.replace('write/','')))).join('')) : '') +
+        (recent.length ? recordsList(compact ? recent.slice(0,2) : recent) : text('从一次练习、一个词条或日常观察开始。记录仅保存在当前浏览器。')));
+  }
+  function submit() {
+    const d = currentDraft();
+    const [type,id] = route.split('/');
+    const c = type === 'case' ? getCase(id) : null;
+    if (c && !c.choices[d.choice]) return showToast('请先选择一个判断');
+    if (!d.reason?.trim()) {
+      document.getElementById('reason').focus();
+      return showToast('请先写下一点自己的想法');
+    }
+    const path = c || type === 'plan' ? route : route.slice('write/'.length);
+    const r = {
+      id:Date.now().toString(36), time:Date.now(), path,
+      title:topic(path), reason:d.reason.trim(), falsify:d.falsify?.trim(), reviews:[]
+    };
+    if (c) {
+      Object.assign(r,{scenario:c.id, choice:d.choice, answer:c.choices[d.choice][0]});
+      r.reading = readingFor(r);
+    }
+    else if (type === 'plan') {
+      const result = allocation.update();
+      if (result.error) return showToast(result.error);
+      r.params = allocation.values();
+      r.plan = result.input+'\n'+result.output;
+      r.compare = 'balance';
+    } else {
+      const selected = document.getElementById('compare').value || 'method';
+      r.compare = getCase(selected)?.id || '';
+      r.reading = {key:selected,first:null};
+    }
+    data.records.unshift(r);
+    delete data.drafts[route];
+    save();
+    open('record/'+r.id, true);
+    showToast(storageWarning || '已记录，先看相近的思路');
+  }
+  function appendReview(r) {
+    const d = currentDraft();
+    if (!d.reviewNote?.trim()) {
+      document.getElementById('reviewNote').focus();
+      return showToast('请先写下这次复盘的想法');
+    }
+    const review = {time:Date.now(),note:d.reviewNote.trim()};
+    if (d.verdict) review.verdict = d.verdict;
+    const reading = readingFor(r);
+    if (reading.revealed) review.reading = {...reading};
+    const lab = getCase(r.scenario)?.lab;
+    if (lab) {
+      review.values = Array.from(mount.querySelectorAll('[data-lab] input'), input => Number(input.value));
+      review.lab = labs.describe(lab,review.values);
+    }
+    r.reviews.unshift(review);
+    delete data.drafts[route];
+    save();
+    render();
+    scrollReview();
+    showToast(storageWarning || '已追加复盘，保留了原判断');
+  }
+  function markdown() {
+    const timeline = historyList().map(r => [
+      `### ${r.title} · ${stamp(r.time)}`, r.answer, r.reason, r.plan, r.falsify && '改变想法的条件 · '+r.falsify,
+      r.compare && '对读案例 · '+getCase(r.compare).title,
+      pending(r) && '待深入研究 · 本机尚无直接匹配的材料',
+      r.reading?.revealed && local.related(r).map(({r:item})=>'相关材料 · '+local.sourceName(item)+'（'+item.kind+'）').join('\n'),
+      !r.reviews.some(v => v.reading && v.reading.key === r.reading?.key && v.reading.first === r.reading?.first) && readingNotes(r.reading),
+      ...r.reviews.slice().reverse().map(v => [readingNotes(v.reading), `#### 我的判断 · ${stamp(v.time)}`,v.verdict,v.note,v.lab].filter(Boolean).join('\n\n'))
+    ].filter(Boolean).join('\n\n'));
+    const drafts = Object.entries(data.drafts).filter(([,d]) => Object.values(d).some(v => v !== '')).map(([p,d]) => {
+      const name = p.replace('write/','');
+      const [kind,id] = name.split('/');
+      return [`### 草稿 · ${topic(name)}`, getCase(id)?.choices[d.choice]?.[0],d.reason,d.falsify,d.reviewNote,
+        d.verdict, readings[d.compare] && '对读问题 · '+readings[d.compare].title,
+        kind === 'plan' && allocation.describeDraft({...record(id)?.params,...d}),
+        d.values && labs.describe(getCase(record(id).scenario).lab,d.values)].filter(Boolean).join('\n\n');
+    });
+    const wiki = [...terms.values()].filter(t => wikiNotes[t.id]?.trim()).map(t => `### ${t.name}\n${wikiNotes[t.id]}`);
+    return ['## 三、我的猜想与投资判断',...timeline,...drafts,'## 四、词条笔记',...wiki].join('\n\n');
+  }
+  function pathsForTerm(id) {
+    const direct = trails.filter(w => w.steps.some(([t]) => t === id));
+    if (direct.length) return direct;
+    return trails.filter(w => w.steps.some(([t]) => terms.get(t).domainId === terms.get(id).domainId)).slice(0,2);
+  }
+  function termLinks(id) {
+    const paths = pathsForTerm(id);
+    const related = cases.filter(c => c.terms.includes(id));
+    return `<div class="kg-detail-section">
+      <h4>${paths.some(w => w.steps.some(([t]) => t === id)) ? '用这个概念看世界' : '从本领域出发探索'}</h4>
+      ${wrap(paths.map(trailButton).join('') + related.map(caseButton).join('') + button('write/term/'+id,'记下我的猜想'))}</div>`;
+  }
+  function onView(name,target) {
+    if (name === 'home') pickHome();
+    if (name === 'notes') document.getElementById('study-log').innerHTML = journal(true);
+    if (!name.startsWith('lesson') || !target) return;
+    target.querySelectorAll('.study-extra').forEach(el => el.remove());
+    if (courseReturn?.name === name) {
+      target.querySelector('.lesson-header')?.insertAdjacentHTML('afterbegin',
+        `<div class="study-extra">${button('return','← 继续刚才的学习','back-link')}</div>`);
+    }
+    const casesHere = cases.filter(c => c.lessons.includes(Number(name.slice(6))));
+    const note = document.getElementById('note-'+name);
+    note?.closest('.step-block')?.insertAdjacentHTML('beforeend',
+      `<div class="study-extra">${wrap(button('write/lesson/'+name,'从笔记写一条猜想') + casesHere.map(caseButton).join(''))}</div>`);
+  }
+  function render() {
+    const [type,id] = route.split('/');
+    switch(type) {
+      case 'cases': case 'world': mount.innerHTML = catalog(type === 'world'); break;
+      case 'plan':
+        mount.innerHTML = plan(id);
+        allocation.update();
+        break;
+      case 'trail': mount.innerHTML = trail(getTrail(id)); break;
+      case 'case': mount.innerHTML = scenario(getCase(id)); break;
+      case 'thinkers': mount.innerHTML = thinkerIndex(); break;
+      case 'think': mount.innerHTML = thinker(id); break;
+      case 'library':
+        mount.innerHTML = library();
+        document.getElementById('study-search').value = filters.library;
+        search();
+        break;
+      case 'journal': mount.innerHTML = journal(); break;
+      case 'record': mount.innerHTML = detail(record(id)); break;
+      case 'write':
+        mount.innerHTML = write(route.slice('write/'.length));
+        suggestCase();
+        break;
+    }
+  }
+  function open(dest,replace=false,top=0) {
+    if (wikiState.openTermId) closeWikiModal();
+    // 普通入口回到最近的判断。显式重练时新建一份草稿，历史判断不覆盖。
+    if (dest.startsWith('case/') && !data.drafts[dest]) {
+      const latest = mostRecent(dest.split('/')[1]);
+      if (latest) dest = 'record/'+latest.id;
+    }
+    if (!replace && currentViewName !== 'study') {
+      stack = [{view:currentViewName,top:window.scrollY}];
+    } else if (!replace && dest !== route) {
+      stack.push({route, top:window.scrollY});
+    }
+    route = dest;
+    render();
+    if (currentViewName !== 'study') switchView('study');
+    window.scrollTo({top,behavior:'instant'});
+    updateReadProgressBar();
+  }
+  function back() {
+    const prev = stack.pop();
+    if (prev?.route) return open(prev.route,true,prev.top);
+    switchView(prev?.view || 'home');
+    window.scrollTo({top:prev?.top || 0,behavior:'instant'});
+  }
+  function scrollReview() {
+    document.getElementById('study-review').scrollIntoView({block:'start'});
+  }
+  function makePrompt() {
+    const [page,id] = route.split('/');
+    const r = page === 'record' ? record(id) : null;
+    const w = page === 'trail' ? getTrail(id) : null;
+    const t = page === 'think' ? thinkers[id] : null;
+    const read = r && readingFor(r);
+    const pair = read && readings[read.key];
+    const c = getCase(r?.scenario || read?.key);
+    return [
+      '请用简体中文做我的学习伙伴，按次序对读，最后由我判断。先复述我的猜想，区分现象与推论。若我的立场不清楚，先只问一个澄清问题，等我回答。',
+      w && [w.title,w.lead,...w.steps.map(([id,,why]) => terms.get(id).name+' · '+why),w.test].join('\n'),
+      t && [t.name,t.idea,t.limit].join('\n'),
+      r && [r.title,r.answer,r.reason,r.plan,r.falsify && '我愿意改变判断的条件为 '+r.falsify,r.reviews[0]?.note].filter(Boolean).join('\n'),
+      pair?.sides[read.first] && '我选的相近思路为“'+pair.sides[read.first].stance+'”。',
+      c && [c.title,c.lead].join('\n'),
+      '第一步，只呈现一位和我不谋而合的思想家，说明相近之处。等我说继续后，第二步再提出最有说服力的反对意见，直接挑战支持方最关键的前提。',
+      '两方都请按原作依据、前提、推理过程、结论、适用边界展开。附作品、章节或可核验链接，明确区分原意与对我这个例子的推演。找不到可靠材料就直说，避免为了凑两派让人替错误计算背书。',
+      '最后只指出能区分两种解释的观察，问我现在如何判断以及为什么，然后停下。不要替我裁决。'
+    ].filter(Boolean).join('\n\n');
+  }
+  async function copyPrompt() {
+    const prompt = makePrompt();
+    try {
+      await navigator.clipboard.writeText(prompt);
+      showToast('已复制到剪贴板，请自行粘贴给 AI');
+    } catch {
+      let fallback = document.getElementById('study-prompt');
+      if (!fallback) {
+        mount.insertAdjacentHTML('beforeend','<textarea class="note-area" aria-label="可手动复制的深挖指令" id="study-prompt" readonly></textarea>');
+        fallback = document.getElementById('study-prompt');
+      }
+      fallback.value = prompt;
+      fallback.focus();
+      fallback.select();
+      showToast('浏览器未允许自动复制，请手动复制选中的文字');
+    }
+  }
+  function edit(change) {
+    data.drafts[route] = {...currentDraft(),...change};
+    save();
+  }
+  mount.addEventListener('input',e => {
+    const el = e.target;
+    if (el.id === 'study-subject') {
+      showReading(record(route.split('/')[1]),{key:el.value,first:null},'study-dialogue');
+    } else if (el.id === 'study-search') {
+      filters.library = el.value;
+      search();
+    } else if (el.dataset.field) {
+      edit({[el.dataset.field]:el.value});
+      if (el.id.startsWith('plan-')) allocation.update();
+      if (el.id === 'reason') suggestCase();
+      if (el.id === 'compare') suggestCase();
+    } else if (el.closest('[data-lab]')) {
+      edit({values:labs.update(el)});
+    }
+  });
+  document.addEventListener('click',e => {
+    const btn = e.target.closest('button[data-study]');
+    if (!btn) return;
+    const dest = btn.dataset.study;
+    const [action,id] = dest.split('/');
+    const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
+    switch(action) {
+      case 'resolved': {
+        const item = record(id);
+        item.researched = !item.researched;
+        save();
+        if (currentViewName === 'notes') onView('notes');
+        else {
+          const wasOpen = document.getElementById('study-pending')?.open;
+          render();
+          const list = document.getElementById('study-pending');
+          if (list && wasOpen) list.open = true;
+        }
+        return showToast(storageWarning || (item.researched ? '已移出待研究列表，原记录保留' : '已放回待研究列表'));
+      }
+      case 'back': return back();
+      case 'return': return open(courseReturn.route,true,courseReturn.top);
+      case 'term': return openWikiTerm(id);
+      case 'lesson':
+        courseReturn = {name:id,route,top:window.scrollY};
+        return switchView(id);
+      case 'copy': return copyPrompt();
+      case 'align':
+      case 'reselect':
+      case 'opposition':
+      case 'skip-reading': {
+        const read = readingFor(activeRecord);
+        if (action === 'align') return showReading(activeRecord,{key:read.key,first:Number(id)},'study-dialogue');
+        if (action === 'reselect') return showReading(activeRecord,{key:read.key,first:null},'study-dialogue');
+        if (action === 'skip-reading') return showReading(activeRecord,{...read,skip:true},'study-followup');
+        return showReading(activeRecord,{...read,revealed:true,skip:false},'study-opposition');
+      }
+      case 'evidence':
+        return document.getElementById('study-followup').scrollIntoView({block:'start'});
+      case 'review':
+        document.getElementById('study-followup').hidden = false;
+        return scrollReview();
+      case 'verdict': {
+        const verdict = verdicts[Number(id)];
+        const selected = currentDraft().verdict !== verdict;
+        edit({verdict:selected ? verdict : ''});
+        mount.querySelectorAll('[data-study^="verdict/"]').forEach(b => {
+          b.classList.toggle('study-current',selected && b === btn);
+          b.setAttribute('aria-pressed',String(selected && b === btn));
+        });
+        return;
+      }
+      case 'filter':
+        filters[route] = id;
+        return render();
+      case 'seen': {
+        const seen = data.seen.includes(id);
+        data.seen = seen ? data.seen.filter(k => k !== id) : [...data.seen,id];
+        save();
+        btn.textContent = seen ? '标记为已探索' : '✓ 已探索，点击撤销';
+        showToast(storageWarning || (seen ? '已撤销探索标记' : `已探索 ${data.seen.length} / ${trails.length} 个问题`));
+        return;
+      }
+      case 'pull': {
+        const [,kind,key] = route.split('/');
+        const note = kind === 'term' ? wikiNotes[key] : appState.notes[key];
+        const box = document.getElementById('reason');
+        box.value = [box.value,note].filter(Boolean).join('\n');
+        edit({reason:box.value});
+        suggestCase();
+        box.focus();
+        return;
+      }
+      case 'choose':
+        edit({choice:Number(id)});
+        mount.querySelectorAll('.choice-btn').forEach(b => {
+          b.classList.toggle('selected',b === btn);
+          b.setAttribute('aria-pressed',String(b === btn));
+        });
+        return;
+      case 'retry':
+        data.drafts['case/'+id] ??= {};
+        save();
+        return open('case/'+id);
+      case 'commit': return submit();
+      case 'append': return appendReview(record(route.split('/')[1]));
+      default: open(dest);
+    }
+  });
+  document.addEventListener('keydown',e => {
+    if (e.key === 'Escape' && !wikiState.initialized && wikiState.openTermId) closeWikiModal();
+  });
+  pickHome();
+  return {onView,termLinks,markdown};
+}
+
+// 网页和公开下载的副本均可使用公开材料。仅本机打开时尝试读取私人副本。
+if (location.protocol === 'file:') {
+  const script = document.createElement('script');
+  script.src = 'study/ima.local.js';
+  script.onload = script.onerror = () => { window.Study = createStudy(); };
+  document.head.appendChild(script);
+} else {
+  window.Study = createStudy();
+}

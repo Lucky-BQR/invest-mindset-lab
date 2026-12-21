@@ -161,7 +161,7 @@ function switchView(viewName) {
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     const isCourseTab = btn.dataset.view === 'courses' && viewName.startsWith('lesson');
-    btn.classList.toggle('active', btn.dataset.view === viewName || isCourseTab);
+    btn.classList.toggle('active', btn.dataset.view === viewName || isCourseTab || (viewName === 'study' && btn.dataset.view === 'home'));
   });
 
   // 星图页自动切换影院级宽屏容器
@@ -176,7 +176,7 @@ function switchView(viewName) {
   const tabGraph = document.getElementById('tab-graph');
   const tabNotes = document.getElementById('tab-notes');
   if (tabHome && tabCourses && tabNotes) {
-    tabHome.classList.toggle('active', viewName === 'home');
+    tabHome.classList.toggle('active', viewName === 'home' || viewName === 'study');
     tabCourses.classList.toggle('active', viewName.startsWith('lesson') || viewName === 'volume');
     if (tabGraph) tabGraph.classList.toggle('active', viewName === 'graph');
     tabNotes.classList.toggle('active', viewName === 'notes');
@@ -194,6 +194,7 @@ function switchView(viewName) {
     renderBookshelf();
     syncDashboardKPIs();
   }
+  window.Study?.onView(viewName, target);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -868,6 +869,8 @@ function exportAllNotes() {
     '',
     '## 二、已归档的导师复盘档案',
     archiveMd || '（暂无归档）',
+    '',
+    window.Study?.markdown() || '',
     ''
   ].join('\n');
 
@@ -1007,19 +1010,12 @@ function renderDrawdownLab() {
 
   document.getElementById('valDrawdown').textContent = `-${lossPct}%`;
   document.getElementById('ddLossText').textContent = `-${lossPct}%（100 万 变成 ${remain} 万）`;
-  document.getElementById('ddNeedText').textContent = `+${needPct.toFixed(0)}%（需涨 ${(needPct / 100).toFixed(2)} 倍才回到起点）`;
+  document.getElementById('ddNeedText').textContent = `+${needPct.toFixed(0)}%（需达到现值的 ${(100 / remain).toFixed(2)} 倍）`;
 
   document.getElementById('ddLossBar').style.width = `${lossPct}%`;
   document.getElementById('ddNeedBar').style.width = `${Math.min(100, (needPct / 400) * 100)}%`;
 
-  let insight = '';
-  if (lossPct <= 20) {
-    insight = '温和波动：回本压力还在可控范围内，这就是为什么控制单次错误规模至关重要。';
-  } else if (lossPct <= 50) {
-    insight = '危险区：亏 50% 需要翻一倍（+100%）才能解套。如果你按 15% 年化复利稳健增长，需要整整 5 年才能回到原点！';
-  } else {
-    insight = '毁灭区：亏 80% 需要大涨 400%（翻 5 倍）才能回本！这就是段永平反复强调“不做空、不用杠杆、不懂不碰”的数学铁律。';
-  }
+  const insight = `亏掉 ${lossPct} 万后，剩下 ${remain} 万。回本需要用剩下的钱赚回 ${lossPct} 万，所需涨幅约为 ${lossPct} ÷ ${remain} = ${Number(needPct.toFixed(2))}%。`;
   document.getElementById('ddInsight').textContent = `💡 认知洞察：${insight}`;
 }
 
