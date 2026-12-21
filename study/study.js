@@ -82,8 +82,8 @@ function createStudy() {
   function materialView(r) {
     return `<details class="study-stop">
       <summary>${h(r.topic ? r.topic+' ｜ '+r.title : r.title)}</summary>
-      <div class="info-kicker">${h(r.kind)}${privateCopy ? ' · 未核对库内全文' : r.kind==='自动摘要选编' ? ' · 未核对全文' : ''}</div>
-      ${text(r.summary)}${text('本站追问 · '+r.test)}${materialSource(r)}
+      <div class="info-kicker">${h(r.kind)}${r.kind.includes('自动摘要') ? ' · 未核对全文' : ''}</div>
+      ${text(r.summary)}${r.counter ? text('换个角度 · '+r.counter) : ''}${text('本站追问 · '+r.test)}${materialSource(r)}
     </details>`;
   }
   function relatedView(r) {
@@ -175,7 +175,7 @@ function createStudy() {
       }).join(''));
   }
   function library() {
-    const info = local.items.length ? `${privateCopy ? '本机' : '本站'}收录 ${local.items.length} 条材料。展开标题查看要点和出处。原文选读附公开版本页码。${shelfNote}` : shelfNote;
+    const info = local.items.length ? `${privateCopy ? '本机' : '本站'}收录 ${local.items.length} 条材料，含 ${local.items.filter(r=>r.external).length} 篇延伸原作。搜索“原文精读”可查看案例、反例与出处。${shelfNote}` : shelfNote;
     return header('library',tabs.library,'2 个共享库 · 24 个订阅库。'+info) +
       section(privateCopy ? 'IMA · 资料线索' : '资料线索','按材料寻找对应的练习',
         `<input id="study-search" class="kg-search" type="search" placeholder="搜书名、公司、案例或主题" aria-label="搜索资料线索">

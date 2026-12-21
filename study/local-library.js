@@ -4,8 +4,8 @@ function studyLocalLibrary(catalog, shelves) {
   const clean = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[\s·，。、’‘“”()《》_：:—\-]/g,'');
   const byId = new Map(items.map(r => [r.key,r]));
   const byShelf = shelves.map((_,i) => items.filter(r => r.shelf === i));
-  const sourceName = r => [shelves[r.shelf][0],r.folder,r.title].filter(Boolean).join(' → ');
-  const origin = r => catalog?.imaBase && ids[r.shelf] ? catalog.imaBase+ids[r.shelf] : '';
+  const sourceName = r => r.external ? '延伸原作 → '+r.title : [shelves[r.shelf][0],r.folder,r.title].filter(Boolean).join(' → ');
+  const origin = r => !r.external && catalog?.imaBase && ids[r.shelf] ? catalog.imaBase+ids[r.shelf] : '';
   const publication = r => publications[r.source];
   const extraSource = r => publications[r.extraSource];
   const readings = {};
@@ -23,7 +23,7 @@ function studyLocalLibrary(catalog, shelves) {
     const annual = title.match(/((?:19|20)\d{2})年?(?:年报|年度报告)/);
     const aliases = annual ? tags.flatMap(t => [t+annual[1]+'年报',t+annual[1]+'年度报告']) : [];
     const detail = [title,topic,...tags,...aliases,r.summary,r.kind,publication(r)?.[0]].map(clean).join('|');
-    return {r,tags,title,topic,detail,body:[sourceName(r),detail,r.test,extraSource(r)?.[0]].map(clean).join('|')};
+    return {r,tags,title,topic,detail,body:[sourceName(r),detail,r.counter,r.test,extraSource(r)?.[0]].map(clean).join('|')};
   });
   const frequencies = new Map();
   for (const {tags} of index) for (const tag of tags) frequencies.set(tag,(frequencies.get(tag)||0)+1);
@@ -37,7 +37,7 @@ function studyLocalLibrary(catalog, shelves) {
       const matches = tags.filter(t => t.length > 1 && q.includes(t));
       // 一个长词命中时不重复累计其子串。“平安保险”和“平安”只算一次。
       const distinct = matches.filter(t=>!matches.some(long=>long!==t && long.includes(t)));
-      let score = distinct.reduce((n,t)=>n+Math.min(8,t.length)+(title.includes(t)?3:0)+
+      let score = distinct.reduce((n,t)=>n+Math.min(8,t.length)+(t.length>=4?3:0)+(title.includes(t)?3:0)+
         (topic.includes(t)?4:0)+(frequencies.get(t)<10?2:0),0);
       if (q===title) score+=100;
       else if (title.length > 3 && q.includes(title)) score+=18;
@@ -49,13 +49,27 @@ function studyLocalLibrary(catalog, shelves) {
         else score=0;
       }
       if (score && year) {
-        const rightYear = q.includes(year+'财年') ? topic.includes(year+'财年') : title.includes(year);
+        const rightYear = q.includes(year+'财年') ? topic.includes(year+'财年') || title.includes(year+'财年') : title.includes(year);
         if (rightYear) score+=16;
         else if (/(?:19|20)\d{2}/.test(title)) score*=0.25;
       }
       if (score && q.includes('定投') && title.includes('定投')) score+=8;
       if (score && q.includes('股东信') && r.kind==='股东信原文选读') score+=4;
+      if (score && q.includes('股东信') && title.includes('股东信')) {
+        if (/巴菲特|伯克希尔/.test(q) && /巴菲特|伯克希尔/.test(title)) score+=12;
+        if (/芒格|韦斯科/.test(q) && /芒格|韦斯科/.test(title)) score+=12;
+      }
+      if (score && r.kind.startsWith('原文精读') && distinct.length && (!year || title.includes(year))) score+=3;
       if (score) hits.push({r,score,terms:distinct});
+    }
+    // 完整问题已指向一组对读时，让这组材料出现在相关出处中，仍优先保留精确题名和年份。
+    const pair = readings[matchingTopic(q)];
+    if (pair && !year && !named.length) {
+      for (const {material} of pair.sides) {
+        const match = hits.find(x=>x.r===material);
+        if (match) match.score+=9;
+        else hits.push({r:material,score:12,terms:[]});
+      }
     }
     return hits.sort((a,b)=>b.score-a.score || a.r.key.localeCompare(b.r.key));
   }
@@ -69,12 +83,29 @@ function studyLocalLibrary(catalog, shelves) {
     merger:'events deal', bonds:'bond cb', bias:'logic munger'
   };
   const topicFor = new Map(Object.entries(themes).flatMap(([k,names]) => names.split(' ').map(id=>[id,k])));
+  const topics = [
+    ['payoutMix',/美的.*(分红|回购|股息)|回购.*分红|分红.*回购|清仓式分红/],
+    ['etfUse',/etf.*(交易|换手|频繁|溢价|净值|追涨|买卖)|博格|频繁.*etf/],
+    ['bankStress',/富国银行|银行.*(坏账|不良|压力测试|信用风险|破净)/],
+    ['shoe',/德克斯特|dexter|鞋业|工厂.*(优势|十年|竞争)/],
+    ['cycleFirm',/cort|家具租赁|龙头.*(收入|下滑)|周期.*护城河/],
+    ['insuranceMix',/承保|浮存金|保险公司.*(定价|利润|赚钱)/],
+    ['growthValue',/费雪|费舍|成长股|增长.*(价值|毁|代价)|增量资本回报/],
+    ['specialize',/分工|亚当斯密|国富论|生产效率|纺织|降本.*利润/],
+    ['marketInfo',/哈耶克|价格信号|市场先生|暴跌.*(信息|消息)|跌价.*估值/],
+    ['fundMix',/马[科柯]维茨|协方差|基金.*(分散|相关性)|多买几只基金|相关性.*(变|上升|提高)/],
+    ['realGain',/购买力|净值创新高|通胀.*(跑赢|收益|目标)/],
+    ['incentive',/激励偏差|激励机制|利益冲突|佣金|误判心理学|推荐人/]
+  ];
+  const matchingTopic = q => topics.find(([key,re])=>pairs[key] && re.test(q))?.[0];
   function suggest(query,hits) {
     const q = clean(query);
     if (!items.length || !q) return;
     // 先识别完整问题，避免单个公司名盖过真正讨论的主题。
     if (/朋友圈|群聊|工作联系人/.test(q)) return 'chat';
     if (/可转债|可转换债券|转股|债底/.test(q)) return 'bonds';
+    const matched = matchingTopic(q);
+    if (matched) return matched;
     if (pairs.regularInvest && /定投|定期定额|每月买|分批买入/.test(q)) return 'regularInvest';
     if (pairs.trend) {
       if (/动量|追涨|强者恒强|买强卖弱|趋势交易/.test(q)) return 'trend';
@@ -124,7 +155,7 @@ function studyLocalLibrary(catalog, shelves) {
   }
   function notes(r) {
     const pub = publication(r);
-    return [r.kind+' · '+sourceName(r),r.summary,'本站追问 · '+r.test,
+    return [r.kind+' · '+sourceName(r),r.summary,r.counter && '换个角度 · '+r.counter,'本站追问 · '+r.test,
       ...[pub,extraSource(r)].filter(Boolean).map(p=>`[${p[0]}](${p[1]}) · ${p[2]}`)].filter(Boolean).join('\n\n');
   }
   return {items,readings,lookup,suggest,shelfMatches,shelfItems,related,notes,sourceName,origin,publication,extraSource};
