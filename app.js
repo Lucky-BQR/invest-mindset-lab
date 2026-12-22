@@ -160,8 +160,8 @@ function switchView(viewName) {
   if (target) target.classList.add('active');
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    const isCourseTab = btn.dataset.view === 'courses' && viewName.startsWith('lesson');
-    btn.classList.toggle('active', btn.dataset.view === viewName || isCourseTab || (viewName === 'study' && btn.dataset.view === 'home'));
+    const isCourseTab = btn.dataset.view === 'courses' && (viewName.startsWith('lesson') || viewName === 'volume');
+    btn.classList.toggle('active', btn.dataset.view === viewName || isCourseTab);
   });
 
   // 星图页自动切换影院级宽屏容器
@@ -170,14 +170,16 @@ function switchView(viewName) {
     mainContainer.classList.toggle('wide-mode', viewName === 'graph');
   }
 
-  // 同步移动端底部 Tab 状态
+  // 同步移动端底部五栏 Tab 状态
   const tabHome = document.getElementById('tab-home');
   const tabCourses = document.getElementById('tab-courses');
+  const tabStudy = document.getElementById('tab-study');
   const tabGraph = document.getElementById('tab-graph');
   const tabNotes = document.getElementById('tab-notes');
   if (tabHome && tabCourses && tabNotes) {
-    tabHome.classList.toggle('active', viewName === 'home' || viewName === 'study');
+    tabHome.classList.toggle('active', viewName === 'home');
     tabCourses.classList.toggle('active', viewName.startsWith('lesson') || viewName === 'volume');
+    if (tabStudy) tabStudy.classList.toggle('active', viewName === 'study');
     if (tabGraph) tabGraph.classList.toggle('active', viewName === 'graph');
     tabNotes.classList.toggle('active', viewName === 'notes');
   }
@@ -485,6 +487,16 @@ function syncDashboardKPIs() {
   document.querySelectorAll('#kpiArchives').forEach(el => {
     el.textContent = `${mentorArchives.length} 份复盘`;
   });
+
+  const s = window.Study?.getStats?.();
+  if (s) {
+    document.querySelectorAll('[data-kpi="study"]').forEach(el => {
+      el.textContent = `${s.cases} 案例 · ${s.debates} 对读`;
+    });
+    document.querySelectorAll('[data-kpi="materials"]').forEach(el => {
+      el.textContent = `${s.materials} 材料 · ${mentorArchives.length} 复盘`;
+    });
+  }
 }
 
 function updateReadProgressBar() {

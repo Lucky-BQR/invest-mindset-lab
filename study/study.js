@@ -5,11 +5,14 @@ function createStudy() {
   const {refs, shelves} = studySources();
   const privateCopy = location.protocol === 'file:' && window.IMA_LOCAL;
   const local = studyLocalLibrary(privateCopy || window.STUDY_MATERIALS, shelves);
+  const coreReadings = studyReadings();
+  const coreSet = new Set(Object.keys(coreReadings));
+  const readings = {...coreReadings, ...local.readings};
   const labs = studyLabs();
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {cases:'投资实战', world:'世界探索', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引'};
+  const tabs = {cases:'投资实战', debates:'百组对读', world:'世界探索', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -46,7 +49,8 @@ function createStudy() {
   let route;
   let stack = [];
   let courseReturn = null;
-  const filters = {cases:'',world:'',library:''};
+  const filters = {cases:'',world:'',library:'',debates:'',debateGroup:''};
+  const debateSession = {};
   const currentDraft = () => data.drafts[route] || {};
   const record = id => data.records.find(r => r.id === id);
   const mostRecent = id => data.records.find(r => r.scenario === id);
@@ -123,6 +127,84 @@ function createStudy() {
     start.textContent = pending ? '继续练习 →' : mostRecent(c.id) ? '回顾练习 →' : '开始练习 →';
     document.getElementById('world-pick').textContent = w.title;
     document.getElementById('world-start').dataset.study = 'trail/'+w.id;
+    const debateCount = Object.keys(readings).length;
+    document.querySelectorAll('[data-kpi="study"]').forEach(el => {
+      el.textContent = `${cases.length} 案例 · ${debateCount} 对读`;
+    });
+    const archiveCount = typeof mentorArchives !== 'undefined' ? mentorArchives.length : 6;
+    document.querySelectorAll('[data-kpi="materials"]').forEach(el => {
+      el.textContent = `${local.items.length} 材料 · ${archiveCount} 复盘`;
+    });
+  }
+  function renderDebatesHits() {
+    const allKeys = Object.keys(readings);
+    const q = filters.debates.trim().toLowerCase();
+    const grp = filters.debateGroup;
+    const filtered = allKeys.filter(k => {
+      if (grp === 'core' && !coreSet.has(k)) return false;
+      if (grp === 'special' && coreSet.has(k)) return false;
+      if (!q) return true;
+      const p = readings[k];
+      return [p.title, p.test, ...p.sides.flatMap(s => [s.author, s.stance, s.source, s.apply])].join(' ').toLowerCase().includes(q);
+    });
+    return filtered.length ? grid(filtered.slice(0, 40).map(k => {
+      const p = readings[k];
+      const tag = coreSet.has(k) ? '核心经典对读' : '专题研读对读';
+      const seen = debateSession[k]?.revealed ? ' · 本次已交锋' : '';
+      return card(tag + seen, p.title,
+        text(`正方 · ${p.sides[0].author}：${p.sides[0].stance}\n反方 · ${p.sides[1].author}：${p.sides[1].stance}`),
+        button('debate/' + k, '进入正反交锋 →'));
+    })) + (filtered.length > 40 ? `<p class="study-hint">当前匹配 ${filtered.length} 组，已显示前 40 组；输入更具体的关键词可精准定位。</p>` : '') : text('没有找到匹配的对读题目，换个关键词试试（如“分红”“回撤”“银行”“AI”）。');
+  }
+  function debatesCatalog() {
+    const allKeys = Object.keys(readings);
+    const grp = filters.debateGroup;
+    const chips = [
+      ['', `全部 (${allKeys.length})`],
+      ['core', `核心经典 (${coreSet.size})`],
+      ['special', `专题研读 (${allKeys.length - coreSet.size})`]
+    ];
+    return header('debates', '百组双向对读大厅', '同一道难题，永远先读与你直觉相近的一方，再看最有力的反对意见，最后由你自己拿证据裁决。', `共 ${allKeys.length} 组正反思想交锋`) +
+      section('思辨竞技场', '挑一道难题，或随机抽一张思辨盲盒',
+        `<div class="kg-links-wrap" style="margin-bottom:14px;">
+          ${primary('debate-random', '⚡ 随机抽一组今日思辨盲盒')}
+          ${chips.map(([val, label]) => button('dgroup/' + val, label, val === grp ? 'kg-link-chip study-current' : 'kg-link-chip')).join('')}
+        </div>
+        <input id="debate-search" class="kg-search" type="search" value="${h(filters.debates)}" placeholder="🔍 搜索对读题目、作者或关键词（如：分红、回购、估值、周期、AI、银行、回撤）..." aria-label="搜索双向对读">
+        <div id="debate-hits" aria-live="polite">${renderDebatesHits()}</div>`);
+  }
+  function debateDetail(key) {
+    const pair = readings[key];
+    if (!pair) return debatesCatalog();
+    const st = debateSession[key] || { first: null, revealed: false };
+    const picked = st.first != null ? pair.sides[st.first] : null;
+    const isCore = coreSet.has(key);
+    const help = isCore
+      ? '先选出更贴近你直觉的立场，读完支持方的依据后，再展开另一方的有力质疑。'
+      : '推演与反问由本站编写。材料类型标在各段开头，有公开出处时可点击核对。';
+    let body = '';
+    if (!picked) {
+      body = section('01 · 先亮出你的直觉起点', '哪一句话更接近你此刻的想法？',
+        text(help) +
+        `<div class="scenario-options cols-2">${pair.sides.map((side, i) =>
+          button(`dalign/${key}/${i}`, `${side.stance}`, 'choice-btn')).join('')}</div>` +
+        wrap(button('debates', '← 返回百组对读大厅') + button('debate-random', '⚡ 换一组盲盒')));
+    } else {
+      body = section('01 · 不谋而合（你选择的起点）', pair.title,
+        reasoning(picked, false) +
+        wrap((st.revealed ? button('dscroll', '回看反对意见 ↓') : primary(`doppose/${key}`, '再看最有力的反对意见 ↓')) +
+          button(`dreset/${key}`, '重选起点') + button('debate-random', '⚡ 换一组盲盒')));
+      if (st.revealed) {
+        body += `<div id="study-opposition" tabindex="-1">` +
+          section('02 · 最有力的反对意见', '另一方会直接挑战哪一步前提？',
+            text(pair.objections[st.first]) +
+            reasoning(pair.sides[1 - st.first], true) +
+            `<div class="highlight-box"><strong>什么证据能区分这两种解释？</strong>${text(pair.test)}</div>` +
+            wrap(primary(`write-debate/${key}`, '记入我的猜想并留档 →') + askAI + button('debate-random', '⚡ 下一组思辨盲盒') + button('debates', '返回全部对读'))) +
+          `</div>`;
+      }
+    }
+    return header('debates', pair.title, '先听相近思路，再迎正面质询，把观点打磨成经得起反证的真判断。', isCore ? '核心经典 · 双向对读' : '专题研读 · 双向对读') + body;
   }
   function catalog(isWorld) {
     const items = isWorld ? trails : cases;
@@ -229,7 +311,6 @@ function createStudy() {
         wrap(primary('commit','记录判断，开始对读 →') + button('cases','返回案例')) +
         `<p class="section-sub study-hint">草稿自动保存在本机。提交后可追加复盘，重练时保留原判断。</p>`);
   }
-  const readings = {...studyReadings(),...local.readings};
   const verdicts = ['保留原判断','修正一部分','改变判断','暂时存疑'];
   function readingFor(r) {
     if (r.reading && Object.hasOwn(readings,r.reading.key)) return r.reading;
@@ -339,7 +420,13 @@ function createStudy() {
       chat:['微信','朋友圈','群聊','社交','腾讯','弱连接','网络效应'],
       candy:['喜诗','品牌','提价','定价权','资本回报'],
       exit:['清仓','续贷','万科','中国平安','回款','止损'],
-      loss:['回撤','回本','亏损','解套']
+      loss:['回撤','回本','亏损','解套'],
+      dividend:['分红','股息','回购','留存利润','派息'],
+      pe_trap:['市盈率','周期股','低估值','PE','高景气','暴利'],
+      queue:['排队','网红','茶饮','加盟','新消费','同店'],
+      ai_capex:['算力','AI','硬件','资本开支','光模块','芯片'],
+      fomo:['卖飞','踏空','追高','晒收益','牛顿','南海'],
+      cash_wait:['现金','空仓','满仓','等待','短债','击球区']
     };
     const input = document.getElementById('reason').value;
     const hits = local.lookup(input);
@@ -366,7 +453,7 @@ function createStudy() {
         textarea('falsify','什么观察会削弱这个解释？（选填）','换一个群体、时期、地区或衡量指标再想想。',d.falsify) +
         `<label class="study-label" for="compare">想对读哪个问题？</label>
         <select id="compare" class="kg-search" data-field="compare"><option value="">自由猜想 · 对照推理方法</option>
-          ${['learning','water',...[...new Set([...related,...cases])].map(c=>c.id),...Object.keys(local.readings)].map(id => `<option value="${id}" ${subject === id ? 'selected' : ''}>${h(readings[id].title)}</option>`).join('')}
+          ${[...new Set(['learning','water',...related.map(c=>c.id),...cases.map(c=>c.id),...Object.keys(coreReadings).filter(k=>k!=='method'),...Object.keys(local.readings)])].map(id => `<option value="${id}" ${subject === id ? 'selected' : ''}>${h(readings[id].title)}</option>`).join('')}
         </select><div class="study-label" id="study-match" aria-live="polite"></div>` + wrap(primary('commit','保存猜想，继续对读 →')));
   }
   function comparison(r) {
@@ -535,6 +622,8 @@ function createStudy() {
     const [type,id] = route.split('/');
     switch(type) {
       case 'cases': case 'world': mount.innerHTML = catalog(type === 'world'); break;
+      case 'debates': mount.innerHTML = debatesCatalog(); break;
+      case 'debate': mount.innerHTML = debateDetail(id); break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -588,13 +677,14 @@ function createStudy() {
     const r = page === 'record' ? record(id) : null;
     const w = page === 'trail' ? getTrail(id) : null;
     const t = page === 'think' ? thinkers[id] : null;
-    const read = r && readingFor(r);
+    const read = r ? readingFor(r) : (page === 'debate' ? { key: id, first: debateSession[id]?.first ?? null } : null);
     const pair = read && readings[read.key];
     const c = getCase(r?.scenario || read?.key);
     return [
       '请用简体中文做我的学习伙伴，按次序对读，最后由我判断。先复述我的猜想，区分现象与推论。若我的立场不清楚，先只问一个澄清问题，等我回答。',
       w && [w.title,w.lead,...w.steps.map(([id,,why]) => terms.get(id).name+' · '+why),w.test].join('\n'),
       t && [t.name,t.idea,t.limit].join('\n'),
+      page === 'debate' && pair && ['双向对读议题：' + pair.title, '正方：' + pair.sides[0].stance, '反方：' + pair.sides[1].stance, '区分证据：' + pair.test].join('\n'),
       r && [r.title,r.answer,r.reason,r.plan,r.falsify && '我愿意改变判断的条件为 '+r.falsify,r.reviews[0]?.note].filter(Boolean).join('\n'),
       pair?.sides[read.first] && '我选的相近思路为“'+pair.sides[read.first].stance+'”。',
       c && [c.title,c.lead].join('\n'),
@@ -631,6 +721,10 @@ function createStudy() {
     } else if (el.id === 'study-search') {
       filters.library = el.value;
       search();
+    } else if (el.id === 'debate-search') {
+      filters.debates = el.value;
+      const hitsEl = document.getElementById('debate-hits');
+      if (hitsEl) hitsEl.innerHTML = renderDebatesHits();
     } else if (el.dataset.field) {
       edit({[el.dataset.field]:el.value});
       if (el.id.startsWith('plan-')) allocation.update();
@@ -644,9 +738,40 @@ function createStudy() {
     const btn = e.target.closest('button[data-study]');
     if (!btn) return;
     const dest = btn.dataset.study;
-    const [action,id] = dest.split('/');
+    const parts = dest.split('/');
+    const [action,id,sub] = parts;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {
+      case 'dgroup':
+        filters.debateGroup = id || '';
+        return render();
+      case 'debate-random': {
+        const keys = Object.keys(readings);
+        const curKey = route?.startsWith('debate/') ? route.split('/')[1] : '';
+        const pool = keys.filter(k => k !== curKey);
+        const pick = pool[Math.floor(Math.random() * pool.length)] || keys[0];
+        return open('debate/' + pick);
+      }
+      case 'dalign':
+        debateSession[id] = { first: Number(sub), revealed: false };
+        render();
+        return;
+      case 'dreset':
+        debateSession[id] = { first: null, revealed: false };
+        render();
+        return;
+      case 'doppose':
+        debateSession[id] = { ...(debateSession[id] || { first: 0 }), revealed: true };
+        render();
+        document.getElementById('study-opposition')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        return;
+      case 'dscroll':
+        document.getElementById('study-opposition')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        return;
+      case 'write-debate':
+        data.drafts['write/free'] = { ...(data.drafts['write/free'] || {}), compare: id };
+        save();
+        return open('write/free');
       case 'resolved': {
         const item = record(id);
         item.researched = !item.researched;
@@ -732,8 +857,41 @@ function createStudy() {
   document.addEventListener('keydown',e => {
     if (e.key === 'Escape' && !wikiState.initialized && wikiState.openTermId) closeWikiModal();
   });
+  function getStats() {
+    return {
+      cases: cases.length,
+      trails: trails.length,
+      debates: Object.keys(readings).length,
+      materials: local.items.length,
+      shelves: shelves.length,
+      records: data.records.length
+    };
+  }
+  function getSearchPool() {
+    return {
+      cases: cases.map(c => ({ id: c.id, title: c.title, group: c.group, text: c.lead + ' ' + c.ask })),
+      trails: trails.map(w => ({ id: w.id, title: w.title, group: w.group, text: w.lead + ' ' + w.bridge })),
+      debates: Object.entries(readings).map(([k, p]) => ({
+        id: k,
+        title: p.title,
+        text: p.sides.map(s => s.author + ' ' + s.stance).join(' · ')
+      })),
+      materials: local.items.map(r => ({
+        key: r.key,
+        title: r.topic ? `${r.topic} ｜ ${r.title}` : r.title,
+        rawTitle: r.title,
+        kind: r.kind,
+        shelf: shelves[r.shelf]?.[0] || '',
+        text: `${r.keywords || ''} ${r.summary || ''}`
+      }))
+    };
+  }
+  function openLibrarySearch(query) {
+    filters.library = query || '';
+    open('library');
+  }
   pickHome();
-  return {onView,termLinks,markdown};
+  return {onView,termLinks,markdown,open,openLibrarySearch,getStats,getSearchPool};
 }
 
 // 网页和公开下载的副本均可使用公开材料。仅本机打开时尝试读取私人副本。

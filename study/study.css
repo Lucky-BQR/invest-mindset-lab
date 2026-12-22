@@ -111,14 +111,8 @@
 #study-storage { color: var(--danger); }
 #study-mount .scenario-options .choice-btn { line-height: 1.6; }
 @media (max-width: 860px) {
-  /* 底栏在四个入口换成两行时也留够空间。 */
-  #view-study { padding-bottom: 56px; }
-  body:has(#view-study.active) .toast {
-    bottom: calc(126px + env(safe-area-inset-bottom, 0px));
-    right: 14px;
-  }
   #study-mount :is(button, input, textarea, select, a) {
-    scroll-margin: 84px 0 134px;
+    scroll-margin: 84px 0 88px;
   }
 }
 @media (max-width: 640px) {

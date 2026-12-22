@@ -1,0 +1,364 @@
+// ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
+(function () {
+  const HOT_QUERIES = ['安全边际', '复利', '茅台', '分红', 'AI', '银行', '拉康', '遍历性', '周期', '护城河'];
+  let activeIndex = -1;
+  let flatResults = [];
+
+  function highlightMatch(text, query) {
+    const safe = escapeHtml(text || '');
+    if (!query) return safe;
+    const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+      return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark class="gsearch-mark">$1</mark>');
+    } catch {
+      return safe;
+    }
+  }
+
+  function isOpen() {
+    return Boolean(document.getElementById('globalSearchModal')?.classList.contains('open'));
+  }
+
+  function openGlobalSearch(initialQuery) {
+    const backdrop = document.getElementById('globalSearchBackdrop');
+    const modal = document.getElementById('globalSearchModal');
+    const input = document.getElementById('globalSearchInput');
+    if (!backdrop || !modal || !input) return;
+
+    if (typeof closeCourseSheet === 'function') closeCourseSheet();
+    if (typeof wikiState !== 'undefined' && wikiState.openTermId && typeof closeWikiModal === 'function') {
+      closeWikiModal();
+    }
+
+    backdrop.classList.add('open');
+    modal.classList.add('open');
+    if (typeof initialQuery === 'string') {
+      input.value = initialQuery;
+    }
+    renderGlobalSearchResults(input.value);
+    requestAnimationFrame(() => {
+      input.focus();
+      input.select();
+    });
+  }
+
+  function closeGlobalSearch() {
+    const backdrop = document.getElementById('globalSearchBackdrop');
+    const modal = document.getElementById('globalSearchModal');
+    if (backdrop) backdrop.classList.remove('open');
+    if (modal) modal.classList.remove('open');
+    activeIndex = -1;
+  }
+
+  function buildSearchResults(rawQuery) {
+    const q = rawQuery.trim().toLowerCase();
+    const groups = [];
+    if (!q) return groups;
+
+    // 1. 核心大课 (102)
+    if (typeof LESSONS !== 'undefined') {
+      const lessonHits = LESSONS.filter(l =>
+        `${l.num} ${l.title} ${l.source} ${l.desc}`.toLowerCase().includes(q)
+      );
+      if (lessonHits.length) {
+        groups.push({
+          title: '核心大课',
+          icon: '🏛️',
+          total: lessonHits.length,
+          items: lessonHits.slice(0, 5).map(l => ({
+            type: 'lesson',
+            id: l.id,
+            title: l.title,
+            sub: `${l.source} · ${l.desc}`,
+            badge: `第 ${l.num} 课`
+          }))
+        });
+      }
+    }
+
+    // 2. 全领域词条 (454)
+    if (typeof getAllWikiTerms === 'function') {
+      const wikiHits = getAllWikiTerms().filter(t =>
+        `${t.name} ${t.group} ${t.domainName} ${t.source} ${t.summary}`.toLowerCase().includes(q)
+      );
+      if (wikiHits.length) {
+        groups.push({
+          title: '全领域词条库',
+          icon: '📚',
+          total: wikiHits.length,
+          items: wikiHits.slice(0, 6).map(t => ({
+            type: 'wiki',
+            id: t.id,
+            title: t.name,
+            sub: `${t.domainName} · ${t.summary}`,
+            badge: t.group
+          }))
+        });
+      }
+    }
+
+    const pool = window.Study?.getSearchPool?.();
+    if (pool) {
+      // 3. 投资实战案例 (15)
+      const caseHits = pool.cases.filter(c =>
+        `${c.title} ${c.group} ${c.text}`.toLowerCase().includes(q)
+      );
+      if (caseHits.length) {
+        groups.push({
+          title: '投资实战案例',
+          icon: '⚔️',
+          total: caseHits.length,
+          items: caseHits.slice(0, 5).map(c => ({
+            type: 'case',
+            id: c.id,
+            title: c.title,
+            sub: c.text,
+            badge: c.group
+          }))
+        });
+      }
+
+      // 4. 百组双向对读 (106)
+      const debateHits = pool.debates.filter(d =>
+        `${d.title} ${d.text}`.toLowerCase().includes(q)
+      );
+      if (debateHits.length) {
+        groups.push({
+          title: '百组双向对读',
+          icon: '⚖️',
+          total: debateHits.length,
+          items: debateHits.slice(0, 6).map(d => ({
+            type: 'debate',
+            id: d.id,
+            title: d.title,
+            sub: d.text,
+            badge: '正反交锋'
+          }))
+        });
+      }
+
+      // 5. 跨学科世界探索 (18)
+      const trailHits = pool.trails.filter(w =>
+        `${w.title} ${w.group} ${w.text}`.toLowerCase().includes(q)
+      );
+      if (trailHits.length) {
+        groups.push({
+          title: '世界探索专题',
+          icon: '🌍',
+          total: trailHits.length,
+          items: trailHits.slice(0, 4).map(w => ({
+            type: 'trail',
+            id: w.id,
+            title: w.title,
+            sub: w.text,
+            badge: w.group
+          }))
+        });
+      }
+
+      // 6. 研读资料索引 (1,739)
+      const matHits = pool.materials.filter(m =>
+        `${m.title} ${m.shelf} ${m.text}`.toLowerCase().includes(q)
+      );
+      if (matHits.length) {
+        groups.push({
+          title: '研读资料索引',
+          icon: '🗂️',
+          total: matHits.length,
+          items: matHits.slice(0, 6).map(m => ({
+            type: 'material',
+            id: m.rawTitle,
+            title: m.title,
+            sub: `${m.shelf ? m.shelf + ' · ' : ''}${m.kind}`,
+            badge: '资料库'
+          }))
+        });
+      }
+    }
+
+    return groups;
+  }
+
+  function renderGlobalSearchResults(rawQuery) {
+    const body = document.getElementById('globalSearchBody');
+    const meta = document.getElementById('globalSearchMeta');
+    if (!body) return;
+
+    const q = (rawQuery || '').trim();
+    flatResults = [];
+    activeIndex = -1;
+
+    if (!q) {
+      const stats = window.Study?.getStats?.() || { cases: 15, debates: 106, trails: 18, materials: 1739 };
+      const lessonCount = typeof LESSONS !== 'undefined' ? LESSONS.length : 102;
+      const termCount = typeof getAllWikiTerms === 'function' ? getAllWikiTerms().length : 454;
+      if (meta) {
+        meta.textContent = `全站贯通：${lessonCount} 课 · ${termCount} 词条 · ${stats.cases} 案例 · ${stats.debates} 对读 · ${stats.trails} 探索 · ${stats.materials} 材料`;
+      }
+      body.innerHTML = `
+        <div class="gsearch-empty">
+          <div class="gsearch-section-label">🔥 热门认知关键词</div>
+          <div class="gsearch-chips">
+            ${HOT_QUERIES.map(word => `<button type="button" class="kg-link-chip" onclick="fillGlobalSearch('${word}')">${word}</button>`).join('')}
+          </div>
+          <div class="gsearch-section-label" style="margin-top:18px;">⚡ 快捷直达入口</div>
+          <div class="gsearch-quick-grid">
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('debates')">
+              <span>⚖️</span>
+              <div><strong>百组双向对读大厅</strong><small>${stats.debates} 组正反思想交锋与盲盒</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('cases')">
+              <span>⚔️</span>
+              <div><strong>投资实战情景演练</strong><small>${stats.cases} 组深度判断与反例推演</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('plan')">
+              <span>💼</span>
+              <div><strong>资产配置压力推演</strong><small>股债现金抗跌情景模拟</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); switchView('graph'); if(typeof wikiRandomTerm==='function') wikiRandomTerm();">
+              <span>🎲</span>
+              <div><strong>随机抽一个词条盲盒</strong><small>24 大全领域 ${termCount} 核心概念</small></div>
+            </button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const groups = buildSearchResults(q);
+    const totalHits = groups.reduce((sum, g) => sum + g.total, 0);
+    if (meta) {
+      meta.textContent = totalHits
+        ? `共命中 ${totalHits} 条跨库结果（涵盖 ${groups.length} 大认知模块）· ↑↓ 切换 · Enter 跳转`
+        : '未找到完全匹配的内容，试试更短的关键词（如“复利”“银行”“AI”）';
+    }
+
+    if (!groups.length) {
+      body.innerHTML = `
+        <div class="gsearch-empty" style="text-align:center; padding: 34px 16px;">
+          <p style="color:var(--text-muted); margin-bottom:14px;">没有在 102 课、454 词条、106 对读与 1,739 份材料中找到 “${escapeHtml(q)}”</p>
+          <div class="gsearch-chips" style="justify-content:center;">
+            ${HOT_QUERIES.slice(0, 6).map(word => `<button type="button" class="kg-link-chip" onclick="fillGlobalSearch('${word}')">${word}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    let idxCounter = 0;
+    body.innerHTML = groups.map(g => {
+      const itemsHtml = g.items.map(item => {
+        const myIdx = idxCounter++;
+        flatResults.push(item);
+        const snippet = (item.sub || '').slice(0, 88);
+        return `
+          <button type="button" class="gsearch-item" data-gidx="${myIdx}" onclick="jumpGlobalSearchResult(${myIdx})">
+            <div class="gsearch-item-main">
+              <div class="gsearch-item-title">${highlightMatch(item.title, q)}</div>
+              <div class="gsearch-item-sub">${highlightMatch(snippet, q)}</div>
+            </div>
+            <span class="gsearch-item-badge">${escapeHtml(item.badge)}</span>
+          </button>
+        `;
+      }).join('');
+      const moreTip = g.total > g.items.length ? `（显示前 ${g.items.length} / 共 ${g.total} 条）` : `（${g.total} 条）`;
+      return `
+        <div class="gsearch-group">
+          <div class="gsearch-group-head">${g.icon} ${escapeHtml(g.title)} <span>${moreTip}</span></div>
+          <div class="gsearch-group-list">${itemsHtml}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function fillGlobalSearch(word) {
+    const input = document.getElementById('globalSearchInput');
+    if (!input) return;
+    input.value = word;
+    renderGlobalSearchResults(word);
+    input.focus();
+  }
+
+  function jumpGlobalSearchResult(idx) {
+    const item = flatResults[idx];
+    if (!item) return;
+    closeGlobalSearch();
+    switch (item.type) {
+      case 'lesson':
+        switchView(item.id);
+        break;
+      case 'wiki':
+        if (typeof openWikiTerm === 'function') openWikiTerm(item.id);
+        break;
+      case 'case':
+        window.Study?.open('case/' + item.id);
+        break;
+      case 'debate':
+        window.Study?.open('debate/' + item.id);
+        break;
+      case 'trail':
+        window.Study?.open('trail/' + item.id);
+        break;
+      case 'material':
+        window.Study?.openLibrarySearch(item.id);
+        break;
+    }
+  }
+
+  function updateActiveHighlight() {
+    const items = document.querySelectorAll('#globalSearchBody .gsearch-item');
+    items.forEach((el, i) => {
+      const isCur = i === activeIndex;
+      el.classList.toggle('is-active', isCur);
+      if (isCur) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('globalSearchInput');
+    if (input) {
+      input.addEventListener('input', () => renderGlobalSearchResults(input.value));
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (isOpen()) closeGlobalSearch();
+      else openGlobalSearch();
+      return;
+    }
+
+    if (e.key === '/' && !isOpen()) {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (!['input', 'textarea', 'select'].includes(tag) && !document.activeElement?.isContentEditable) {
+        e.preventDefault();
+        openGlobalSearch();
+      }
+      return;
+    }
+
+    if (!isOpen()) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeGlobalSearch();
+    } else if (e.key === 'ArrowDown' && flatResults.length) {
+      e.preventDefault();
+      activeIndex = (activeIndex + 1) % flatResults.length;
+      updateActiveHighlight();
+    } else if (e.key === 'ArrowUp' && flatResults.length) {
+      e.preventDefault();
+      activeIndex = (activeIndex - 1 + flatResults.length) % flatResults.length;
+      updateActiveHighlight();
+    } else if (e.key === 'Enter' && flatResults.length) {
+      e.preventDefault();
+      jumpGlobalSearchResult(activeIndex >= 0 ? activeIndex : 0);
+    }
+  });
+
+  window.openGlobalSearch = openGlobalSearch;
+  window.closeGlobalSearch = closeGlobalSearch;
+  window.fillGlobalSearch = fillGlobalSearch;
+  window.jumpGlobalSearchResult = jumpGlobalSearchResult;
+})();

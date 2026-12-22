@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>项目资料库</title>
-  <link rel="stylesheet" href="styles.css?v=10.0" />
-  <link rel="stylesheet" href="study/study.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=12.0" />
+  <link rel="stylesheet" href="study/study.css?v=12.0" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -20,18 +20,20 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">102 堂大课 · 24 领域 454 词条 · v11.0</span>
+          <span class="brand-sub">102 课 · 454 词条 · 106 对读 · v12.0</span>
         </div>
       </div>
 
       <nav class="nav-links" aria-label="主导航">
         <button class="nav-btn active" data-view="home" onclick="switchView('home')">认知殿堂</button>
         <button class="nav-btn" id="desktopCoursesBtn" data-view="courses" onclick="openCourseSheet()">核心课程 ▾</button>
-        <button class="nav-btn" data-view="graph" onclick="switchView('graph')">📚 全领域词条库</button>
+        <button class="nav-btn" id="desktopStudyBtn" data-view="study" onclick="window.Study?.open('debates')">⚔️ 实战对读</button>
+        <button class="nav-btn" data-view="graph" onclick="switchView('graph')">📚 词条库</button>
         <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记档案</button>
       </nav>
 
       <div class="nav-right">
+        <button class="theme-btn search-trigger-btn" id="globalSearchBtn" onclick="openGlobalSearch()" title="全站极速搜索 (Ctrl+K / /)">🔍 <span class="search-trigger-label">搜索</span><kbd class="search-kbd">Ctrl K</kbd></button>
         <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换纯黑护眼 / 宣纸浅色模式">☀️ 浅色</button>
         <div class="progress-pill">
           <span class="progress-dot"></span>
@@ -52,7 +54,7 @@
             这里不是教你追热点、看 K 线赚快钱的地方。所有内容均精读提炼自<strong>经典投资原著</strong>（《大道：段永平投资问答录》《复利的智慧》《穷查理宝典》《投资至简》等），把抽象的大师思想拆解成<strong>直觉故事、交互实验、正反案例与深度思考</strong>，并随着你的成长持续迭代。
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="switchView('graph')">📚 刷 24 大全领域 454 核心词条库 →</button>
+            <button class="btn btn-primary" onclick="switchView('graph')">📚 刷 24 领域 454 词条库 →</button>
             <button class="btn btn-secondary" onclick="switchView('lesson1')">从第一课系统修习</button>
           </div>
         </div>
@@ -61,53 +63,65 @@
         </div>
       </div>
 
-      <!-- 个人认知指挥舱 · 实时数据仪表带 -->
+      <!-- 个人认知指挥舱 · 4 列全维实时数据仪表带 -->
       <div class="kpi-strip">
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
-            <span class="kpi-label">CORE PILLARS · 投资基石</span>
+            <span class="kpi-label">CORE PILLARS · 核心大课</span>
             <span class="kpi-num" id="kpiLessons">0 / 102 课</span>
-            <span class="kpi-sub">十六大卷宗 102 门破百课典藏体系 →</span>
+            <span class="kpi-sub">16 大卷宗 · 9 组交互实验 →</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
 
         <div class="kpi-tile gold-accent" onclick="switchView('graph')">
           <div class="kpi-meta">
-            <span class="kpi-label">ENCYCLOPEDIA · 全领域词条库</span>
+            <span class="kpi-label">ENCYCLOPEDIA · 全领域词条</span>
             <span class="kpi-num" id="kpiModels">0 / 454 词条</span>
-            <span class="kpi-sub">24 大学科（中医/易学/长寿/拉康/架构/地缘/投资/AI…）→</span>
+            <span class="kpi-sub">24 大学科百科 · 一键深挖 →</span>
           </div>
           <div class="kpi-icon">📚</div>
         </div>
 
-        <div class="kpi-tile" onclick="switchView('notes')">
+        <div class="kpi-tile" onclick="window.Study?.open('debates')">
           <div class="kpi-meta">
-            <span class="kpi-label">MENTOR ARCHIVE · 认知沉淀</span>
-            <span class="kpi-num" id="kpiArchives">5 份复盘</span>
-            <span class="kpi-sub">我的笔记与导师点评演化档案 →</span>
+            <span class="kpi-label">DEBATE ARENA · 实战与对读</span>
+            <span class="kpi-num" data-kpi="study">15 案例 · 106 对读</span>
+            <span class="kpi-sub">18 条跨学科探索 · 正反交锋 →</span>
           </div>
-          <div class="kpi-icon">📜</div>
+          <div class="kpi-icon">⚔️</div>
+        </div>
+
+        <div class="kpi-tile gold-accent" onclick="window.Study?.open('library')">
+          <div class="kpi-meta">
+            <span class="kpi-label">STUDY INDEX · 资料与复盘</span>
+            <span class="kpi-num" data-kpi="materials">1739 材料 · 6 复盘</span>
+            <span class="kpi-sub">26 专题索引 · 个人思考档案 →</span>
+          </div>
+          <div class="kpi-icon">🗂️</div>
         </div>
       </div>
 
       <div class="info-grid cols-2 study-doors">
         <div class="info-card tone-primary">
-          <div class="info-kicker">投资实战 · 先判断，再看证据</div>
+          <div class="info-kicker">投资实战与思辨 · 先判断，再交锋</div>
           <h4 id="practice-pick">基金的科技仓位下降，经理卖出了吗？</h4>
           <div class="kg-links-wrap">
             <button class="btn btn-primary" id="practice-start" data-study="case/weight">开始练习 →</button>
-            <button class="kg-link-chip" data-study="cases">全部案例</button>
+            <button class="kg-link-chip" data-study="cases">15 组案例</button>
+            <button class="kg-link-chip" data-study="debates">⚖️ 百组对读</button>
+            <button class="kg-link-chip" data-study="plan">💼 资产推演</button>
             <button class="kg-link-chip" data-study="journal">我的猜想</button>
           </div>
         </div>
         <div class="info-card tone-gold">
-          <div class="info-kicker">世界探索 · 从一个问题认识不同学科</div>
+          <div class="info-kicker">世界探索与资料 · 跨学科打通底层逻辑</div>
           <h4 id="world-pick">为什么十篇文章可能只有一个消息源？</h4>
           <div class="kg-links-wrap">
             <button class="btn btn-gold" id="world-start" data-study="trail/echo">沿问题探索 →</button>
-            <button class="kg-link-chip" data-study="world">全部问题</button>
-            <button class="kg-link-chip" data-study="thinkers">思想与流派</button>
+            <button class="kg-link-chip" data-study="world">18 条探索</button>
+            <button class="kg-link-chip" data-study="thinkers">思想流派</button>
+            <button class="kg-link-chip" data-study="library">🗂️ 1739 资料</button>
           </div>
         </div>
       </div>
@@ -133,16 +147,16 @@
         </div>
         <ul class="changelog-list">
           <li>
+            <span class="ver-tag">v12.0</span>
+            <span>「认知实战与全站贯通升级」：重磅上线「百组双向对读大厅（106 组正反思想交锋 + 思辨盲盒）」与全站极速搜索（Ctrl+K 秒搜 102 课 / 454 词条 / 15 案例 / 106 对读 / 18 探索 / 1,739 材料）；新增 6 组高价值实战案例（高股息陷阱、周期低 PE、网红排队、AI 算力 Capex、卖飞 FOMO、现金期权）与 4 条跨学科探索线；重构 4 列认知指挥舱并全面修复移动端单行五栏底栏体验！</span>
+          </li>
+          <li>
             <span class="ver-tag">v11.0</span>
             <span>全领域词条百科史诗级扩容至「24 大人类全领域 × 454 个高浓度核心词条」！原 18 大学科深度加厚 +200 硬核词条，并重磅新增易学象数、长寿与代谢医学、软件架构与产品工程、地缘政治与国际关系、认知科学与超级学习术、人类学与大历史 6 大高维领域！</span>
           </li>
           <li>
             <span class="ver-tag">v10.0</span>
             <span>里程碑突破百课！升级为「十六大卷宗 · 102 堂破百课典藏版」（4×4 藏书楼大厅）：新增六大产业解剖、人口地缘康波、硬核博弈概率科学及金融工具进阶！</span>
-          </li>
-          <li>
-            <span class="ver-tag">v9.0</span>
-            <span>扩充至十二大卷宗 78 课：涵盖百年巨头商业史、400 年金融崩盘警示录、家庭四笔钱实战、三表勾稽与 ROIC/资本配置、全球宏观定价及大师高阶思想。</span>
           </li>
         </ul>
       </div>
@@ -1589,31 +1603,40 @@
 
     <!-- ==================== 视图 4：我的笔记与经典书单 ==================== -->
     <section id="view-notes" class="view">
-      <!-- 个人认知指挥舱 · 实时数据仪表带 -->
+      <!-- 个人认知指挥舱 · 4 列全维实时数据仪表带 -->
       <div class="kpi-strip">
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
-            <span class="kpi-label">CORE PILLARS · 投资基石</span>
+            <span class="kpi-label">CORE PILLARS · 核心大课</span>
             <span class="kpi-num" id="kpiLessons">0 / 102 课</span>
-            <span class="kpi-sub">十六大卷宗 102 门破百课典藏体系 →</span>
+            <span class="kpi-sub">16 大卷宗 · 9 组交互实验 →</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
 
         <div class="kpi-tile gold-accent" onclick="switchView('graph')">
           <div class="kpi-meta">
-            <span class="kpi-label">ENCYCLOPEDIA · 全领域词条库</span>
+            <span class="kpi-label">ENCYCLOPEDIA · 全领域词条</span>
             <span class="kpi-num" id="kpiModels">0 / 454 词条</span>
-            <span class="kpi-sub">24 大学科（中医/易学/长寿/拉康/架构/地缘/投资/AI…）→</span>
+            <span class="kpi-sub">24 大学科百科 · 一键深挖 →</span>
           </div>
           <div class="kpi-icon">📚</div>
         </div>
 
-        <div class="kpi-tile" onclick="switchView('notes')">
+        <div class="kpi-tile" onclick="window.Study?.open('debates')">
           <div class="kpi-meta">
-            <span class="kpi-label">MENTOR ARCHIVE · 认知沉淀</span>
-            <span class="kpi-num" id="kpiArchives">5 份复盘</span>
-            <span class="kpi-sub">我的笔记与导师点评演化档案 →</span>
+            <span class="kpi-label">DEBATE ARENA · 实战与对读</span>
+            <span class="kpi-num" data-kpi="study">15 案例 · 106 对读</span>
+            <span class="kpi-sub">18 条跨学科探索 · 正反交锋 →</span>
+          </div>
+          <div class="kpi-icon">⚔️</div>
+        </div>
+
+        <div class="kpi-tile gold-accent" onclick="window.Study?.open('library')">
+          <div class="kpi-meta">
+            <span class="kpi-label">MENTOR ARCHIVE · 复盘与资料</span>
+            <span class="kpi-num" id="kpiArchives">6 份复盘</span>
+            <span class="kpi-sub">1739 材料索引 · 导师点评档案 →</span>
           </div>
           <div class="kpi-icon">📜</div>
         </div>
@@ -1775,23 +1798,27 @@
     </section>
   </main>
 
-  <!-- 移动端底部 App 风格导航栏 -->
+  <!-- 移动端底部 App 风格单行五栏导航栏 -->
   <nav class="mobile-tabbar" aria-label="移动端主导航">
     <button class="tab-item active" id="tab-home" onclick="switchView('home')">
       <span class="tab-icon">🗺️</span>
-      <span>路线图</span>
+      <span>殿堂</span>
     </button>
     <button class="tab-item" id="tab-courses" onclick="openCourseSheet()">
       <span class="tab-icon">📖</span>
-      <span>核心课程</span>
+      <span>课程</span>
+    </button>
+    <button class="tab-item" id="tab-study" onclick="window.Study?.open('debates')">
+      <span class="tab-icon">⚔️</span>
+      <span>实战</span>
     </button>
     <button class="tab-item" id="tab-graph" onclick="switchView('graph')">
       <span class="tab-icon">📚</span>
-      <span>词条百科</span>
+      <span>词条</span>
     </button>
     <button class="tab-item" id="tab-notes" onclick="switchView('notes')">
       <span class="tab-icon">📝</span>
-      <span>笔记档案</span>
+      <span>笔记</span>
     </button>
   </nav>
 
@@ -1813,6 +1840,18 @@
     <div id="wikiModalBody"></div>
   </div>
 
+  <!-- 全站极速命令搜索弹窗 (Ctrl+K) -->
+  <div class="gsearch-backdrop" id="globalSearchBackdrop" onclick="closeGlobalSearch()"></div>
+  <div class="gsearch-modal" id="globalSearchModal" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="gsearch-head">
+      <span class="gsearch-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="globalSearchInput" class="gsearch-input" placeholder="秒搜 102 课、454 词条、15 实战案例、106 双向对读、18 探索、1739 资料..." autocomplete="off" />
+      <button type="button" class="gsearch-close" onclick="closeGlobalSearch()" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="gsearch-meta" id="globalSearchMeta"></div>
+    <div class="gsearch-body" id="globalSearchBody"></div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script src="courses/vol2-3.js?v=6.0"></script>
@@ -1827,16 +1866,17 @@
   <script src="wiki/data-part3.js?v=11.0"></script>
   <script src="wiki/data-part4.js?v=11.0"></script>
   <script src="wiki/wiki-app.js?v=11.1"></script>
-  <script src="app.js?v=11.1"></script>
+  <script src="app.js?v=12.0"></script>
   <script src="study/sources.js?v=2"></script>
-  <script src="study/readings.js?v=1"></script>
-  <script src="study/world.js?v=1"></script>
-  <script src="study/cases.js?v=1"></script>
+  <script src="study/readings.js?v=12.0"></script>
+  <script src="study/world.js?v=12.0"></script>
+  <script src="study/cases.js?v=12.0"></script>
   <script src="study/thinkers.js?v=1"></script>
   <script src="study/labs.js?v=1"></script>
   <script src="study/plan.js?v=1"></script>
   <script src="study/materials.js?v=6"></script>
   <script src="study/local-library.js?v=7"></script>
-  <script src="study/study.js?v=6"></script>
+  <script src="study/study.js?v=12.0"></script>
+  <script src="global-search.js?v=12.0"></script>
 </body>
 </html>
