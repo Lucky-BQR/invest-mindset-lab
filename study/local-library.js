@@ -26,11 +26,15 @@ function studyLocalLibrary(catalog, shelves) {
     return {r,tags,title,topic,detail,body:[sourceName(r),detail,r.counter,r.test,extraSource(r)?.[0]].map(clean).join('|')};
   });
   const frequencies = new Map();
+  // 先辨认半年报，避免把其中的“年报”当作全年报告。
+  const reportPeriod = s => /半年度报告|半年报|中期报告|中报/.test(s) ? 'half' :
+    /年度报告|年报/.test(s) ? 'year' : '';
   for (const {tags} of index) for (const tag of tags) frequencies.set(tag,(frequencies.get(tag)||0)+1);
   function lookup(query) {
     const q = clean(query);
     if (q.length < 2) return [];
     const year = q.match(/(?:19|20)\d{2}/)?.[0];
+    const period = year && reportPeriod(q);
     const named = q.match(/招商银行|招行|中国平安|平安银行|中国银行|农业银行|建设银行|工商银行|交通银行|邮储银行|腾讯|阿里巴巴|贵州茅台|茅台|五粮液|比亚迪|宁德时代|可口可乐|美国运通|富国银行|ibm|英伟达|福耀玻璃|中国移动|伊利股份|格力电器|中际旭创|三峡能源|国电南瑞|爱尔眼科|长江电力|金山办公|长城汽车|韵达股份|龙芯中科|隆基绿能|阳光电源|金风科技|通策医疗|南京银行|片仔癀|国投电力|隆基股份|徐工机械|恒立液压|联影医疗|洋河股份|温氏股份|长安汽车|长川科技|锡业股份|鹏辉能源|高德红外|顺络电子|雅化集团|长信科技|通富微电|鹏鼎控股|鼎龙股份|长春高新|钛能化学|钒钛股份|通威股份|长电科技|闻泰科技|金诚信|阿特斯|陕西煤业|金力永磁|金发科技|铜陵有色|锦浪科技|隧道股份|雅克科技|雅戈尔|顾家家居|首创环保|首旅酒店|驰宏锌锗|鱼跃医疗|鲁西化工|龙佰集团/g) || [];
     const hits = [];
     for (const {r,tags,title,topic,detail} of index) {
@@ -50,7 +54,10 @@ function studyLocalLibrary(catalog, shelves) {
       }
       if (score && year) {
         const rightYear = q.includes(year+'财年') ? topic.includes(year+'财年') || title.includes(year+'财年') : title.includes(year);
-        if (rightYear) score+=16;
+        if (rightYear) {
+          score+=16;
+          if (period && reportPeriod(title)===period) score+=8;
+        }
         else if (/(?:19|20)\d{2}/.test(title)) score*=0.25;
       }
       if (score && q.includes('定投') && title.includes('定投')) score+=8;
@@ -84,6 +91,20 @@ function studyLocalLibrary(catalog, shelves) {
   };
   const topicFor = new Map(Object.entries(themes).flatMap(([k,names]) => names.split(' ').map(id=>[id,k])));
   const topics = [
+    ['quarterGap',/回款.*(旺季|错季|错开|早于利润)|盈利旺季|赚钱.*没收到钱|赚了钱.*没收到钱|隆平高科.*(季度|现金|利润)/],
+    ['shopYield',/(资本回报率|投入资本回报|高roic|开店).*(价格|贵|值得|买入|收购价)|好店.*(价格|贵|值得)/],
+    ['equalWeight',/等权.*(优化|配置|组合|模型)|优化.*(等权|平均分配|平均买)|组合优化/],
+    ['payingUsers',/用户.*(黏性|粘性|留存|留下|活跃).*(赚钱|付费|利润|变现|收入)|免费用户.*(成本|赚钱)|月活.*(收入|付费|变现)/],
+    ['aiSpending',/(算力|ai|资本开支).*(设备商|供应商|设备订单|中标)|设备商.*(算力|ai)/],
+    ['marketHorizon',/(供给|短缺|缺货|供应).*(涨价|价格上涨).*(持续|多久|维持)|鱼市.*(涨价|供应|供给)/],
+    ['repurchaseValue',/分红.*回购|回购.*(分红|派息|股息|股东价值|股东回报)|派息.*回购/],
+    ['fundOverlap',/宽基.*(行业|主题).*(分散|重合|重叠|风险|etf)|行业etf.*(宽基|分散|重叠)|基金.*(持仓重叠|持仓重合)/],
+    ['bondPeriod',/零息债|债券.*(提前用钱|提前卖出|提前出售)/],
+    ['bufferChange',/(不良率|不良贷款率).*(没变|不变|持平|相同).*(缓冲|风险|拨备)|贷款拨备率.*(验算|复算|怎么算)/],
+    ['grossBridge',/腾讯.*(毛利|营业成本)|广告毛利.*(收入|成本)/],
+    ['shareVsSales',/(份额|渗透率).*(提高|增长|增加|上升|变高|上涨).*(销量|销售额|多卖|少卖)|销量.*(份额|渗透率).*(提高|增长|上升)/],
+    ['quoteBias',/(黄金|金价|沪金).*(波动率|逃顶|择时|卖点|乖离)|波动率.*(黄金|金价)/],
+    ['fiscalDemand',/补贴.*(消费|内需|需求|支出)|消费.*(补贴|补助)/],
     ['depositCash',/片仔癀.*(现金|存单|回款)|存单.*(现金|经营)|经营现金流.*(翻倍|暴增|大增)/],
     ['payTerms',/供应商.*(账期|付款)|账期.*(现金|缩短)|缩短.*账期|长安汽车.*(现金|付款)|现金流下降.*(竞争力|变差)/],
     ['grossChannel',/直销.*(翻倍|销量|每吨|吨价|增收)|茅台.*(每吨|吨价|直销增长|直销占比)|渠道扩张/],
