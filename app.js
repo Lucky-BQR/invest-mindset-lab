@@ -12,7 +12,8 @@ const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_VOL15_16 || []),
   ...(window.EXTRA_COURSES_VOL17 || []),
   ...(window.EXTRA_COURSES_VOL18 || []),
-  ...(window.EXTRA_COURSES_VOL19_20 || [])
+  ...(window.EXTRA_COURSES_VOL19_20 || []),
+  ...(window.EXTRA_COURSES_VOL21_24 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -38,7 +39,11 @@ const VOLUMES_META = [
   { vol: 17, tag: 'VOL. 17 · 实战特辑Ⅰ', roman: 'XVII', featured: true, shortTitle: '估值标度与排雷实录', title: '第十七卷 · 实战特辑Ⅰ：估值标度、排雷与阵型实录（103–110 课）', sub: '三年自由现金流估值、存贷双高排雷、股息十年回本、EV 真实要价、回撤标度律、估值分位陷阱、AI 算账期与巴菲特谢幕书。' },
   { vol: 18, tag: 'VOL. 18 · 实战特辑Ⅱ', roman: 'XVIII', featured: true, shortTitle: '公司解剖与并购因子', title: '第十八卷 · 实战特辑Ⅱ：公司深度解剖、资源周期与并购因子（111–118 课）', sub: '福耀 ROE 五连升、腾讯 AI CapEx、海康组件复用、运通/德克斯特/卡夫四案、稀土/铝双锚、ERP 因子、并购七维红线与斯文森配置。' },
   { vol: 19, tag: 'VOL. 19 · 实战特辑Ⅲ', roman: 'XIX', featured: true, shortTitle: '转债久期与宏观定价', title: '第十九卷 · 实战特辑Ⅲ：固收可转债、CTA 与全球宏观定价（119–122 课）', sub: '可转债双低与强赎违约排雷、长债久期与 10Y-1Y/30Y-10Y 利差、CTA 危机 Alpha 凸性、黄金 DDRI 新双锚、日元套息反转与滞胀破时钟。' },
-  { vol: 20, tag: 'VOL. 20 · 实战特辑Ⅳ', roman: 'XX', featured: true, shortTitle: '龙头横评与买卖执行', title: '第二十卷 · 实战特辑Ⅳ：千亿龙头横评与买卖仓位执行实录（123–126 课）', sub: '招商银行四维财报透视、比亚迪 vs 长江电力双极对照、卖出四标准与泡沫定量前兆、左侧分档 vs 右侧金字塔及反身性抄底禁区。' }
+  { vol: 20, tag: 'VOL. 20 · 实战特辑Ⅳ', roman: 'XX', featured: true, shortTitle: '龙头横评与买卖执行', title: '第二十卷 · 实战特辑Ⅳ：千亿龙头横评与买卖仓位执行实录（123–126 课）', sub: '招商银行四维财报透视、比亚迪 vs 长江电力双极对照、卖出四标准与泡沫定量前兆、左侧分档 vs 右侧金字塔及反身性抄底禁区。' },
+  { vol: 21, tag: 'VOL. 21 · 实战特辑Ⅴ', roman: 'XXI', featured: true, shortTitle: '港美股跨境与回购税', title: '第二十一卷 · 实战特辑Ⅴ：港美股跨境与回购税费实录（127–129 课）', sub: '港股老千股八条定量排雷、港股通 20% vs 红筹 28% 红利税、扣除 SBC 股权激励的净回购率真相与跨境 5.81% 预扣摩擦。' },
+  { vol: 22, tag: 'VOL. 22 · 实战特辑Ⅵ', roman: 'XXII', featured: true, shortTitle: '消费医药与出海龙头', title: '第二十二卷 · 实战特辑Ⅵ：消费、医药与全球化出海龙头解剖（130–132 课）', sub: '高端白酒批价保本线与社会库存出清、创新药 2,360 亿专利悬崖与医疗器械 SOTP 估值、宁德时代 +7.44pct 境外毛利溢价与美的 OBM。' },
+  { vol: 23, tag: 'VOL. 23 · 实战特辑Ⅶ', roman: 'XXIII', featured: true, shortTitle: '期权杠铃与风险平价', title: '第二十三卷 · 实战特辑Ⅶ：期权卖 Put、风险平价与杠铃实战（133–135 课）', sub: '卖 Put 1:52 负 Gamma 爆仓边界与 100% 现金备兑、风险平价 2022 股债双杀三重反噬、塔勒布杠铃 0.24 相关性阈值与正凸性落地。' },
+  { vol: 24, tag: 'VOL. 24 · 实战特辑Ⅷ', roman: 'XXIV', featured: true, shortTitle: '行为金融与投资宪法', title: '第二十四卷 · 实战特辑Ⅷ：行为金融量化实证与投研复盘系统（136–138 课）', sub: '7.8 万户高频换手 7.1% 收益鸿沟、Odean 处置效应与 52 周高点锚定、五颗子弹信息降噪、个人投资宪法成文与 A–E 过程复盘闭环。' }
 ];
 
 const LESSONS = [
@@ -304,7 +309,7 @@ function openVolumePage(volNum) {
           <p>${escapeHtml(l.desc)}</p>
         </div>
         <div class="course-meta">
-          <span>取材：${escapeHtml(l.source)}</span>
+          <span title="取材：${escapeHtml(l.source)}">取材：${escapeHtml(l.source)}</span>
           <strong>进入学习 →</strong>
         </div>
       </article>

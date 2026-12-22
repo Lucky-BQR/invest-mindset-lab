@@ -9,10 +9,11 @@ function createStudy() {
   const coreSet = new Set(Object.keys(coreReadings));
   const readings = {...coreReadings, ...local.readings};
   const labs = studyLabs();
+  const dojo = typeof createInvestDojo === 'function' ? createInvestDojo() : null;
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {roadmap:'🧭 进阶路线图', cases:'投资实战', debates:'百组对读', tools:'📐 量化工具台', checklist:'📋 买入检查清单', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const tabs = {roadmap:'🧭 进阶路线图', cases:'投资实战', debates:'百组对读', tools:'📐 量化工具台', checklist:'📋 买入检查清单', quiz:'🎯 模拟考场', charter:'📜 投资宪法', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -265,7 +266,7 @@ function createStudy() {
     return header('roadmap', '四阶段纯投资进阶路线图', '面对 126 堂大课、33 组实战案例、124 组对读与 6 大量化工具不知从哪下手？按“筑基 → 财报排雷 → 指数固收配置 → 周期与买卖执行”四阶段稳步通关。', '126 课体系化通关导航 · 实时同步打卡进度') + cardsHtml;
   }
   function toolsWorkbench() {
-    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉七维排雷与可转债/久期冲击做成交互模型——先算清安全边界，再做决策。', '6 大纯投资量化工具 · 实时交互推演') +
+    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉七维排雷、可转债/久期冲击与跨境 SBC 净回购税后股息做成交互模型——先算清安全边界，再做决策。', '7 大纯投资量化工具 · 实时交互推演') +
       section('01 · 三年自由现金流估值锚', '三大前提 + 50% 安全垫买点 + 50 倍上限卖点',
         labs.render('tang3yr') +
         wrap(lessonButton(103) + caseButton(getCase('cash_debt')) + button('checklist', '📋 打开买入检查清单 →'))) +
@@ -283,7 +284,10 @@ function createStudy() {
         wrap(lessonButton(117) + caseButton(getCase('ma_goodwill')))) +
       section('06 · 可转债双低 / 强赎杀伤 & 长债久期利率冲击', '量化测算强赎溢价归零跌幅与超长债利率反弹回撤',
         labs.render('bondcb') +
-        wrap(lessonButton(119) + lessonButton(120) + caseButton(getCase('cb_redemption')) + button('plan', '💼 资产配置压力推演 →')));
+        wrap(lessonButton(119) + lessonButton(120) + caseButton(getCase('cb_redemption')))) +
+      section('07 · 跨境净回购（扣 SBC 稀释）& 港股通税后股息', '穿透名义回购水分，精确核对 20%/28% 红利税与汇率综合回报',
+        labs.render('sbcrep') +
+        wrap(lessonButton(127) + lessonButton(128) + caseButton(getCase('hk_scam_tax')) + button('plan', '💼 资产配置压力推演 →')));
   }
   function checklistView() {
     const cl = data.checklist || (data.checklist = {target:'',checks:{}});
@@ -562,7 +566,13 @@ function createStudy() {
       ev_vs_hydro:['比亚迪','长江电力','水电','折旧','研发资本化','应付账款'],
       gold_regime:['黄金','DDRI','央行购金','实际利率','套息','日元','滞胀'],
       cta_whipsaw:['CTA','趋势跟踪','危机','有效波动','震荡','期货'],
-      left_vs_right:['左侧','右侧','金字塔','止损','反身性','花旗','卖飞']
+      left_vs_right:['左侧','右侧','金字塔','止损','反身性','花旗','卖飞'],
+      hk_scam_tax:['港股','老千股','供股','红利税','港股通','红筹','28%'],
+      sbc_buyback:['SBC','股权激励','净回购','稀释','注销','拼多多'],
+      liquor_cycle:['茅台','白酒','批价','社会库存','洋河','经销商'],
+      pharma_device:['医药','创新药','专利悬崖','集采','医疗器械','迈瑞','恒瑞','SOTP'],
+      sell_put_trap:['期权','卖Put','Put','杠铃','风险平价','ATP','Gamma'],
+      turnover_bias:['换手','过度自信','处置效应','52周','网银','投资宪法']
     };
     const input = document.getElementById('reason').value;
     const hits = local.lookup(input);
@@ -763,6 +773,8 @@ function createStudy() {
       case 'debate': mount.innerHTML = debateDetail(id); break;
       case 'tools': mount.innerHTML = toolsWorkbench(); break;
       case 'checklist': mount.innerHTML = checklistView(); break;
+      case 'quiz': mount.innerHTML = dojo ? dojo.renderQuiz(header, section, wrap, button, primary) : ''; break;
+      case 'charter': mount.innerHTML = dojo ? dojo.renderCharter(header, section, wrap, button, primary) : ''; break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -863,6 +875,7 @@ function createStudy() {
   }
   mount.addEventListener('input',e => {
     const el = e.target;
+    if (dojo?.handleInput(el)) return;
     if (el.id === 'study-subject') {
       showReading(record(route.split('/')[1]),{key:el.value,first:null},'study-dialogue');
     } else if (el.id === 'study-search') {
@@ -909,6 +922,7 @@ function createStudy() {
     const dest = btn.dataset.study;
     const parts = dest.split('/');
     const [action,id,sub] = parts;
+    if (dojo?.handleClick(action, id, sub, render)) return;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {
       case 'dgroup':

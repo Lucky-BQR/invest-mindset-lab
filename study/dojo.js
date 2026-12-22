@@ -1,0 +1,523 @@
+// ==================== 纯血投资道场交互引擎：实战模拟考场 + 个人投资宪法生成器 (v16.0) ====================
+function createInvestDojo() {
+  const h = escapeHtml;
+  const CHARTER_KEY = 'zhixing_invest_charter_v1';
+  const QUIZ_STAT_KEY = 'zhixing_invest_quiz_stat_v1';
+
+  // 4 维核心能力 · 20 道纯投资硬核情景题库
+  const DIMS = ['商业与护城河', '财报与并购排雷', '估值与量化风控', '宏观周期与执行'];
+  const BANK = [
+    // 一、商业与护城河 (5)
+    {
+      id:'q1', dim:0, lesson:111,
+      q:'两家重资产制造龙头五年 ROE 都从 12% 升至 25%。甲靠有息负债率从 30% 飙至 75%；乙负债率稳定在 23%，靠高附加值产品单价升级推高净利率（13%→20%）与周转率（52%→69%）且累计分红 64%。更优商业模式是？',
+      opts:['两家 ROE 相同，谁 PE 更低买谁','乙的含金量远胜甲：杜邦由净利率×周转率双升驱动，不靠高杠杆且现金分红充沛','重资产制造一律不具备护城河，两者都不看'],
+      ans:1,
+      exp:'杜邦三因子中，低杠杆下靠净利率（产品定价与升级）与资产周转率双升驱动的 ROE，才是真正的全产业链制造护城河（见第 111 课）。'
+    },
+    {
+      id:'q2', dim:0, lesson:112,
+      q:'某社交与游戏护城河极深、三年净现比 1.44 的科技巨头，突然暴增 82% AI 资本开支导致单季自由现金流转负且回购减半。最理性的应对是？',
+      opts:['老护城河强说明新投入必赚大钱，立刻给更高估值','单季自由现金流转负说明生意彻底崩盘，立刻清仓','区分存量造血与新增 CapEx ROI，把 AI 变现增量覆盖折旧进度与净回报列入追踪清单并要求更高安全边际'],
+      ans:2,
+      exp:'旧护城河保护存量单位经济，但绝不自动保证千亿新增资本开支的投资回报率（见第 112 课）。'
+    },
+    {
+      id:'q3', dim:0, lesson:130,
+      q:'高端白酒批价跌破 2,500 元经销商保本线并伴随十余个月社会囤积库存时，以下哪组信号最能说明渠道正在健康排毒出清？',
+      opts:['报表端继续向经销商压货维持 15% 增长，哪怕终端价格继续倒挂','主动控货直面报表下滑、将渠道库存压回 2 个月健康水位且终端批价横盘企稳','只看静态 PE 比历史低就立刻满仓抄底'],
+      ans:1,
+      exp:'强囤货属性消费品存在显著社会库存周期，真正的底部需要渠道库存出清与批价企稳共振，而非滞后利润表平滑（见第 130 课）。'
+    },
+    {
+      id:'q4', dim:0, lesson:131,
+      q:'对比全球创新药 Biotech（全流程临床成药率 ~7.9% 且面临 2,360 亿美元行业专利悬崖）与平台型医疗器械龙头，核心差异在于？',
+      opts:['医疗器械完全不受任何国内招标或集采政策影响','平台型器械无专利悬崖、产品生命周期超 10 年、研发效率约两倍且适用 SOTP 分部估值','早期 Biotech 确定性高于医疗器械，适合重仓单押'],
+      ans:1,
+      exp:'器械虽也受招标与去库短期波动，但无单一专利到期断崖且可跨产线全球化，早期创新药只宜极小仓位或指数分散（见第 131 课）。'
+    },
+    {
+      id:'q5', dim:0, lesson:132,
+      q:'翻开出海制造龙头的年报，哪一项硬财务特征最能证明它是“真全球化定价权王者”而非“低价内卷代工”？',
+      opts:['境外营收占比高但境外毛利率比境内低 6 个百分点','境外毛利率连续多年高出境内 5–7 个百分点、OBM 自主品牌超 40% 且海外本地建厂+高分红','只看海外新闻宣传多不多，不看分地区毛利表'],
+      ans:1,
+      exp:'年报“分地区毛利率表”是出海照妖镜：宁德境外毛利高出境内 +7.44pct、美的海外 OBM 达 43% 并高分红注销回购，才是真出海溢价（见第 132 课）。'
+    },
+
+    // 二、财报与并购排雷 (5)
+    {
+      id:'q6', dim:1, lesson:103,
+      q:'某公司年报显示账面有 185 亿货币资金（年利息收入仅 1.67 亿，利率 <1%），同时却背负 140 亿利率约 5% 的有息借款，每年白亏 4 亿利差。应如何判断？',
+      opts:['现金覆盖有息债务，财务极其安全','触发典型“存贷双高”致命红灯，高度怀疑账面现金受限、被占用或造假，直接一票否决','只要利润表增长 20%，存贷结构小问题可忽略'],
+      ans:1,
+      exp:'理性企业绝不会长期让百亿现金吃 <1% 利息同时花 5% 借百亿债；康得新与永煤等重大造假均在此暴露（见第 103 课）。'
+    },
+    {
+      id:'q7', dim:1, lesson:105,
+      q:'某重资产龙头总市值 1,800 亿、年净利润 300 亿（表面 6 倍 PE），但身背 1,500 亿净有息负债。买下整家公司的“真实要价（EV）”及对应利润倍数是？',
+      opts:['1,800 亿（6 倍），债主和买股票的股东无关','3,300 亿（11 倍），收购整家公司必须连同全部净负债一起接盘','300 亿（1 倍），用市值减去负债即可'],
+      ans:1,
+      exp:'真实要价 EV = 总市值 + 净有息负债 = 1,800 + 1,500 = 3,300 亿（11 倍而非表面 6 倍），专治高负债低 PE 幻觉（见第 105 课）。'
+    },
+    {
+      id:'q8', dim:1, lesson:117,
+      q:'上市公司公告拟以 764% 评估增值率跨界并购连亏标的，业绩补偿覆盖率仅 28.9%（低于 30%），且标的近一年净利正而经营现金流为负。按七维红线应？',
+      opts:['跨界热门题材想象空间大，复牌追涨停','连续触发高溢价(>700%)、残缺对赌(<30%)与净利现金流背离多条红线，坚决一票否决','等涨停打开后再逢低买一点'],
+      ans:1,
+      exp:'投前审查七维红线明确将增值率 >300%/700%、补偿覆盖率 <47%/30% 与连续净利正现金流负列为最高危商誉爆雷信号（见第 117 课）。'
+    },
+    {
+      id:'q9', dim:1, lesson:127,
+      q:'按照港股老千股八条硬性排雷清单，仅凭哪两条极简硬规则就能先过滤掉绝大部分港股老千股？',
+      opts:['只买股价低于 1 港元的低价仙股 + 频繁供股','过去十年 PB 从未超过 1 倍的一律删除 + 审计机构非“四大”的一律删除','只看当年突击派息率是否大于 15%'],
+      ans:1,
+      exp:'“十年 PB 从未破 1（永远低估从不反弹）+ 非四大审计”加上剔除突击分红/净利异常项，可挡掉绝大多数财技老千股（见第 127 课）。'
+    },
+    {
+      id:'q10', dim:1, lesson:128,
+      q:'一家总股本 100 亿股的科技公司宣布年度回购注销 1.5 亿股，但同期发放并归属 1.4 亿股 SBC（员工股权激励）。老股东真实净回购率约是多少？',
+      opts:['+1.5%，老股东每股含金量大幅增厚 1.5%','仅约 +0.1%（(1.5−1.4)÷100），巨额回购绝大部分只是在替 SBC 稀释买单','+2.9%，回购和股权激励叠加利好'],
+      ans:1,
+      exp:'净回购率 = (回购注销 − SBC 新发归属) ÷ 期初总股本；必须对比期末与期初总股本并从自由现金流中扣除 SBC 成本（见第 128 课）。'
+    },
+
+    // 三、估值与量化风控 (5)
+    {
+      id:'q11', dim:2, lesson:106,
+      q:'量化回撤标度律（“挖坑是 σ²，填坑是 μ”）揭示：若某宽基不加杠杆期望最大回撤为 25%，长期保持 2 倍杠杆时，不计利息其期望最大回撤会变成？',
+      opts:['刚好 2 倍即 50%','大于 2 倍（约 2.16 倍即 54%+），因波动率平方拖累引发超线性回撤放大；3 倍杠杆更达 3.52 倍','小于 2 倍，因为收益也翻倍了'],
+      ans:1,
+      exp:'波动率拖累使杠杆下的期望最大回撤呈超线性放大（2x 约 2.16×、3x 约 3.52×），回撤约束本质上是波动率约束（见第 106 课）。'
+    },
+    {
+      id:'q12', dim:2, lesson:119,
+      q:'某可转债现价 168 元、转股价值（平价）135 元（溢价率 24.4%），平价已连续 14 日站稳 130 元（强赎线 15/30·130%）。此刻最危险的风险是？',
+      opts:['几乎无风险，因为可转债永远有 100 元保底','即将触发强赎公告，24.4% 高转股溢价将在几天内暴力向 0 压缩并伴随固收转股砸盘，哪怕正股不跌也会暴亏近 20%','只要不卖出一直拿到期就能稳赚 168 元'],
+      ans:1,
+      exp:'高价高溢价转债远离债底，强赎公告会瞬间引爆溢价归零与抛压；且忘记在窗口期卖出/转股还会被按面值强行赎回（见第 119 课）。'
+    },
+    {
+      id:'q13', dim:2, lesson:133,
+      q:'卖出 1 手 100 元虚值 Put 收到 1,880 元权利金，但极端最大亏损高达 98,120 元（1 : 52）且 Gamma 恒为负。普通人使用卖 Put 的唯一安全铁律是？',
+      opts:['利用券商保证金加 5 倍杠杆多收 5 倍租金摊薄成本','100% 足额现金备兑（账上留足全额接盘现金），且只针对本来就愿意在该行权价买入长持的好公司','专挑波动率最高的题材股卖 Put 赚最高权利金'],
+      ans:1,
+      exp:'加杠杆裸卖 Put 在黑天鹅暴跌时会因负 Gamma 加速亏损瞬间强平爆仓；100% 现金备兑是不可逾越的底线（见第 133 课）。'
+    },
+    {
+      id:'q14', dim:2, lesson:134,
+      q:'2022 年高通胀加息周期中，许多加杠杆风险平价组合（如丹麦 ATP 年亏 32.9%）遭遇重创，其核心三重反噬通道是？',
+      opts:['风险平价把 90% 钱全买了科技股','股债相关性由负转正失去对冲 + 融资杠杆成本飙升 + 债市波动率大涨触发倒波动率模型在底部被动大砍债券仓位','债券到期违约归零'],
+      ans:1,
+      exp:'给低波债券加 3–4 倍杠杆极度依赖股债负相关与低融资成本；2022 范式反转同时击穿三条前提（见第 134 课）。'
+    },
+    {
+      id:'q15', dim:2, lesson:135,
+      q:'按塔勒布杠铃策略数学推导，哪两项硬条件决定了杠铃能否真正实现“低波动 + 反脆弱”？',
+      opts:['两端相关性越高越好，且可以把 5 倍杠杆卖 Put 放进 10% 进攻端','安全端与进攻端相关系数须低于 ~0.24，且进攻端必须无杠杆、最大亏损物理封顶（绝不可放进亏损敞开的卖 Put）','把 100% 资金放进年化 7% 的高息非标中风险理财'],
+      ans:1,
+      exp:'只有 ρ < 0.24 杠铃波动才低于中风险资产；而卖 Put 最大损失敞开会击穿 10% 防火墙吞噬安全底座（见第 135 课）。'
+    },
+
+    // 四、宏观周期与执行 (5)
+    {
+      id:'q16', dim:3, lesson:122,
+      q:'2000–2022 年美债实际利率（TIPS）对黄金解释力 R² 达 86.7%，但 2022 后实际利率飙升金价反创历史新高。背后接管定价的新双锚是？',
+      opts:['纯情绪投机，没有任何基本面变化，应立刻重仓做空黄金','主权债务发散风险（DDRI 恶化、利息支出破万亿）叠加各国央行去美元化增持黄金（占比向 20%–30% 抬升）','黄金开始按季度派发高额现金股息'],
+      ans:1,
+      exp:'40 期滚动 R² 从高位骤降提示定价范式切换，信用对冲新双锚已接管单一实际利率旧锚（见第 122 课）。'
+    },
+    {
+      id:'q17', dim:3, lesson:115,
+      q:'研究电解铝、稀土等大宗资源周期品，为什么顶级投研把 80% 精力花在“供给硬约束 + 双锚定价”而非猜需求？',
+      opts:['因为下游需求永远保持零增长','需求预测误差极大，而国内 4,500 万吨产能红线（97% 利用率）、全链配额与 5–7 年远月边际成本锚 + 近月升水（Backwardation）是刚性可核验的物理约束','因为资源股没有周期性，可以按成长股 25 倍 PE 估值'],
+      ans:1,
+      exp:'长期锚盯 5–7 年远月合约边际成本线，短期锚盯显性低库存与近月升水，远胜于拍脑袋猜需求故事（见第 115 课）。'
+    },
+    {
+      id:'q18', dim:3, lesson:127,
+      q:'内地个人通过港股通投资部分未预提 10% 企业所得税的中资红筹股（P 股），实际综合红利税率为什么会高达 28%？',
+      opts:['因为香港交易所额外加收 8% 印花税','先代扣 10% 非居民企业所得税，再对剩余 90% 代扣 20% 个人所得税：10% + 90% × 20% = 28%','所有港股一律统一按 28% 征税'],
+      ans:1,
+      exp:'H 股与香港本地股通过港股通扣 20%，部分红筹股则因两层叠加达 28%，必须按税后股息率算账（见第 127 课）。'
+    },
+    {
+      id:'q19', dim:3, lesson:136,
+      q:'Barber & Odean 对 7.8 万个真实账户的大数据实证发现：最低换手组（2.4%）与最高换手组（>250%）毛收益同为 18.7%，扣费后净年化收益竟相差？',
+      opts:['几乎无差异，仅差 0.3%','整整 7.1 个百分点（18.5% vs 11.4%），且卖出的旧股一年跑赢新买股 5.8%','高频组反而多赚 7.1%'],
+      ans:1,
+      exp:'过度自信驱动的高频换手与卖旧买新反向选择是散户头号收益黑洞，开通网银后换手飙升 70%→120% 更让收益从跑赢跌为跑输（见第 136 课）。'
+    },
+    {
+      id:'q20', dim:3, lesson:126,
+      q:'价值派左侧越跌越买时，哪一类股票被历史血泪教训（如花旗银行 60→1 美元、雷曼/贝尔斯登）划为“绝对禁止越跌越买”的禁区？',
+      opts:['零有息负债、毛利 37%、现金分红充沛的消费或全链制造龙头','高杠杆、高度依赖短期融资拆借或高比例股权质押的“反身性资产”（股价暴跌会触发抽贷挤兑、直接摧毁内在价值）','宽基指数 ETF'],
+      ans:1,
+      exp:'非反身性好生意下跌扩大安全边际；但反身性高杠杆资产的价格下跌本身就是摧毁其信用的毒药，严禁左侧机械补仓（见第 126 课）。'
+    }
+  ];
+
+  // 个人投资宪法默认配置
+  const STOP_DOING_LIST = [
+    '绝不融资加杠杆、绝不做空，100% 使用 5 年以上不用的长期闲钱',
+    '绝不触碰“存贷双高”及连续净利润为正而经营现金流为负的财报疑点股',
+    '绝不追炒评估增值率 >300% 且补偿覆盖率 <47% 的跨界高溢价并购股',
+    '绝不碰过去十年 PB 从未破 1、非四大审计的港股老千股与 ST 退市低价转债',
+    '绝不左侧越跌越买高杠杆、高质押的“反身性资产”',
+    '绝不在成交集中度/换手率 ≥95% 极端拥挤或垂直加速赶顶时盲目追高',
+    '绝不加保证金杠杆裸卖看跌期权（Sell Put），若用必 100% 现金足额备兑',
+    '绝不凭情绪频繁“卖旧买新”，任何换股须经 48 小时冷却与十条检查清单'
+  ];
+
+  function defaultCharter() {
+    return {
+      owner: '知行投资者',
+      horizon: '5–10 年长期闲钱（零杠杆）',
+      circle: '低费率宽基指数、高分红低波门将（水电/红利/头部银行）、以及经深度财报验证的消费/全链制造/全球化科技龙头',
+      stopDoing: [0, 1, 2, 3, 4, 5, 6, 7],
+      alloc: { broad: 30, dividend: 25, equity: 20, bond: 15, gold: 10 },
+      maxSingle: 20,
+      maxIndustry: 35,
+      dd1: 15,
+      dd2: 25,
+      maxTurnover: 30,
+      motto: '先立不为清单，永远留在牌桌上；过程纪律重于短期输赢，把复利交给时间。',
+      updatedAt: ''
+    };
+  }
+
+  function loadCharter() {
+    try {
+      const raw = localStorage.getItem(CHARTER_KEY);
+      if (raw) return { ...defaultCharter(), ...JSON.parse(raw) };
+    } catch {}
+    return defaultCharter();
+  }
+
+  function saveCharter(c) {
+    c.updatedAt = new Date().toLocaleDateString('zh-CN');
+    try { localStorage.setItem(CHARTER_KEY, JSON.stringify(c)); } catch {}
+  }
+
+  function loadQuizStat() {
+    try {
+      const raw = localStorage.getItem(QUIZ_STAT_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return { best: 0, runs: 0, lastScore: null };
+  }
+
+  function saveQuizStat(st) {
+    try { localStorage.setItem(QUIZ_STAT_KEY, JSON.stringify(st)); } catch {}
+  }
+
+  let charter = loadCharter();
+  let quizStat = loadQuizStat();
+  let session = null;
+
+  function startQuiz() {
+    // 4 个维度各随机抽取 2 题 = 8 题全维平衡试卷
+    const picked = [];
+    for (let d = 0; d < 4; d++) {
+      const pool = BANK.filter(q => q.dim === d).sort(() => Math.random() - 0.5);
+      picked.push(...pool.slice(0, 2));
+    }
+    picked.sort(() => Math.random() - 0.5);
+    session = { questions: picked, answers: {}, submitted: false };
+  }
+
+  function renderQuiz(headerFn, sectionFn, wrapFn, btnFn, primaryFn) {
+    if (!session) startQuiz();
+    const qs = session.questions;
+    const answeredCnt = Object.keys(session.answers).length;
+    const statLine = quizStat.runs
+      ? `历史最高：${quizStat.best} 分 · 已完成 ${quizStat.runs} 场测评`
+      : '每次从 20 道纯投资硬核题库均衡抽取 8 题（四大能力各 2 题）';
+
+    let resultHtml = '';
+    if (session.submitted) {
+      let correct = 0;
+      const dimHits = [0, 0, 0, 0];
+      const dimTotals = [0, 0, 0, 0];
+      qs.forEach((q, idx) => {
+        dimTotals[q.dim]++;
+        if (session.answers[idx] === q.ans) {
+          correct++;
+          dimHits[q.dim]++;
+        }
+      });
+      const score = Math.round((correct / qs.length) * 100);
+      const grade = score >= 90 ? '🏆 机构级投资定力（S 级）'
+        : score >= 75 ? '🌟 稳健成熟投资者（A 级）'
+        : score >= 60 ? '🟡 进阶打磨中（B 级，重点补强薄弱维度）'
+        : '🔴 建议先按四阶段路线图夯实底层排雷与风控（C 级）';
+
+      const radarRows = DIMS.map((name, i) => {
+        const pct = dimTotals[i] ? Math.round((dimHits[i] / dimTotals[i]) * 100) : 0;
+        return `<div style="margin-bottom:10px;">
+          <div class="volume-progress-row" style="margin-bottom:5px;">
+            <span>${h(name)}</span><strong>${dimHits[i]} / ${dimTotals[i]}（${pct}%）</strong>
+          </div>
+          <div class="volume-bar-track"><div class="volume-bar-fill" style="width:${pct}%;"></div></div>
+        </div>`;
+      }).join('');
+
+      resultHtml = sectionFn('测评成绩单', `本次得分：${score} 分（答对 ${correct} / ${qs.length} 题）`,
+        `<div class="highlight-box"><strong>${grade}</strong><p class="study-text" style="margin-top:6px;">下面展示你在四大核心投资能力上的实战命中率，错题已自动附带原理解析与对应精读大课链接：</p></div>
+        <div style="margin:14px 0 18px;">${radarRows}</div>
+        ${wrapFn(primaryFn('dojo-quiz-new', '🔄 再抽一套全新 8 题考卷') + btnFn('roadmap', '🧭 前往四阶段路线图补强') + btnFn('charter', '📜 写入我的投资宪法'))}`);
+    }
+
+    const qHtml = qs.map((q, idx) => {
+      const chosen = session.answers[idx];
+      const isRight = chosen === q.ans;
+      const optsHtml = q.opts.map((opt, oi) => {
+        let cls = 'choice-btn';
+        if (session.submitted) {
+          if (oi === q.ans) cls += ' selected';
+          else if (oi === chosen && chosen !== q.ans) cls += ' dojo-wrong';
+        } else if (oi === chosen) {
+          cls += ' selected';
+        }
+        return `<button type="button" class="${cls}" data-study="dojo-ans/${idx}/${oi}" ${session.submitted ? 'disabled' : ''}>${String.fromCharCode(65 + oi)}. ${h(opt)}</button>`;
+      }).join('');
+
+      const expHtml = session.submitted
+        ? `<div class="highlight-box ${isRight ? '' : 'warning'}" style="margin-top:10px;">
+            <strong>${isRight ? '✅ 回答正确！' : `❌ 正确答案：${String.fromCharCode(65 + q.ans)}`}</strong>
+            <p class="study-text" style="margin-top:4px;">${h(q.exp)}</p>
+            <div class="kg-links-wrap" style="margin-top:8px; margin-bottom:0;">${btnFn('lesson/lesson' + q.lesson, `📖 回看第 ${q.lesson} 课深读 →`)}</div>
+          </div>`
+        : '';
+
+      return `<div class="study-stop">
+        <div class="info-kicker">第 ${idx + 1} / ${qs.length} 题 · ${h(DIMS[q.dim])}</div>
+        <h3>${h(q.q)}</h3>
+        <div class="scenario-options">${optsHtml}</div>
+        ${expHtml}
+      </div>`;
+    }).join('');
+
+    const footerActions = session.submitted
+      ? wrapFn(primaryFn('dojo-quiz-new', '🔄 重新随机组卷（再测一次）') + btnFn('tools', '📐 打开 7 大量化工具台'))
+      : wrapFn(primaryFn('dojo-quiz-submit', `交卷评分（已答 ${answeredCnt} / ${qs.length} 题）→`) + btnFn('dojo-quiz-new', '换一套题目'));
+
+    return headerFn('quiz', '纯投资实战模拟考场', '学完 138 堂大课到底长进骨子里没有？随机抽取 8 道硬核真实投资情景题，一次性检验你的「商业护城河 · 财报排雷 · 量化风控 · 周期执行」四维真实战力！', statLine) +
+      resultHtml +
+      sectionFn('实战考卷', session.submitted ? '逐题解析与溯源复盘' : '请凭独立判断作答（交卷后立出四维成绩单）', qHtml + footerActions);
+  }
+
+  function buildCharterMarkdown(c) {
+    const a = c.alloc;
+    const sum = Number(a.broad) + Number(a.dividend) + Number(a.equity) + Number(a.bond) + Number(a.gold);
+    const stops = STOP_DOING_LIST.filter((_, i) => (c.stopDoing || []).includes(i));
+    return [
+      `# 《${c.owner || '个人'}的投资宪法（正式版）》`,
+      `> 签署 / 修订日期：${c.updatedAt || new Date().toLocaleDateString('zh-CN')} ｜ 知行 · 投资认知实验室`,
+      '',
+      '## 第一条 · 资金性质与底线承诺',
+      `- 本账户投入资金性质：**${c.horizon}**`,
+      `- 永远把「留在牌桌上、不亏大钱」排在追求暴利之前。`,
+      '',
+      '## 第二条 · 我的能力圈白名单',
+      c.circle || '（待补充）',
+      '',
+      '## 第三条 · 终身「不为清单」（触犯任一条即一票否决）',
+      ...(stops.length ? stops.map((s, i) => `${i + 1}. ${s}`) : ['（尚未勾选不为清单）']),
+      '',
+      '## 第四条 · 战略资产配置基准（合计：' + sum + '%）',
+      `- 全球/本土低费率宽基指数底座：**${a.broad}%**`,
+      `- 高分红低波门将（水电/红利/大行）：**${a.dividend}%**`,
+      `- 深度能力圈精选个股前锋：**${a.equity}%**`,
+      `- 现金 / 短债 / TIPS 抗波动安全垫：**${a.bond}%**`,
+      `- 黄金 / 抗通胀信用对冲资产：**${a.gold}%**`,
+      '- 再平衡纪律：优先使用新增工资/分红现金流补仓低配资产，实现零摩擦逆人性再平衡。',
+      '',
+      '## 第五条 · 仓位硬上限与账户回撤总熔断闸',
+      `- 单一标的持仓硬上限：**≤ ${c.maxSingle}%**`,
+      `- 单一行业风险暴露硬上限：**≤ ${c.maxIndustry}%**`,
+      `- 账户自高点回撤达 **-${c.dd1}%**：强制将总权益仓位降至 50% 以内，复盘检查；`,
+      `- 账户自高点回撤达 **-${c.dd2}%**：强制降至 30% 以内并**停开新仓冷静反思至少一周**；`,
+      `- 个人年度换手率自律红线：**≤ ${c.maxTurnover}%**（远离高频换手 7.1% 收益损耗）。`,
+      '',
+      '## 第六条 · 买前强制打卡与过程 A–E 复盘',
+      '- 任何真金白银买入前，必须通过「十条防错检查清单」与量化工具实算；',
+      '- 每次操作后按过程纪律打 A–E 分，绝不因坏纪律撞上好运气而沾沾自喜。',
+      '',
+      `> **终极座右铭**：${c.motto}`
+    ].join('\n');
+  }
+
+  function renderCharter(headerFn, sectionFn, wrapFn, btnFn, primaryFn) {
+    const c = charter;
+    const a = c.alloc;
+    const sum = Number(a.broad) + Number(a.dividend) + Number(a.equity) + Number(a.bond) + Number(a.gold);
+    const sumWarn = sum === 100
+      ? `✅ 当前配置合计正好 100%（权益类 ${Number(a.broad)+Number(a.dividend)+Number(a.equity)}% / 防御对冲类 ${Number(a.bond)+Number(a.gold)}%）`
+      : `⚠️ 当前合计为 ${sum}%（建议微调滑块使总和恰好等于 100%）`;
+
+    const stopsHtml = `<div class="study-checklist-list">${STOP_DOING_LIST.map((txt, i) => {
+      const on = (c.stopDoing || []).includes(i);
+      return `<label class="study-check-item ${on ? 'is-checked' : ''}">
+        <input type="checkbox" data-charter-stop="${i}" ${on ? 'checked' : ''} />
+        <div><strong>底线 ${i + 1}</strong><p>${h(txt)}</p></div>
+      </label>`;
+    }).join('')}</div>`;
+
+    const allocSliders = [
+      ['broad', '低费率宽基指数底座', a.broad],
+      ['dividend', '高分红低波门将（水电/红利）', a.dividend],
+      ['equity', '深度选股进攻前锋', a.equity],
+      ['bond', '现金 / 短债 / TIPS 安全垫', a.bond],
+      ['gold', '黄金 / 信用对冲资产', a.gold]
+    ].map(([k, label, val]) => `<label class="control-item">
+      <span class="control-top">${label}<span class="control-val"><span id="ch-val-${k}">${val}</span>%</span></span>
+      <input type="range" min="0" max="80" step="5" value="${val}" data-charter-alloc="${k}" aria-label="${label}">
+    </label>`).join('');
+
+    const riskSliders = [
+      ['maxSingle', '单票仓位硬上限', c.maxSingle, 5, 40, 5, '%'],
+      ['maxIndustry', '单一行业暴露上限', c.maxIndustry, 15, 60, 5, '%'],
+      ['dd1', '一级回撤降仓熔断线', c.dd1, 8, 25, 1, '%'],
+      ['dd2', '二级回撤停手冷静线', c.dd2, 15, 35, 1, '%'],
+      ['maxTurnover', '年度换手率自律红线', c.maxTurnover, 10, 100, 5, '%']
+    ].map(([k, label, val, min, max, step, unit]) => `<label class="control-item">
+      <span class="control-top">${label}<span class="control-val"><span id="ch-val-${k}">${val}</span>${unit}</span></span>
+      <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-charter-num="${k}" aria-label="${label}">
+    </label>`).join('');
+
+    return headerFn('charter', '个人投资宪法生成器', '所有成熟投资者都在市场最平静时定好铁律，而不是在暴跌恐慌或暴涨狂热时临场改主意。亲手定制你的专属投资宪章，自动保存在本机，随时一键导出 Markdown 永久留存。', '成文纪律 × 物理熔断 × 终身守护') +
+      sectionFn('01 · 基础承诺与能力圈白名单', '先定资金性质，画清能力圈边界',
+        `<label for="ch-owner" class="study-label">签署人称呼</label>
+        <input id="ch-owner" class="kg-search" type="text" data-charter-text="owner" value="${h(c.owner)}" />
+        <label for="ch-horizon" class="study-label">投入资金性质与闲钱期限</label>
+        <input id="ch-horizon" class="kg-search" type="text" data-charter-text="horizon" value="${h(c.horizon)}" />
+        <label for="ch-circle" class="study-label">我的能力圈白名单（只买写在这里的资产）</label>
+        <textarea id="ch-circle" class="note-area" data-charter-text="circle">${h(c.circle)}</textarea>
+        <label for="ch-motto" class="study-label">刻在首页的个人投资座右铭</label>
+        <input id="ch-motto" class="kg-search" type="text" data-charter-text="motto" value="${h(c.motto)}" />`) +
+      sectionFn('02 · 终身「不为清单」', '勾选你的绝对一票否决红线', stopsHtml) +
+      sectionFn('03 · 战略资产配比与回撤熔断闸', '用数字锁死配置比例与最坏情况防线',
+        `<div class="controls-grid cols-2">${allocSliders}</div>
+        <div class="highlight-box" id="ch-alloc-sum" style="margin:12px 0 18px;" aria-live="polite"><strong>${sumWarn}</strong></div>
+        <div class="controls-grid cols-2">${riskSliders}</div>`) +
+      sectionFn('04 · 正式版宪章实时预览与导出', '随时复制或下载为 Markdown 永久归档',
+        `<pre id="ch-preview" class="dojo-charter-pre">${h(buildCharterMarkdown(c))}</pre>
+        ${wrapFn(primaryFn('dojo-charter-export', '📥 一键导出《个人投资宪法.md》') + btnFn('dojo-charter-copy', '📋 复制宪法全文') + btnFn('checklist', '📋 去用买入检查清单') + btnFn('dojo-charter-reset', '恢复默认模板'))}`);
+  }
+
+  function updateCharterPreview() {
+    const a = charter.alloc;
+    const sum = Number(a.broad) + Number(a.dividend) + Number(a.equity) + Number(a.bond) + Number(a.gold);
+    const sumBox = document.getElementById('ch-alloc-sum');
+    if (sumBox) {
+      sumBox.innerHTML = `<strong>${sum === 100
+        ? `✅ 当前配置合计正好 100%（权益类 ${Number(a.broad)+Number(a.dividend)+Number(a.equity)}% / 防御对冲类 ${Number(a.bond)+Number(a.gold)}%）`
+        : `⚠️ 当前合计为 ${sum}%（建议微调滑块使总和恰好等于 100%）`}</strong>`;
+    }
+    const pre = document.getElementById('ch-preview');
+    if (pre) pre.textContent = buildCharterMarkdown(charter);
+  }
+
+  function handleInput(el) {
+    if (el.dataset.charterText) {
+      charter[el.dataset.charterText] = el.value;
+      saveCharter(charter);
+      updateCharterPreview();
+      return true;
+    }
+    if (el.dataset.charterAlloc) {
+      const k = el.dataset.charterAlloc;
+      charter.alloc[k] = Number(el.value);
+      const valEl = document.getElementById('ch-val-' + k);
+      if (valEl) valEl.textContent = el.value;
+      saveCharter(charter);
+      updateCharterPreview();
+      return true;
+    }
+    if (el.dataset.charterNum) {
+      const k = el.dataset.charterNum;
+      charter[k] = Number(el.value);
+      const valEl = document.getElementById('ch-val-' + k);
+      if (valEl) valEl.textContent = el.value;
+      saveCharter(charter);
+      updateCharterPreview();
+      return true;
+    }
+    if (el.dataset.charterStop !== undefined) {
+      const idx = Number(el.dataset.charterStop);
+      const set = new Set(charter.stopDoing || []);
+      if (el.checked) set.add(idx); else set.delete(idx);
+      charter.stopDoing = [...set].sort((a, b) => a - b);
+      el.closest('.study-check-item')?.classList.toggle('is-checked', el.checked);
+      saveCharter(charter);
+      updateCharterPreview();
+      return true;
+    }
+    return false;
+  }
+
+  function handleClick(action, id, sub, rerender) {
+    if (action === 'dojo-ans') {
+      if (!session || session.submitted) return true;
+      session.answers[Number(id)] = Number(sub);
+      rerender();
+      return true;
+    }
+    if (action === 'dojo-quiz-submit') {
+      if (!session) return true;
+      const answered = Object.keys(session.answers).length;
+      if (answered < session.questions.length) {
+        showToast(`还有 ${session.questions.length - answered} 题未作答，全部选完再交卷吧！`);
+        return true;
+      }
+      session.submitted = true;
+      let correct = 0;
+      session.questions.forEach((q, i) => { if (session.answers[i] === q.ans) correct++; });
+      const score = Math.round((correct / session.questions.length) * 100);
+      quizStat.runs = (quizStat.runs || 0) + 1;
+      quizStat.lastScore = score;
+      quizStat.best = Math.max(quizStat.best || 0, score);
+      saveQuizStat(quizStat);
+      rerender();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`交卷成功！本次得分 ${score} 分`);
+      return true;
+    }
+    if (action === 'dojo-quiz-new') {
+      startQuiz();
+      rerender();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('已随机抽取一套全新 8 题四维考卷！');
+      return true;
+    }
+    if (action === 'dojo-charter-export') {
+      const md = buildCharterMarkdown(charter);
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${charter.owner || '个人'}的投资宪法.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已导出《个人投资宪法.md》！');
+      return true;
+    }
+    if (action === 'dojo-charter-copy') {
+      const md = buildCharterMarkdown(charter);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(md).then(() => showToast('已复制《个人投资宪法》全文到剪贴板！')).catch(() => showToast('复制失败，请使用导出按钮'));
+      }
+      return true;
+    }
+    if (action === 'dojo-charter-reset') {
+      charter = defaultCharter();
+      saveCharter(charter);
+      rerender();
+      showToast('已恢复默认个人投资宪法模板');
+      return true;
+    }
+    return false;
+  }
+
+  return { renderQuiz, renderCharter, handleInput, handleClick, bankSize: BANK.length };
+}

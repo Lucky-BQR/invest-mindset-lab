@@ -226,6 +226,38 @@ function studyLabs() {
           (dur >= 12 && drBp > 0 ? '（⚠️ 低利率下超长久期回撤极易吞噬全年票息，短期资金严守 <6月货基 / >6月短债分层！）' : '');
       },
       task:'上半部测算可转债转股溢价率、双低值与强赎归零杀伤（试把现价拉到 165、平价 135 并把强赎开关拨到 1）；下半部测算超长债在利率反弹 30–50bp 时的真实价格回撤！'
+    },
+    sbcrep: {
+      title:'💰 跨境净回购（扣 SBC 稀释）& 港股通税后股息测算器',
+      sliders:[
+        ['期初稀释总股本',1,200,1,94,' 亿股'],
+        ['年度回购注销股数',0,15,0.1,1.4,' 亿股'],
+        ['年度 SBC 股权激励新发/归属股数',0,10,0.1,1.1,' 亿股'],
+        ['标的表面股息率',0,12,0.2,6.0,'%'],
+        ['红利税档（0=10% / 1=港股通20% / 2=红筹28%）',0,2,1,1,''],
+        ['年内汇率变动（外币相对本币）',-15,15,1,0,'%']
+      ],
+      calc([shares,buyback,sbc,divPct,taxMode,fxPct]) {
+        const netShares = buyback - sbc;
+        const grossRepPct = (buyback / shares) * 100;
+        const netRepPct = (netShares / shares) * 100;
+        const taxRates = [10, 20, 28];
+        const taxLabels = ['10%（直投基准/低税）', '20%（港股通 H 股/本地股）', '28%（红筹叠加 10%+90%×20%）'];
+        const taxRate = taxRates[taxMode] ?? 20;
+        const afterTaxDiv = divPct * (1 - taxRate / 100);
+        const taxDrag = divPct - afterTaxDiv;
+        const totalShareholderYield = netRepPct + afterTaxDiv;
+        const fxAdjustedYield = ((1 + totalShareholderYield / 100) * (1 + fxPct / 100) - 1) * 100;
+        const repVerdict = netRepPct >= 1.5
+          ? `🟢 真金白银净注销增厚（净回购 +${netRepPct.toFixed(2)}%/年，远超 SBC 稀释）`
+          : netRepPct >= 0
+            ? `🟡 温和净回购（名义回购 ${grossRepPct.toFixed(2)}% 中，大部分用于对冲 ${(sbc / shares * 100).toFixed(2)}% 的 SBC 稀释，净增厚仅 +${netRepPct.toFixed(2)}%）`
+            : `🔴 持续净稀释警报！SBC 增发超过回购注销，老股东每年被净摊薄 ${Math.abs(netRepPct).toFixed(2)}%！`;
+        return `【净回购体检】${repVerdict}\n` +
+          `【税后股息算账】按税档 ${taxLabels[taxMode]}：名义股息 ${divPct.toFixed(1)}% → 税后实得 ${afterTaxDiv.toFixed(2)}%（红利税吃掉 ${taxDrag.toFixed(2)} 个百分点）\n` +
+          `【跨境综合股东回报】净回购率 + 税后股息率 = ${totalShareholderYield >= 0 ? '+' : ''}${totalShareholderYield.toFixed(2)}% ｜ 计入 ${fxPct >= 0 ? '+' : ''}${fxPct}% 汇率变动后本币综合回报 ≈ ${fxAdjustedYield >= 0 ? '+' : ''}${fxAdjustedYield.toFixed(2)}%`;
+      },
+      task:'上半部默认还原“回购 1.4 亿股 vs SBC 1.1 亿股”的真实净回购对冲算账；下半部可一键切换港股通 20% 与红筹叠加 28% 红利税，并叠加汇率变动查看真实本币回报！'
     }
   };
   function describe(key, values) {

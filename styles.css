@@ -490,6 +490,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+.course-meta span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* 迭代说明卡片 */
@@ -2014,6 +2023,9 @@ input[type="range"] {
   padding: 12px 20px;
   border-radius: 12px;
   font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: var(--shadow-md);
   opacity: 0;
   transform: translateY(12px);

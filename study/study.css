@@ -148,6 +148,24 @@
   line-height: 1.6;
   margin: 0;
 }
+#study-mount .choice-btn.dojo-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.dojo-charter-pre {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 18px 20px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 16px;
+}
 @media (max-width: 860px) {
   #study-mount :is(button, input, textarea, select, a) {
     scroll-margin: 84px 0 88px;

@@ -1,8 +1,10 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['安全边际', '可转债', '招商银行', '比亚迪', '长江电力', '黄金', 'CTA', '卖出', '存贷双高', '并购'];
+  const HOT_QUERIES = ['安全边际', '老千股', 'SBC', '茅台', '宁德时代', '卖Put', '风险平价', '换手', '可转债', '投资宪法'];
   const QUANT_TOOLS = [
-    { id: 'roadmap', title: '🧭 四阶段纯投资进阶路线图', sub: '筑基 → 财报排雷 → 指数固收配置 → 周期与买卖执行（126 课通关导航）', badge: '路线图' },
+    { id: 'quiz', title: '🎯 纯投资实战模拟考场（四维能力测评）', sub: '随机抽取 8 道硬核情景题 · 商业护城河 / 财报排雷 / 量化风控 / 周期执行雷达评分', badge: '模拟考场' },
+    { id: 'charter', title: '📜 个人投资宪法生成器（可导出 .md）', sub: '定制能力圈白名单、八条不为清单、战略资产配比与 -15%/-25% 回撤熔断闸', badge: '投资宪法' },
+    { id: 'roadmap', title: '🧭 四阶段纯投资进阶路线图', sub: '筑基 → 财报排雷 → 指数固收配置 → 周期与买卖执行（138 课通关导航）', badge: '路线图' },
     { id: 'checklist', title: '📋 买入前十条防错检查清单', sub: '能力圈、护城河、净现比、存贷双高、EV 真实要价与仓位上限十维拦截', badge: '买前清单' },
     { id: 'tools', title: '📐 三年自由现金流估值与买/卖点推演器', sub: '老唐三年估值法 · 三大前提 · 50% 安全垫买点与 50x 动态卖点上限', badge: '量化工具' },
     { id: 'tools', title: '📉 波动率 × 夏普 × 回撤标度律 & 仓位上限器', sub: '挖坑 σ² vs 填坑 μ · 2x/3x 杠杆回撤放大 · 单一品种最大安全仓位', badge: '量化工具' },
@@ -10,6 +12,7 @@
     { id: 'tools', title: '📊 股债性价比（ERP / DRP）与拥挤度温度计', sub: '1/PE − Rf 股债溢价 · 大盘股息债息差 · 拥挤度 ≥95% 过热预警', badge: '量化工具' },
     { id: 'tools', title: '🛡️ 财报含金量与并购商誉七维排雷体检器', sub: '净现比、商誉/净资产、增值率 >300%/700% 与补偿覆盖率 <47%/30% 红旗', badge: '排雷工具' },
     { id: 'tools', title: '🎫 可转债双低 / 强赎杀伤 & 长债久期利率冲击测算器', sub: '转股溢价率、双低值、强赎溢价归零预警与修正久期利率回撤估算', badge: '固收工具' },
+    { id: 'tools', title: '💰 跨境净回购（扣 SBC 稀释）& 港股通税后股息测算器', sub: '净回购率 (回购−SBC)/总股本 · 港股通 20% vs 红筹 28% 叠加红利税与汇率', badge: '跨境工具' },
     { id: 'plan', title: '💼 资产配置抗跌压力情景推演器', sub: '股债现金配比 · 极端下跌与资金使用约束检验', badge: '配置推演' }
   ];
   let activeIndex = -1;
@@ -232,21 +235,21 @@
           </div>
           <div class="gsearch-section-label" style="margin-top:18px;">⚡ 快捷直达入口</div>
           <div class="gsearch-quick-grid">
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('roadmap')">
-              <span>🧭</span>
-              <div><strong>四阶段投资进阶路线图</strong><small>126 课按阶段自动跟踪打卡通关</small></div>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('quiz')">
+              <span>🎯</span>
+              <div><strong>纯投资实战模拟考场</strong><small>随机 8 题 · 四维能力雷达即时打分</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('charter')">
+              <span>📜</span>
+              <div><strong>个人投资宪法生成器</strong><small>定制不为清单、资产配比与熔断导出</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('tools')">
+              <span>📐</span>
+              <div><strong>7 大投资量化与排雷工具台</strong><small>估值 · 回撤 · EV · ERP · 并购 · 转债 · SBC</small></div>
             </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('checklist')">
               <span>📋</span>
               <div><strong>买入前十条防错检查清单</strong><small>下单前逐条核验十道排雷与风控闸门</small></div>
-            </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('tools')">
-              <span>📐</span>
-              <div><strong>6 大投资量化与排雷工具台</strong><small>估值 · 回撤 · EV · ERP · 并购 · 转债久期</small></div>
-            </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('debates')">
-              <span>⚖️</span>
-              <div><strong>百组双向对读大厅</strong><small>${stats.debates} 组正反思想交锋与盲盒</small></div>
             </button>
           </div>
         </div>
