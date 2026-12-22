@@ -31,7 +31,7 @@ function studyLocalLibrary(catalog, shelves) {
     const q = clean(query);
     if (q.length < 2) return [];
     const year = q.match(/(?:19|20)\d{2}/)?.[0];
-    const named = q.match(/招商银行|招行|中国平安|平安银行|中国银行|农业银行|建设银行|工商银行|交通银行|邮储银行|腾讯|阿里巴巴|贵州茅台|茅台|五粮液|比亚迪|宁德时代|可口可乐|美国运通|富国银行|ibm|英伟达|福耀玻璃|中国移动|伊利股份|格力电器|中际旭创|三峡能源|国电南瑞|爱尔眼科|长江电力|金山办公|长城汽车|韵达股份|龙芯中科|隆基绿能|阳光电源|金风科技|通策医疗/g) || [];
+    const named = q.match(/招商银行|招行|中国平安|平安银行|中国银行|农业银行|建设银行|工商银行|交通银行|邮储银行|腾讯|阿里巴巴|贵州茅台|茅台|五粮液|比亚迪|宁德时代|可口可乐|美国运通|富国银行|ibm|英伟达|福耀玻璃|中国移动|伊利股份|格力电器|中际旭创|三峡能源|国电南瑞|爱尔眼科|长江电力|金山办公|长城汽车|韵达股份|龙芯中科|隆基绿能|阳光电源|金风科技|通策医疗|南京银行|片仔癀|国投电力|隆基股份|徐工机械|恒立液压|联影医疗|洋河股份|温氏股份|长安汽车|长川科技|锡业股份|鹏辉能源|高德红外|顺络电子|雅化集团|长信科技|通富微电|鹏鼎控股|鼎龙股份|长春高新|钛能化学|钒钛股份|通威股份|长电科技|闻泰科技|金诚信|阿特斯|陕西煤业|金力永磁|金发科技|铜陵有色|锦浪科技|隧道股份|雅克科技|雅戈尔|顾家家居|首创环保|首旅酒店|驰宏锌锗|鱼跃医疗|鲁西化工|龙佰集团/g) || [];
     const hits = [];
     for (const {r,tags,title,topic,detail} of index) {
       const matches = tags.filter(t => t.length > 1 && q.includes(t));
@@ -84,6 +84,18 @@ function studyLocalLibrary(catalog, shelves) {
   };
   const topicFor = new Map(Object.entries(themes).flatMap(([k,names]) => names.split(' ').map(id=>[id,k])));
   const topics = [
+    ['depositCash',/片仔癀.*(现金|存单|回款)|存单.*(现金|经营)|经营现金流.*(翻倍|暴增|大增)/],
+    ['payTerms',/供应商.*(账期|付款)|账期.*(现金|缩短)|缩短.*账期|长安汽车.*(现金|付款)|现金流下降.*(竞争力|变差)/],
+    ['grossChannel',/直销.*(翻倍|销量|每吨|吨价|增收)|茅台.*(每吨|吨价|直销增长|直销占比)|渠道扩张/],
+    ['nplScale',/不良.*(余额|分母|规模|拨备)|拨备覆盖率|贷款.*(质量|不良率)/],
+    ['quarterPace',/年化.*(一季|季度)|一季.*(乘四|推算|全年|年化)|季度.*(乘四|外推|年化)|洋河.*利润/],
+    ['costPass',/增收不增利|收入.*(利润弹性|利润反降|利润下降)|增收.*减利|营收增长.*(利润|赚)/],
+    ['timeOrder',/退休.*(顺序|提款|回报|现金)|收益顺序|涨跌顺序|提款.*(风险|顺序)|先跌后涨|fire.*(顺序|退休|提取)/],
+    ['fxPremium',/溢价.*(汇率|净值上涨|净值涨|等不等|等待)|汇率.*溢价|qdii.*(回报|亏|汇率)|指数涨.*(亏|没赚)/],
+    ['cycleCapacity',/产能过剩|扩产.*(周期|需求|供给|过剩)|周期股.*(估值|便宜|市盈率)|高峰利润/],
+    ['netScale',/分工.*(市场|规模|成本)|市场范围|专业分工|过度专业化|供应链.*(集中|断供|专业)/],
+    ['orderSignal',/订单.*(积压|爆满|兑现|重复|过剩|排.*满)|积压.*订单|在手订单/],
+    ['leaderRisk',/龙头.*(永远|长期|一直|不变)|市值排名|第一名.*(长期|持有)/],
     ['fxProfit',/福耀.*(汇率|汇兑|汇差|利润)|汇兑(收益|损失|损益)/],
     ['milkStock',/伊利|奶粉.*库存|库存下降.*(需求|买|卖)|去库存.*(消费|回暖)/],
     ['channel',/茅台.*(直销|成本|毛利|渠道|库存)|五粮液.*(库存|销售|动销)|白酒.*(库存|动销|提价|品牌力)|直销.*毛利/],
@@ -111,11 +123,13 @@ function studyLocalLibrary(catalog, shelves) {
     ['realGain',/购买力|净值创新高|通胀.*(跑赢|收益|目标)/],
     ['incentive',/激励偏差|激励机制|利益冲突|佣金|误判心理学|推荐人/]
   ];
-  const matchingTopic = q => topics.find(([key,re])=>pairs[key] && re.test(q))?.[0];
+  const titles = new Map(Object.entries(pairs).map(([key,[title]])=>[clean(title),key]));
+  const matchingTopic = q => titles.get(q) || topics.find(([key,re])=>pairs[key] && re.test(q))?.[0];
   function suggest(query,hits) {
     const q = clean(query);
     if (!items.length || !q) return;
     // 先识别完整问题，避免单个公司名盖过真正讨论的主题。
+    if (titles.has(q)) return titles.get(q);
     if (/朋友圈|群聊|工作联系人/.test(q)) return 'chat';
     if (/可转债|可转换债券|转股|债底/.test(q)) return 'bonds';
     const matched = matchingTopic(q);
