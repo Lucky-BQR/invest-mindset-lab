@@ -249,9 +249,9 @@ function createStudy() {
       lessons:[55,56,106,107,108,116,119,120], cases:['active_vs_lazy','pe_percentile','index_disguise','cb_redemption'], tool:'plan', toolLabel:'💼 资产配置抗跌情景推演'
     },
     {
-      id:'mastery', icon:'⚔️', tag:'STAGE 04 · 周期、暴雷与穿越牛熊', title:'暴雷法医排雷、回测沙盘与买卖总控',
-      desc:'站上纯投资实战终局：A/港/美股经典暴雷解剖、多行业财报排雷、凯利半凯利与再平衡回测沙盘、泡沫六大定量信号与 150 课终极闭环。',
-      lessons:[139,141,142,143,145,146,149,150], cases:['cash_pool_fraud','kelly_overbet','backtest_overfit','bubble_top_exit'], tool:'backtest', toolLabel:'📈 启动模拟仓位回测沙盘'
+      id:'mastery', icon:'⚔️', tag:'STAGE 04 · 危机手术、宏观周期与 180 课终章', title:'买方全栈尽调、危机处置与穿越牛熊总控',
+      desc:'站上买方纯投资宗师终局：经典暴雷排雷、30 分钟年报 SOP、突发跌停五问手术、凯利半凯利回测、社融与 42.6 月库存周期及 180 课全栈闭环。',
+      lessons:[139,145,149,159,163,172,177,180], cases:['cash_pool_fraud','kelly_overbet','limit_down_sop','credit_kitchin'], tool:'backtest', toolLabel:'📈 启动模拟仓位回测沙盘'
     }
   ];
   function roadmapView() {

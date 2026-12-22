@@ -276,6 +276,136 @@
 
           <text x="340" y="213" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700">铁纪律：每年查一次，任一资产跌破 15% 或涨破 35% 即全部重置回 25%×4！</text>
         </svg>`
+    },
+    lesson163: {
+      title: '🔍 一图秒懂：30 分钟解剖 300 页年报「四级漏斗」SOP',
+      caption: '高手从不逐字从第 1 页读到第 300 页！先用 3 分钟六步红线刷掉 80% 雷股，再把 27 分钟集中砸在真白马核心附注上。',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="30分钟年报精读四级漏斗流程图">
+          <rect x="20" y="26" width="150" height="114" rx="12" fill="rgba(224,93,93,0.18)" stroke="var(--danger)" stroke-width="2" />
+          <text x="95" y="52" text-anchor="middle" fill="var(--danger)" font-size="13.5" font-weight="700">① 3 分钟排雷</text>
+          <text x="95" y="74" text-anchor="middle" fill="var(--text)" font-size="11.5">非标审计 · 净现比&lt;0.6</text>
+          <text x="95" y="94" text-anchor="middle" fill="var(--text)" font-size="11.5">存贷双高 · 商誉&gt;40%</text>
+          <text x="95" y="114" text-anchor="middle" fill="var(--danger)" font-size="11.5" font-weight="700">一刀淘汰 80% 烂股!</text>
+
+          <rect x="184" y="26" width="150" height="114" rx="12" fill="rgba(224,178,118,0.16)" stroke="var(--gold)" stroke-width="2" />
+          <text x="259" y="52" text-anchor="middle" fill="var(--gold-text)" font-size="13.5" font-weight="700">② 10 分钟 MD&amp;A</text>
+          <text x="259" y="74" text-anchor="middle" fill="var(--text)" font-size="11.5">分产品/分地区毛利</text>
+          <text x="259" y="94" text-anchor="middle" fill="var(--text)" font-size="11.5">子公司简表寻真现金牛</text>
+          <text x="259" y="114" text-anchor="middle" fill="var(--gold-text)" font-size="11.5" font-weight="700">抓“严重/困难”情感词</text>
+
+          <rect x="348" y="26" width="150" height="114" rx="12" fill="rgba(120,165,230,0.16)" stroke="#68a0e6" stroke-width="2" />
+          <text x="423" y="52" text-anchor="middle" fill="#7cb3f5" font-size="13.5" font-weight="700">③ 10 分钟附注</text>
+          <text x="423" y="74" text-anchor="middle" fill="var(--text)" font-size="11.5">受限现金 · 应收账龄</text>
+          <text x="423" y="94" text-anchor="middle" fill="var(--text)" font-size="11.5">未决诉讼“法律鱼雷”</text>
+          <text x="423" y="114" text-anchor="middle" fill="#7cb3f5" font-size="11.5" font-weight="700">核查关联交易与质押</text>
+
+          <rect x="512" y="26" width="148" height="114" rx="12" fill="rgba(82,183,136,0.2)" stroke="var(--primary)" stroke-width="2" />
+          <text x="586" y="52" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">④ 7 分钟定论</text>
+          <text x="586" y="74" text-anchor="middle" fill="var(--text)" font-size="11.5">巴菲特四尺定量检验</text>
+          <text x="586" y="94" text-anchor="middle" fill="var(--text)" font-size="11.5">对手年报+问询函印证</text>
+          <text x="586" y="114" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">写一页纸买方备忘录</text>
+
+          <line x1="170" y1="83" x2="184" y2="83" stroke="var(--danger)" stroke-width="2.2" />
+          <line x1="334" y1="83" x2="348" y2="83" stroke="var(--gold)" stroke-width="2.2" />
+          <line x1="498" y1="83" x2="512" y2="83" stroke="#68a0e6" stroke-width="2.2" />
+
+          <rect x="20" y="160" width="640" height="44" rx="10" fill="rgba(82,183,136,0.08)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <text x="340" y="187" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700">巴菲特四把定量硬尺：净利率 &gt;20% ｜ SG&amp;A &lt;30% 毛利 ｜ 利息 &lt;15% 营业利润 ｜ 负债/权益 &lt;0.80</text>
+        </svg>`
+    },
+    lesson169: {
+      title: '🚀 一图秒懂：SaaS 单位经济学（LTV/CAC × Rule of 40）与经营杠杆拐点',
+      caption: '高毛利标准化软件越过固定研发盈亏线后利润爆发；而低毛利定制外包成本与收入同步上涨，永远没有正向经营杠杆！',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="SaaS单位经济学与经营杠杆拐点图">
+          <line x1="56" y1="172" x2="380" y2="172" stroke="var(--border-strong)" stroke-width="1.5" />
+          <line x1="56" y1="26" x2="56" y2="172" stroke="var(--border-strong)" stroke-width="1.5" />
+
+          <line x1="56" y1="158" x2="365" y2="34" stroke="var(--primary)" stroke-width="3" />
+          <text x="328" y="34" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">订阅收入（持续续费）</text>
+
+          <line x1="56" y1="112" x2="365" y2="86" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="6 4" />
+          <text x="315" y="108" text-anchor="middle" fill="var(--gold-text)" font-size="11.8" font-weight="600">固定研发 + 低边际成本</text>
+
+          <circle cx="192" cy="103" r="5.5" fill="var(--primary)" />
+          <line x1="192" y1="103" x2="192" y2="172" stroke="var(--primary)" stroke-dasharray="3 3" stroke-width="1.5" />
+          <text x="192" y="190" text-anchor="middle" fill="var(--primary)" font-size="11.8" font-weight="700">盈亏拐点（此后净利爆发 ↑）</text>
+
+          <text x="112" y="148" text-anchor="middle" fill="var(--danger)" font-size="11.5">前置投入亏损区</text>
+          <text x="295" y="72" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700">★ 自由现金流剪刀差</text>
+
+          <rect x="404" y="24" width="256" height="176" rx="12" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.8" />
+          <text x="532" y="48" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">📐 单位经济学三把硬尺</text>
+          <text x="422" y="76" fill="var(--text)" font-size="12">1. <tspan fill="var(--primary)" font-weight="700">LTV / CAC ≥ 3x</tspan>（回本 ≤18月）</text>
+          <text x="422" y="102" fill="var(--text)" font-size="12">2. <tspan fill="var(--primary)" font-weight="700">净留存 NDR &gt;105%</tspan>（越用越增购）</text>
+          <text x="422" y="128" fill="var(--text)" font-size="12">3. <tspan fill="var(--gold-text)" font-weight="700">Rule of 40</tspan>：增速% + FCF率% ≥40%</text>
+          <line x1="422" y1="145" x2="642" y2="145" stroke="var(--border-strong)" stroke-width="1" />
+          <text x="422" y="166" fill="var(--danger)" font-size="11.5" font-weight="700">⚠️ 边际预警：获客费率跳升而增速放缓</text>
+          <text x="422" y="185" fill="var(--text-muted)" font-size="11.2">（如东鹏销售费率 15.56%→17.26%）</text>
+        </svg>`
+    },
+    lesson172: {
+      title: '🚑 一图秒懂：持仓突发业绩暴雷跌停「30 分钟处置决策树」',
+      caption: '跌停瞬间肾上腺素飙升最易错卖或乱抄！用三道冷静分诊闸门把“造假绝症”“外生皮外伤”与“量级证伪”彻底分开。',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="持仓暴雷跌停30分钟处置决策树">
+          <rect x="200" y="12" width="280" height="40" rx="10" fill="rgba(224,93,93,0.22)" stroke="var(--danger)" stroke-width="2" />
+          <text x="340" y="37" text-anchor="middle" fill="var(--danger)" font-size="13.5" font-weight="700">🚨 重仓股突发利空 / 业绩雷跌停</text>
+
+          <line x1="340" y1="52" x2="118" y2="86" stroke="var(--danger)" stroke-width="2" />
+          <line x1="340" y1="52" x2="340" y2="86" stroke="var(--primary)" stroke-width="2" />
+          <line x1="340" y1="52" x2="562" y2="86" stroke="var(--gold)" stroke-width="2" />
+
+          <rect x="18" y="86" width="200" height="122" rx="12" fill="rgba(224,93,93,0.16)" stroke="var(--danger)" stroke-width="2" />
+          <text x="118" y="112" text-anchor="middle" fill="var(--danger)" font-size="13.5" font-weight="700">🔴 通道 A · 诚信破产</text>
+          <text x="118" y="135" text-anchor="middle" fill="var(--text)" font-size="11.8">财务造假 · 资金挪用</text>
+          <text x="118" y="155" text-anchor="middle" fill="var(--text)" font-size="11.8">非标审计 · 实质违约</text>
+          <text x="118" y="179" text-anchor="middle" fill="var(--danger)" font-size="12.2" font-weight="700">→ 零容忍直接清仓拉黑</text>
+          <text x="118" y="198" text-anchor="middle" fill="var(--text-muted)" font-size="11">（康得新 / 康美铁律）</text>
+
+          <rect x="240" y="86" width="200" height="122" rx="12" fill="rgba(82,183,136,0.16)" stroke="var(--primary)" stroke-width="2" />
+          <text x="340" y="112" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">🟢 通道 B · 外生冲击</text>
+          <text x="340" y="135" text-anchor="middle" fill="var(--text)" font-size="11.8">老唐五问全过 · 行业共难</text>
+          <text x="340" y="155" text-anchor="middle" fill="var(--text)" font-size="11.8">用户粘性与护城河未伤</text>
+          <text x="340" y="179" text-anchor="middle" fill="var(--primary)" font-size="12.2" font-weight="700">→ 呆坐 48h · 便宜则加仓</text>
+          <text x="340" y="198" text-anchor="middle" fill="var(--text-muted)" font-size="11">（2018 腾讯 / 2012 茅台）</text>
+
+          <rect x="462" y="86" width="200" height="122" rx="12" fill="rgba(224,178,118,0.16)" stroke="var(--gold)" stroke-width="2" />
+          <text x="562" y="112" text-anchor="middle" fill="var(--gold-text)" font-size="13.5" font-weight="700">🟡 通道 C · 量级证伪</text>
+          <text x="562" y="135" text-anchor="middle" fill="var(--text)" font-size="11.8">份额失守 · 现金流暴跌</text>
+          <text x="562" y="155" text-anchor="middle" fill="var(--text)" font-size="11.8">如净利 -45% / 现流 -70%</text>
+          <text x="562" y="179" text-anchor="middle" fill="var(--gold-text)" font-size="12.2" font-weight="700">→ 忘记成本 · 重估或换股</text>
+          <text x="562" y="198" text-anchor="middle" fill="var(--text-muted)" font-size="11">（洋河 2025H1 标本）</text>
+        </svg>`
+    },
+    lesson177: {
+      title: '🧭 一图秒懂：42.6 个月基钦库存周期「四阶段资产轮动罗盘」',
+      caption: '1998–2023 中国七轮基钦周期平均 42.6 个月（主动去库 12.7 月最长）；仅作仓位温和倾斜，严禁满仓赌单月拐点！',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="42.6个月基钦库存周期四阶段轮动罗盘图">
+          <rect x="24" y="20" width="304" height="80" rx="12" fill="rgba(82,183,136,0.18)" stroke="var(--primary)" stroke-width="2" />
+          <text x="176" y="47" text-anchor="middle" fill="var(--primary)" font-size="13.8" font-weight="700">① 被动去库（复苏春耕 · 需求抬头）</text>
+          <text x="176" y="70" text-anchor="middle" fill="var(--text)" font-size="12">收入先升、库存惯性降 · 盈利弹性初现</text>
+          <text x="176" y="89" text-anchor="middle" fill="var(--primary)" font-size="11.8" font-weight="700">领跑：布油(+3.31%/月) · 制造 · 顺周期消费</text>
+
+          <rect x="352" y="20" width="304" height="80" rx="12" fill="rgba(224,178,118,0.18)" stroke="var(--gold)" stroke-width="2" />
+          <text x="504" y="47" text-anchor="middle" fill="var(--gold-text)" font-size="13.8" font-weight="700">② 主动补库（繁荣盛夏 · 量价齐升）</text>
+          <text x="504" y="70" text-anchor="middle" fill="var(--text)" font-size="12">企业乐观扩产补库存 · 景气与盈利冲顶</text>
+          <text x="504" y="89" text-anchor="middle" fill="var(--gold-text)" font-size="11.8" font-weight="700">领跑：家电(+2.13%/月) · 机械 · 周期品</text>
+
+          <rect x="352" y="116" width="304" height="80" rx="12" fill="rgba(224,93,93,0.16)" stroke="var(--danger)" stroke-width="2" />
+          <text x="504" y="143" text-anchor="middle" fill="var(--danger)" font-size="13.8" font-weight="700">③ 被动补库（滞胀深秋 · 货卖不动）</text>
+          <text x="504" y="166" text-anchor="middle" fill="var(--text)" font-size="12">需求回落、库存被迫积压 · 毛利承压</text>
+          <text x="504" y="185" text-anchor="middle" fill="var(--danger)" font-size="11.8" font-weight="700">避风：医药/必选消费 · 现金 · 防御高息</text>
+
+          <rect x="24" y="116" width="304" height="80" rx="12" fill="rgba(120,165,230,0.16)" stroke="#68a0e6" stroke-width="2" />
+          <text x="176" y="143" text-anchor="middle" fill="#7cb3f5" font-size="13.8" font-weight="700">④ 主动去库（衰退寒冬 · 平均 12.7 月）</text>
+          <text x="176" y="166" text-anchor="middle" fill="var(--text)" font-size="12">降价清仓甩货 · 宽货币降息启动</text>
+          <text x="176" y="185" text-anchor="middle" fill="#7cb3f5" font-size="11.8" font-weight="700">领跑：长债 · 计算机 ｜ 垫底：煤炭(-1.60%)</text>
+
+          <text x="340" y="216" text-anchor="middle" fill="var(--text-muted)" font-size="12">顺时针流转 ①→②→③→④ · 注意 2021 后受 PPI 价格与政策影响周期钝化，须叠合 M1–M2 与 OWC 互验！</text>
+        </svg>`
     }
   };
 
@@ -346,7 +476,7 @@
         <div class="step-label">CROSS-DEVICE SYNC · 跨设备学习档案备份中心</div>
         <h2>💾 全站进度一键导出与跨设备恢复</h2>
         <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">
-          本网站所有数据 100% 存储在你自己的设备本地，无任何隐私上传。电脑与手机之间同步学习进度（含 150 课打卡、全部笔记、暴雷雷达、每日微练、错题本、个人投资宪法与单股体检数据），只需导出一个 <code>.json</code> 文件发给另一台设备导入即可无缝接续！
+          本网站所有数据 100% 存储在你自己的设备本地，无任何隐私上传。电脑与手机之间同步学习进度（含 180 课打卡、全部笔记、暴雷雷达、每日微练、错题本、个人投资宪法与单股体检数据），只需导出一个 <code>.json</code> 文件发给另一台设备导入即可无缝接续！
         </p>
         <div class="backup-stats-grid">
           <div class="backup-stat"><strong>${st.doneLessons}</strong><span>已修大课</span></div>
@@ -370,7 +500,7 @@
   window.exportFullBackupJson = function () {
     const payload = {
       app: 'zhixing-invest-mindset-lab',
-      version: '18.0',
+      version: '20.0',
       exportedAt: new Date().toISOString(),
       storage: {}
     };

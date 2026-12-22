@@ -15,7 +15,9 @@ const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_VOL19_20 || []),
   ...(window.EXTRA_COURSES_VOL21_24 || []),
   ...(window.EXTRA_COURSES_VOL25_28 || []),
-  ...(window.EXTRA_COURSES_VOL29_32 || [])
+  ...(window.EXTRA_COURSES_VOL29_32 || []),
+  ...(window.EXTRA_COURSES_VOL33_34 || []),
+  ...(window.EXTRA_COURSES_VOL35_36 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -53,7 +55,11 @@ const VOLUMES_META = [
   { vol: 29, tag: 'VOL. 29 · 实战特辑ⅩⅢ', roman: 'XXIX', featured: true, shortTitle: 'ETF 红利与 QDII 溢价', title: '第二十九卷 · 实战特辑ⅩⅢ：ETF 微观构造、红利全景与 QDII 排雷（151–153 课）', sub: '红利指数全景横评与全收益 +4pct 真相、高股息陷阱三硬线、0.4% 费率十年差 9.1 万、QDII 限购与 42% 极端高溢价三档红线。' },
   { vol: 30, tag: 'VOL. 30 · 实战特辑ⅩⅣ', roman: 'XXX', featured: true, shortTitle: 'REITs 与水电能源现金牛', title: '第三十卷 · 实战特辑ⅩⅣ：公募 REITs、能源现金牛与公用事业折旧红利（154–156 课）', sub: '特许经营权 REITs 到期归零“还本付息”与 IRR 标尺、中国神华 630–730 元长协与中国海油 CapEx 收敛、长江电力 530 亿真金流与折旧红利。' },
   { vol: 31, tag: 'VOL. 31 · 实战特辑ⅩⅤ', roman: 'XXXI', featured: true, shortTitle: '散户乙段永平巴菲特实录', title: '第三十一卷 · 实战特辑ⅩⅤ：散户乙、段永平与巴菲特重仓复盘（157–159 课）', sub: '散户乙“老母鸡下蛋”与老窖换神华实盘、段永平商业模式>文化>价格与八类不投、巴菲特日本五大商社 1.3 万亿固定日元债套利封神。' },
-  { vol: 32, tag: 'VOL. 32 · 实战特辑ⅩⅥ', roman: 'XXXII', featured: true, shortTitle: '永久组合出清与 SVB 危机', title: '第三十二卷 · 实战特辑ⅩⅥ：永久组合 52 年实证、产能出清与 SVB 挤兑（160–162 课）', sub: '哈利·布朗永久组合 25%×4 与 15%/35% 带及 A 股 ETF 实测、CapEx/营收 −1SD 供给侧出清拐点、硅谷银行 48 小时 420 亿挤兑期限错配铁律。' }
+  { vol: 32, tag: 'VOL. 32 · 实战特辑ⅩⅥ', roman: 'XXXII', featured: true, shortTitle: '永久组合出清与 SVB 危机', title: '第三十二卷 · 实战特辑ⅩⅥ：永久组合 52 年实证、产能出清与 SVB 挤兑（160–162 课）', sub: '哈利·布朗永久组合 25%×4 与 15%/35% 带及 A 股 ETF 实测、CapEx/营收 −1SD 供给侧出清拐点、硅谷银行 48 小时 420 亿挤兑期限错配铁律。' },
+  { vol: 33, tag: 'VOL. 33 · 实战特辑ⅩⅦ', roman: 'XXXIII', featured: true, shortTitle: '买方尽调与治理暗战', title: '第三十三卷 · 实战特辑ⅩⅦ：年报精读 SOP、股权激励与治理暗战（163–166 课）', sub: '30 分钟解剖 300 页年报与三分钟六步排雷、卖方研报去伪与未决诉讼鱼雷、真假股权激励与减持消化公式、央国企一利五率与关联交易。' },
+  { vol: 34, tag: 'VOL. 34 · 实战特辑ⅩⅧ', roman: 'XXXIV', featured: true, shortTitle: '特殊商业物种与三地估值', title: '第三十四卷 · 实战特辑ⅩⅧ：特许过路费、SaaS 单位经济与三地估值（167–171 课）', sub: '收过路费超通胀提价杠杆与小商品城 EPV、顶奢/工业气体/重人力平台悖论、SaaS LTV/CAC 与 Rule of 40、SOTP 折价陷阱与 A/港/美定价差。' },
+  { vol: 35, tag: 'VOL. 35 · 实战特辑ⅩⅨ', roman: 'XXXV', featured: true, shortTitle: '持仓危机与观察池手术', title: '第三十五卷 · 实战特辑ⅩⅨ：暴雷跌停 SOP、深套换股与翻倍止盈（172–175 课）', sub: '突发业绩雷跌停 30 分钟五问处置树、忘记成本重置视角与同底比价换股、事件期望公式 E 与高位利好出尽卖点、买方观察池与 1000 股跟踪法。' },
+  { vol: 36, tag: 'VOL. 36 · 实战特辑ⅩⅩ', roman: 'XXXVI', featured: true, shortTitle: '宏观周期与 180 课终章', title: '第三十六卷 · 实战特辑ⅩⅩ：社融库存周期、全 A 现金流拐点与宗师终章（176–180 课）', sub: '社融 M1–M2 与信贷脉冲、美林时钟失灵与 42.6 月基钦库存罗盘、2Y–10Y 倒挂与滞胀三杀、全 A 自由现金流与消费 OWC 拐点及 180 课宗师总纲。' }
 ];
 
 const LESSONS = [
