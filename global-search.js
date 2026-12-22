@@ -1,11 +1,14 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['安全边际', '老千股', 'SBC', '茅台', '宁德时代', '卖Put', '风险平价', '换手', '可转债', '投资宪法'];
+  const HOT_QUERIES = ['康得新', '暴雷', '回测', '凯利', '研发资本化', '明股实债', '老千股', '卖Put', '安全边际', '投资宪法'];
   const QUANT_TOOLS = [
-    { id: 'quiz', title: '🎯 纯投资实战模拟考场（四维能力测评）', sub: '随机抽取 8 道硬核情景题 · 商业护城河 / 财报排雷 / 量化风控 / 周期执行雷达评分', badge: '模拟考场' },
+    { id: 'backtest', title: '📈 穿越牛熊模拟仓位回测沙盘（5 大极端历史剧本）', sub: '自由配比股/红利/债/现金与定投 · 机械再平衡 vs 人性追涨杀跌 SVG 净值对比曲线', badge: '回测沙盘' },
+    { id: 'blowups', title: '💣 A/港/美股历史经典暴雷博物馆（12 宗法医解剖全案）', sub: '康美/康得新/瑞幸/安然/恒大/乐视/獐子岛/天神/永煤/汉能/辉山/LTCM 事前红灯与排雷铁律', badge: '暴雷库' },
+    { id: 'quiz', title: '🎯 纯投资实战模拟考场（28 题库 · 四维能力测评）', sub: '随机抽取 8 道硬核情景题 · 商业护城河 / 财报排雷 / 量化风控 / 周期执行雷达评分', badge: '模拟考场' },
     { id: 'charter', title: '📜 个人投资宪法生成器（可导出 .md）', sub: '定制能力圈白名单、八条不为清单、战略资产配比与 -15%/-25% 回撤熔断闸', badge: '投资宪法' },
-    { id: 'roadmap', title: '🧭 四阶段纯投资进阶路线图', sub: '筑基 → 财报排雷 → 指数固收配置 → 周期与买卖执行（138 课通关导航）', badge: '路线图' },
+    { id: 'roadmap', title: '🧭 四阶段纯投资进阶路线图（150 课通关导航）', sub: '筑基 → 财报排雷 → 指数固收配置 → 暴雷回测与买卖总控', badge: '路线图' },
     { id: 'checklist', title: '📋 买入前十条防错检查清单', sub: '能力圈、护城河、净现比、存贷双高、EV 真实要价与仓位上限十维拦截', badge: '买前清单' },
+    { id: 'tools', title: '🎲 凯利公式、半凯利单票上限 & 连亏残余本金测算器', sub: '胜率×赔率期望优势 · 半凯利方差砍 75% · 连亏 5–10 次压力测试', badge: '仓位工具' },
     { id: 'tools', title: '📐 三年自由现金流估值与买/卖点推演器', sub: '老唐三年估值法 · 三大前提 · 50% 安全垫买点与 50x 动态卖点上限', badge: '量化工具' },
     { id: 'tools', title: '📉 波动率 × 夏普 × 回撤标度律 & 仓位上限器', sub: '挖坑 σ² vs 填坑 μ · 2x/3x 杠杆回撤放大 · 单一品种最大安全仓位', badge: '量化工具' },
     { id: 'tools', title: '🏢 真实要价（EV）排雷 & 股息 10 年回本推演器', sub: '市值 + 净负债真实要价 · 3 倍 PB / 25% ROE 十年分红回本进度', badge: '量化工具' },
@@ -120,14 +123,31 @@
 
     const pool = window.Study?.getSearchPool?.();
     if (pool) {
-      // 2.5 量化工具台
+      // 2.5 量化工具与沙盘
       const toolHits = QUANT_TOOLS.filter(t => matchText(`${t.title} ${t.sub}`));
       if (toolHits.length) {
         groups.push({
-          title: '量化交互工具台',
+          title: '量化工具与沙盘道场',
           icon: '📐',
           total: toolHits.length,
           items: toolHits.map(t => ({ type: 'tool', id: t.id, title: t.title, sub: t.sub, badge: t.badge }))
+        });
+      }
+
+      // 2.6 A/港/美股经典暴雷博物馆 (12)
+      const blowupHits = (pool.blowups || []).filter(b => matchText(`${b.title} ${b.text}`));
+      if (blowupHits.length) {
+        groups.push({
+          title: '经典暴雷博物馆',
+          icon: '💣',
+          total: blowupHits.length,
+          items: blowupHits.slice(0, 6).map(b => ({
+            type: 'blowup',
+            id: b.id,
+            title: b.title,
+            sub: b.sub,
+            badge: b.badge
+          }))
         });
       }
 
@@ -235,21 +255,21 @@
           </div>
           <div class="gsearch-section-label" style="margin-top:18px;">⚡ 快捷直达入口</div>
           <div class="gsearch-quick-grid">
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('backtest')">
+              <span>📈</span>
+              <div><strong>穿越牛熊模拟仓位回测沙盘</strong><small>5 大极端历史剧本 · 纪律 vs 追涨杀跌曲线</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('blowups')">
+              <span>💣</span>
+              <div><strong>A/港/美股经典暴雷博物馆</strong><small>12 宗世纪暴雷法医解剖与事前红灯清单</small></div>
+            </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('quiz')">
               <span>🎯</span>
-              <div><strong>纯投资实战模拟考场</strong><small>随机 8 题 · 四维能力雷达即时打分</small></div>
-            </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('charter')">
-              <span>📜</span>
-              <div><strong>个人投资宪法生成器</strong><small>定制不为清单、资产配比与熔断导出</small></div>
+              <div><strong>纯投资实战模拟考场</strong><small>28 题库随机抽 8 题 · 四维雷达打分</small></div>
             </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('tools')">
               <span>📐</span>
-              <div><strong>7 大投资量化与排雷工具台</strong><small>估值 · 回撤 · EV · ERP · 并购 · 转债 · SBC</small></div>
-            </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('checklist')">
-              <span>📋</span>
-              <div><strong>买入前十条防错检查清单</strong><small>下单前逐条核验十道排雷与风控闸门</small></div>
+              <div><strong>8 大投资量化与凯利排雷工具</strong><small>估值 · 回撤 · EV · ERP · 商誉 · 转债 · SBC · 凯利</small></div>
             </button>
           </div>
         </div>
@@ -268,7 +288,7 @@
     if (!groups.length) {
       body.innerHTML = `
         <div class="gsearch-empty" style="text-align:center; padding: 34px 16px;">
-          <p style="color:var(--text-muted); margin-bottom:14px;">没有在 102 课、454 词条、106 对读与 1,739 份材料中找到 “${escapeHtml(q)}”</p>
+          <p style="color:var(--text-muted); margin-bottom:14px;">没有在 150 课、524 词条、12 宗暴雷、136 对读与 1,739 份材料中找到 “${escapeHtml(q)}”</p>
           <div class="gsearch-chips" style="justify-content:center;">
             ${HOT_QUERIES.slice(0, 6).map(word => `<button type="button" class="kg-link-chip" onclick="fillGlobalSearch('${word}')">${word}</button>`).join('')}
           </div>
@@ -336,6 +356,9 @@
         break;
       case 'tool':
         window.Study?.open(item.id);
+        break;
+      case 'blowup':
+        window.Study?.open('blowups');
         break;
     }
   }

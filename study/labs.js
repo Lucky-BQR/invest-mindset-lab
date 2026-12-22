@@ -258,6 +258,43 @@ function studyLabs() {
           `【跨境综合股东回报】净回购率 + 税后股息率 = ${totalShareholderYield >= 0 ? '+' : ''}${totalShareholderYield.toFixed(2)}% ｜ 计入 ${fxPct >= 0 ? '+' : ''}${fxPct}% 汇率变动后本币综合回报 ≈ ${fxAdjustedYield >= 0 ? '+' : ''}${fxAdjustedYield.toFixed(2)}%`;
       },
       task:'上半部默认还原“回购 1.4 亿股 vs SBC 1.1 亿股”的真实净回购对冲算账；下半部可一键切换港股通 20% 与红筹叠加 28% 红利税，并叠加汇率变动查看真实本币回报！'
+    },
+    kelly: {
+      title:'🎲 凯利公式、半凯利单票上限 & 连续亏损残余本金测算器',
+      sliders:[
+        ['估算胜率 p（看对概率）',20,85,1,55,'%'],
+        ['估算赔率 b（赚时幅度 ÷ 亏时幅度）',0.5,5.0,0.1,2.0,' 倍'],
+        ['实际下注比例（0=全凯利 / 1=半凯利 / 2=1/4凯利）',0,2,1,1,''],
+        ['单次止损/看错可能亏损幅度',10,100,5,30,'%'],
+        ['极端连续看错次数（压力测试）',3,10,1,5,' 次']
+      ],
+      calc([winPct,odds,mode,lossPct,streak]) {
+        const p = winPct / 100;
+        const q = 1 - p;
+        const rawKelly = (odds * p - q) / odds; // 标准凯利分数（假设全额押注输光）
+        const expEdge = p * odds - q;           // 每单位风险期望收益
+        if (rawKelly <= 0) {
+          return `【凯利判定】🔴 期望优势为负（${(expEdge * 100).toFixed(1)}%），标准凯利仓位 = 0%！\n` +
+            `【执行铁律】胜率 ${winPct}% × 赔率 ${odds.toFixed(1)} 倍在数学上属于“久赌必输”的负期望局，严禁出手（哪怕只买 5% 也是送钱）！`;
+        }
+        const mults = [1, 0.5, 0.25];
+        const modeNames = ['全凯利（高波动警戒）', '半凯利（收益占 75% · 波动砍半）', '1/4 凯利（超稳健睡眠模式）'];
+        const chosenFrac = rawKelly * (mults[mode] ?? 0.5);
+        // 若单次看错最大亏损为 lossPct%，换算为股票仓位权重，但硬封顶 35% 防黑天鹅未知未知风险
+        const rawStockPos = Math.min(100, (chosenFrac * 100));
+        const cappedPos = Math.min(35, rawStockPos);
+        const perLossImpact = (cappedPos / 100) * (lossPct / 100);
+        const remAfterStreak = Math.pow(1 - perLossImpact, streak) * 100;
+        const ddAfterStreak = 100 - remAfterStreak;
+        const warning = mode === 0
+          ? '⚠️ 警告：全凯利对胜率高估极度敏感！一旦胜率估高 10%，全凯利就会变成“过度下注”，波动剧烈且复利反降！'
+          : '🟢 半凯利或 1/4 凯利只需牺牲约 25% 理论极致增速，却能把净值方差砍掉 75%，大幅降低黑天鹅爆仓概率。';
+        return `【期望优势】每冒 1 元风险期望赚 +${expEdge.toFixed(2)} 元 ｜ 理论全凯利分数：${(rawKelly * 100).toFixed(1)}%\n` +
+          `【${modeNames[mode]}】建议风控仓位：${rawStockPos.toFixed(1)}%（叠加上限护栏 ≤35% 后执行上限：${cappedPos.toFixed(1)}%）\n` +
+          `【连亏 ${streak} 次压力测试】每次该仓位看错跌 -${lossPct}% 时，总账户回撤 ≈ -${ddAfterStreak.toFixed(1)}%（残余本金 ${remAfterStreak.toFixed(1)}%）\n` +
+          warning;
+      },
+      task:'输入你对某笔机会估算的胜率与赔率，对比全凯利 / 半凯利 / 1/4 凯利的仓位差异，并测试极端连亏 5–8 次后你的总账户还能活下来多少本金！'
     }
   };
   function describe(key, values) {

@@ -13,7 +13,8 @@ const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_VOL17 || []),
   ...(window.EXTRA_COURSES_VOL18 || []),
   ...(window.EXTRA_COURSES_VOL19_20 || []),
-  ...(window.EXTRA_COURSES_VOL21_24 || [])
+  ...(window.EXTRA_COURSES_VOL21_24 || []),
+  ...(window.EXTRA_COURSES_VOL25_28 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -43,7 +44,11 @@ const VOLUMES_META = [
   { vol: 21, tag: 'VOL. 21 · 实战特辑Ⅴ', roman: 'XXI', featured: true, shortTitle: '港美股跨境与回购税', title: '第二十一卷 · 实战特辑Ⅴ：港美股跨境与回购税费实录（127–129 课）', sub: '港股老千股八条定量排雷、港股通 20% vs 红筹 28% 红利税、扣除 SBC 股权激励的净回购率真相与跨境 5.81% 预扣摩擦。' },
   { vol: 22, tag: 'VOL. 22 · 实战特辑Ⅵ', roman: 'XXII', featured: true, shortTitle: '消费医药与出海龙头', title: '第二十二卷 · 实战特辑Ⅵ：消费、医药与全球化出海龙头解剖（130–132 课）', sub: '高端白酒批价保本线与社会库存出清、创新药 2,360 亿专利悬崖与医疗器械 SOTP 估值、宁德时代 +7.44pct 境外毛利溢价与美的 OBM。' },
   { vol: 23, tag: 'VOL. 23 · 实战特辑Ⅶ', roman: 'XXIII', featured: true, shortTitle: '期权杠铃与风险平价', title: '第二十三卷 · 实战特辑Ⅶ：期权卖 Put、风险平价与杠铃实战（133–135 课）', sub: '卖 Put 1:52 负 Gamma 爆仓边界与 100% 现金备兑、风险平价 2022 股债双杀三重反噬、塔勒布杠铃 0.24 相关性阈值与正凸性落地。' },
-  { vol: 24, tag: 'VOL. 24 · 实战特辑Ⅷ', roman: 'XXIV', featured: true, shortTitle: '行为金融与投资宪法', title: '第二十四卷 · 实战特辑Ⅷ：行为金融量化实证与投研复盘系统（136–138 课）', sub: '7.8 万户高频换手 7.1% 收益鸿沟、Odean 处置效应与 52 周高点锚定、五颗子弹信息降噪、个人投资宪法成文与 A–E 过程复盘闭环。' }
+  { vol: 24, tag: 'VOL. 24 · 实战特辑Ⅷ', roman: 'XXIV', featured: true, shortTitle: '行为金融与投资宪法', title: '第二十四卷 · 实战特辑Ⅷ：行为金融量化实证与投研复盘系统（136–138 课）', sub: '7.8 万户高频换手 7.1% 收益鸿沟、Odean 处置效应与 52 周高点锚定、五颗子弹信息降噪、个人投资宪法成文与 A–E 过程复盘闭环。' },
+  { vol: 25, tag: 'VOL. 25 · 实战特辑Ⅸ', roman: 'XXV', featured: true, shortTitle: '经典暴雷法医解剖', title: '第二十五卷 · 实战特辑Ⅸ：A/港/美股经典暴雷解剖室（139–141 课）', sub: '康美 300 亿消失与康得新 122 亿归零、乐视/天神商誉与预付黑洞、瑞幸 22 亿流水/安然表外 SPE 与浑水草根调研手册。' },
+  { vol: 26, tag: 'VOL. 26 · 实战特辑Ⅹ', roman: 'XXVI', featured: true, shortTitle: '多行业财报排雷术', title: '第二十六卷 · 实战特辑Ⅹ：多行业财报排雷深度实案（142–144 课）', sub: '银行 1.67% 临界不良与保险 ±50bp 利差损、房企三道红线与明股实债、科技研发资本化与半导体库存、PPP 垫资与生物资产黑箱。' },
+  { vol: 27, tag: 'VOL. 27 · 实战特辑Ⅺ', roman: 'XXVII', featured: true, shortTitle: '仓位再平衡与回测', title: '第二十七卷 · 实战特辑Ⅺ：仓位管理、动态再平衡与回测科学（145–147 课）', sub: '凯利公式与半凯利方差砍 75% 生存法则、50/50 股债再平衡红利与第 5 年定投钝化、过拟合/幸存者偏差与夏普 >2.5 未来函数排雷。' },
+  { vol: 28, tag: 'VOL. 28 · 实战特辑Ⅻ', roman: 'XXVIII', featured: true, shortTitle: '极端危机与 150 课终章', title: '第二十八卷 · 实战特辑Ⅻ：极端危机求生与穿越牛熊实录（148–150 课 · 150 课终章）', sub: 'LTCM/2015 配资爆仓超 80%/2020 黄金同跌流动性踩踏、2000/2007/2015/2021 泡沫六大定量前兆与 150 课反脆弱财富机器终极圆桌。' }
 ];
 
 const LESSONS = [

@@ -10,10 +10,11 @@ function createStudy() {
   const readings = {...coreReadings, ...local.readings};
   const labs = studyLabs();
   const dojo = typeof createInvestDojo === 'function' ? createInvestDojo() : null;
+  const sandbox = typeof createInvestSandbox === 'function' ? createInvestSandbox() : null;
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {roadmap:'🧭 进阶路线图', cases:'投资实战', debates:'百组对读', tools:'📐 量化工具台', checklist:'📋 买入检查清单', quiz:'🎯 模拟考场', charter:'📜 投资宪法', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const tabs = {roadmap:'🧭 进阶路线图', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 8 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -236,9 +237,9 @@ function createStudy() {
       lessons:[55,56,106,107,108,116,119,120], cases:['active_vs_lazy','pe_percentile','index_disguise','cb_redemption'], tool:'plan', toolLabel:'💼 资产配置抗跌情景推演'
     },
     {
-      id:'mastery', icon:'⚔️', tag:'STAGE 04 · 周期与买卖执行', title:'大宗周期、龙头横评与买卖仓位总控',
-      desc:'站上全球宏观与实战执行终局：稀土电解铝双锚、CTA与黄金新双锚、招行/比亚迪/长电横评、卖出四标准与左右侧建仓。',
-      lessons:[114,115,121,122,123,124,125,126], cases:['amex_crisis','commodity_anchor','gold_regime','left_vs_right'], tool:'debates', toolLabel:'⚖️ 进入 124 组双向对读大厅'
+      id:'mastery', icon:'⚔️', tag:'STAGE 04 · 周期、暴雷与穿越牛熊', title:'暴雷法医排雷、回测沙盘与买卖总控',
+      desc:'站上纯投资实战终局：A/港/美股经典暴雷解剖、多行业财报排雷、凯利半凯利与再平衡回测沙盘、泡沫六大定量信号与 150 课终极闭环。',
+      lessons:[139,141,142,143,145,146,149,150], cases:['cash_pool_fraud','kelly_overbet','backtest_overfit','bubble_top_exit'], tool:'backtest', toolLabel:'📈 启动模拟仓位回测沙盘'
     }
   ];
   function roadmapView() {
@@ -263,10 +264,10 @@ function createStudy() {
         ${wrap(primary('lesson/lesson' + nextNum, doneCnt === tr.lessons.length ? `回顾本阶段 · 第${nextLesson.num}课 →` : `继续本阶段下一课 · 第${nextLesson.num}课 →`))}
       </div>`;
     }).join('');
-    return header('roadmap', '四阶段纯投资进阶路线图', '面对 126 堂大课、33 组实战案例、124 组对读与 6 大量化工具不知从哪下手？按“筑基 → 财报排雷 → 指数固收配置 → 周期与买卖执行”四阶段稳步通关。', '126 课体系化通关导航 · 实时同步打卡进度') + cardsHtml;
+    return header('roadmap', '四阶段纯投资进阶路线图', `面对 ${LESSONS.length} 堂大课、${cases.length} 组实战案例、${Object.keys(readings).length} 组对读、8 大量化工具、12 宗暴雷档案与 5 大牛熊回测沙盘不知从哪下手？按四阶段稳步通关。`, `${LESSONS.length} 课体系化通关导航 · 实时同步打卡进度`) + cardsHtml;
   }
   function toolsWorkbench() {
-    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉七维排雷、可转债/久期冲击与跨境 SBC 净回购税后股息做成交互模型——先算清安全边界，再做决策。', '7 大纯投资量化工具 · 实时交互推演') +
+    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉七维排雷、可转债/久期冲击、跨境 SBC 净回购税后股息与凯利半凯利仓位上限做成交互模型——先算清安全边界，再做决策。', '8 大纯投资量化工具 · 实时交互推演') +
       section('01 · 三年自由现金流估值锚', '三大前提 + 50% 安全垫买点 + 50 倍上限卖点',
         labs.render('tang3yr') +
         wrap(lessonButton(103) + caseButton(getCase('cash_debt')) + button('checklist', '📋 打开买入检查清单 →'))) +
@@ -278,16 +279,19 @@ function createStudy() {
         wrap(lessonButton(104) + lessonButton(105) + caseButton(getCase('ev_debt')))) +
       section('04 · 股债性价比（ERP / DRP）与拥挤度温度计', '跨资产赔率标尺 × 拒绝在 ≥95% 拥挤度追高',
         labs.render('erpcheck') +
-        wrap(lessonButton(116) + lessonButton(118) + caseButton(getCase('index_disguise')))) +
+        wrap(lessonButton(116) + lessonButton(149) + caseButton(getCase('bubble_top_exit')))) +
       section('05 · 财报含金量与并购商誉七维排雷体检器', '一键触发高溢价画饼、残缺对赌与现金流背离红旗',
         labs.render('maaudit') +
-        wrap(lessonButton(117) + caseButton(getCase('ma_goodwill')))) +
+        wrap(lessonButton(117) + lessonButton(140) + caseButton(getCase('ma_goodwill')) + button('blowups', '💣 进入暴雷博物馆 →'))) +
       section('06 · 可转债双低 / 强赎杀伤 & 长债久期利率冲击', '量化测算强赎溢价归零跌幅与超长债利率反弹回撤',
         labs.render('bondcb') +
         wrap(lessonButton(119) + lessonButton(120) + caseButton(getCase('cb_redemption')))) +
       section('07 · 跨境净回购（扣 SBC 稀释）& 港股通税后股息', '穿透名义回购水分，精确核对 20%/28% 红利税与汇率综合回报',
         labs.render('sbcrep') +
-        wrap(lessonButton(127) + lessonButton(128) + caseButton(getCase('hk_scam_tax')) + button('plan', '💼 资产配置压力推演 →')));
+        wrap(lessonButton(127) + lessonButton(128) + caseButton(getCase('hk_scam_tax')))) +
+      section('08 · 凯利公式、半凯利单票上限 & 连亏残余本金测算器', '用半凯利把净值方差狂砍 75%，提前测算连错 5–8 次的账户生存底线',
+        labs.render('kelly') +
+        wrap(lessonButton(145) + lessonButton(148) + caseButton(getCase('kelly_overbet')) + button('backtest', '📈 进入模拟仓位回测沙盘 →')));
   }
   function checklistView() {
     const cl = data.checklist || (data.checklist = {target:'',checks:{}});
@@ -775,6 +779,8 @@ function createStudy() {
       case 'checklist': mount.innerHTML = checklistView(); break;
       case 'quiz': mount.innerHTML = dojo ? dojo.renderQuiz(header, section, wrap, button, primary) : ''; break;
       case 'charter': mount.innerHTML = dojo ? dojo.renderCharter(header, section, wrap, button, primary) : ''; break;
+      case 'backtest': mount.innerHTML = sandbox ? sandbox.renderBacktest(header, section, wrap, button) : ''; break;
+      case 'blowups': mount.innerHTML = sandbox ? sandbox.renderBlowups(header, section, wrap, button) : ''; break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -876,6 +882,7 @@ function createStudy() {
   mount.addEventListener('input',e => {
     const el = e.target;
     if (dojo?.handleInput(el)) return;
+    if (sandbox?.handleInput(el)) return;
     if (el.id === 'study-subject') {
       showReading(record(route.split('/')[1]),{key:el.value,first:null},'study-dialogue');
     } else if (el.id === 'study-search') {
@@ -923,6 +930,7 @@ function createStudy() {
     const parts = dest.split('/');
     const [action,id,sub] = parts;
     if (dojo?.handleClick(action, id, sub, render)) return;
+    if (sandbox?.handleClick(action, id, sub, render)) return;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {
       case 'dgroup':
@@ -1075,6 +1083,7 @@ function createStudy() {
   }
   function getSearchPool() {
     return {
+      blowups: sandbox ? sandbox.getSearchItems() : [],
       cases: cases.map(c => ({ id: c.id, title: c.title, group: c.group, text: `${c.lead} ${c.ask} ${c.evidence || ''}` })),
       trails: trails.map(w => ({ id: w.id, title: w.title, group: w.group, text: w.lead + ' ' + w.bridge })),
       debates: Object.entries(readings).map(([k, p]) => ({
