@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>项目资料库</title>
-  <link rel="stylesheet" href="styles.css?v=13.0" />
-  <link rel="stylesheet" href="study/study.css?v=12.0" />
+  <link rel="stylesheet" href="styles.css?v=14.0" />
+  <link rel="stylesheet" href="study/study.css?v=14.0" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -20,7 +20,7 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">110 课 · 478 词条 · 112 对读 · v13.0</span>
+          <span class="brand-sub">118 课 · 118 对读 · 5 量化工具 · v14.0</span>
         </div>
       </div>
 
@@ -37,7 +37,7 @@
         <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换纯黑护眼 / 宣纸浅色模式">☀️ 浅色</button>
         <div class="progress-pill">
           <span class="progress-dot"></span>
-          <span><span class="progress-prefix">已修习 </span><span id="progressText">0/110</span><span class="progress-suffix"> 课</span></span>
+          <span><span class="progress-prefix">已修习 </span><span id="progressText">0/118</span><span class="progress-suffix"> 课</span></span>
         </div>
       </div>
     </div>
@@ -54,7 +54,7 @@
             这里不是教你追热点、看 K 线赚快钱的地方。所有内容均精读提炼自<strong>经典投资原著</strong>（《大道：段永平投资问答录》《复利的智慧》《穷查理宝典》《投资至简》等），把抽象的大师思想拆解成<strong>直觉故事、交互实验、正反案例与深度思考</strong>，并随着你的成长持续迭代。
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="switchView('graph')">📚 刷 24 领域 478 词条库 →</button>
+            <button class="btn btn-primary" onclick="window.Study?.open('tools')">📐 5 大量化工具 &amp; 买前清单 →</button>
             <button class="btn btn-secondary" onclick="switchView('lesson1')">从第一课系统修习</button>
           </div>
         </div>
@@ -68,17 +68,17 @@
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 核心大课</span>
-            <span class="kpi-num" id="kpiLessons">0 / 110 课</span>
-            <span class="kpi-sub">17 大卷宗 · 12 组交互实验 →</span>
+            <span class="kpi-num" id="kpiLessons">0 / 118 课</span>
+            <span class="kpi-sub">18 大卷宗 · 14 组交互实验 →</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
 
         <div class="kpi-tile gold-accent" onclick="switchView('graph')">
           <div class="kpi-meta">
-            <span class="kpi-label">ENCYCLOPEDIA · 全领域词条</span>
-            <span class="kpi-num" id="kpiModels">0 / 478 词条</span>
-            <span class="kpi-sub">24 大学科百科 · 一键深挖 →</span>
+            <span class="kpi-label">ENCYCLOPEDIA · 核心词条库</span>
+            <span class="kpi-num" id="kpiModels">0 / 490 词条</span>
+            <span class="kpi-sub">含 46 大硬核投资金融词条 →</span>
           </div>
           <div class="kpi-icon">📚</div>
         </div>
@@ -86,8 +86,8 @@
         <div class="kpi-tile" onclick="window.Study?.open('debates')">
           <div class="kpi-meta">
             <span class="kpi-label">DEBATE ARENA · 实战与对读</span>
-            <span class="kpi-num" data-kpi="study">21 案例 · 112 对读</span>
-            <span class="kpi-sub">22 条探索 · 📐 3 量化工具 →</span>
+            <span class="kpi-num" data-kpi="study">27 案例 · 118 对读</span>
+            <span class="kpi-sub">5 量化工具 · 📋 买入清单 →</span>
           </div>
           <div class="kpi-icon">⚔️</div>
         </div>
@@ -108,9 +108,10 @@
           <h4 id="practice-pick">基金的科技仓位下降，经理卖出了吗？</h4>
           <div class="kg-links-wrap">
             <button class="btn btn-primary" id="practice-start" data-study="case/weight">开始练习 →</button>
-            <button class="kg-link-chip" data-study="cases">21 组案例</button>
-            <button class="kg-link-chip" data-study="debates">⚖️ 112 对读</button>
-            <button class="kg-link-chip" data-study="tools">📐 量化工具台</button>
+            <button class="kg-link-chip" data-study="cases">27 组案例</button>
+            <button class="kg-link-chip" data-study="debates">⚖️ 118 对读</button>
+            <button class="kg-link-chip" data-study="tools">📐 5 大量化工具</button>
+            <button class="kg-link-chip" data-study="checklist">📋 买入检查清单</button>
             <button class="kg-link-chip" data-study="plan">💼 资产推演</button>
             <button class="kg-link-chip" data-study="journal">我的猜想</button>
           </div>
@@ -127,11 +128,11 @@
         </div>
       </div>
 
-      <!-- 藏书楼 · 十七大卷宗大厅（4×4 经典典藏 + 全宽卷 XVII 实战特辑） -->
+      <!-- 藏书楼 · 十八大卷宗大厅（4×4 经典典藏 + 双联实战特辑 XVII & XVIII） -->
       <div class="section-head">
         <div>
-          <h2 class="section-title">藏书楼 · 十七大认知卷宗（110 堂深度大课）</h2>
-          <p class="section-sub">打通“道·法·术·史·产·博弈·行·量化实录”全维度：十六大经典卷宗叠加全新第十七卷「估值标度、排雷与阵型实战特辑」。点击任意卷宗翻阅目录。</p>
+          <h2 class="section-title">藏书楼 · 十八大投资认知卷宗（118 堂深度大课）</h2>
+          <p class="section-sub">纯血投资体系再进化：十六大经典基石卷宗 + 双联实战特辑（卷 XVII 估值标度与排雷实录 · 卷 XVIII 单公司解剖、资源周期、并购与因子实战）。点击任意卷宗翻阅目录。</p>
         </div>
       </div>
 
@@ -148,16 +149,16 @@
         </div>
         <ul class="changelog-list">
           <li>
+            <span class="ver-tag">v14.0</span>
+            <span>「纯血投资深度进化版」：100% 聚焦硬核投资实战！新增「第十八卷 · 公司解剖、资源周期与并购因子（第 111–118 课，全站 118 课）」——深拆福耀重资产 ROE 五连升、腾讯 AI CapEx 拐点、海康 4,200 组件复用、运通/德克斯特/IBM/卡夫四案、稀土与电解铝供给红线双锚定价、指数编制与 ERP/DRP/A股因子真相、并购重组七维排雷红线与《非凡的成功》斯文森配置体系；重磅上线「📋 买入前十条防错检查清单」与 2 大新量化工具（ERP/DRP 拥挤度温度计 + 财报并购商誉排雷体检器，共 5 大量化工具）；纯投资实战案例扩至 27 组、双向对读扩至 118 组、投资与金融词条扩至 46 条！</span>
+          </li>
+          <li>
             <span class="ver-tag">v13.0</span>
-            <span>「实战估值武器库与跨学科深潜升级」：重磅新增「第十七卷实战特辑（第 103–110 课，总计 110 课）」——囊括三年自由现金流估值与存贷双高排雷、股息十年回本、真实要价 EV 与万科平安双复盘、波动率回撤标度律、基金四层框架与估值分位陷阱、博格三基金与 AI 算账期、负资产非线性阈值与巴菲特谢幕书；全新上线「📐 量化工具台（3 大实时交互推演器）」；实战案例扩至 21 组、双向对读扩至 112 组、世界探索扩至 22 条、跨学科词条库扩至 478 条（新增阳明心学、精神分析、经方中医与运动康复营养核心词条）！</span>
+            <span>「实战估值武器库升级」：新增第十七卷实战特辑（第 103–110 课），上线三年自由现金流估值、波动率回撤标度律、真实要价 EV 与股息十年回本 3 大量化交互工具。</span>
           </li>
           <li>
             <span class="ver-tag">v12.0</span>
-            <span>「认知实战与全站贯通升级」：重磅上线「百组双向对读大厅（106 组正反思想交锋 + 思辨盲盒）」与全站极速搜索（Ctrl+K 秒搜全站 6 大认知模块），新增 6 组高价值实战案例与 4 条跨学科探索线，重构 4 列认知指挥舱并全面修复移动端单行五栏底栏体验！</span>
-          </li>
-          <li>
-            <span class="ver-tag">v11.0</span>
-            <span>全领域词条百科史诗级扩容至「24 大人类全领域 × 454 个高浓度核心词条」！原 18 大学科深度加厚 +200 硬核词条，并重磅新增易学象数、长寿与代谢医学、软件架构与产品工程、地缘政治与国际关系、认知科学与超级学习术、人类学与大历史 6 大高维领域！</span>
+            <span>「认知实战与全站贯通升级」：重磅上线「百组双向对读大厅」与全站极速搜索（Ctrl+K），重构 4 列认知指挥舱并全面修复移动端单行五栏底栏体验！</span>
           </li>
         </ul>
       </div>
@@ -1573,9 +1574,9 @@
     <section id="view-graph" class="view">
       <div class="kg-header-bar">
         <div>
-          <div class="eyebrow">24 大人类全领域 · 478 个核心词条 · 含中医经方 / 运动康复 / 阳明心学 / 拉康精神分析 / 量化风控 / 投资 / AI / 人类学</div>
+          <div class="eyebrow">490 个核心词条 · 重点强化投资与金融（46 词条：公司解剖 / 量化风控 / 资源周期 / ERP 因子 / 并购排雷 / 资产配置）</div>
           <h2 class="section-title">全领域核心词条百科（快速拿钥匙 · 随时点深挖）</h2>
-          <p class="section-sub" id="wikiStatsText">已掌握 0 / 478 个核心词条 · 覆盖 24 大人类全领域 · 点击任意词条即可一键复制给 AI 深挖</p>
+          <p class="section-sub" id="wikiStatsText">已掌握 0 / 490 个核心词条 · 重点覆盖硬核投资与金融体系 · 点击任意词条即可一键复制给 AI 深挖</p>
         </div>
         <div class="kg-links-wrap">
           <button class="btn btn-secondary" style="padding: 9px 18px; font-size: 13.5px;" data-study="world">跨学科探索 →</button>
@@ -1609,17 +1610,17 @@
         <div class="kpi-tile" onclick="openCourseSheet()">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 核心大课</span>
-            <span class="kpi-num" id="kpiLessons">0 / 110 课</span>
-            <span class="kpi-sub">17 大卷宗 · 12 组交互实验 →</span>
+            <span class="kpi-num" id="kpiLessons">0 / 118 课</span>
+            <span class="kpi-sub">18 大卷宗 · 14 组交互实验 →</span>
           </div>
           <div class="kpi-icon">🏛️</div>
         </div>
 
         <div class="kpi-tile gold-accent" onclick="switchView('graph')">
           <div class="kpi-meta">
-            <span class="kpi-label">ENCYCLOPEDIA · 全领域词条</span>
-            <span class="kpi-num" id="kpiModels">0 / 478 词条</span>
-            <span class="kpi-sub">24 大学科百科 · 一键深挖 →</span>
+            <span class="kpi-label">ENCYCLOPEDIA · 核心词条库</span>
+            <span class="kpi-num" id="kpiModels">0 / 490 词条</span>
+            <span class="kpi-sub">含 46 大硬核投资金融词条 →</span>
           </div>
           <div class="kpi-icon">📚</div>
         </div>
@@ -1627,8 +1628,8 @@
         <div class="kpi-tile" onclick="window.Study?.open('debates')">
           <div class="kpi-meta">
             <span class="kpi-label">DEBATE ARENA · 实战与对读</span>
-            <span class="kpi-num" data-kpi="study">21 案例 · 112 对读</span>
-            <span class="kpi-sub">22 条探索 · 📐 3 量化工具 →</span>
+            <span class="kpi-num" data-kpi="study">27 案例 · 118 对读</span>
+            <span class="kpi-sub">5 量化工具 · 📋 买入清单 →</span>
           </div>
           <div class="kpi-icon">⚔️</div>
         </div>
@@ -1846,7 +1847,7 @@
   <div class="gsearch-modal" id="globalSearchModal" role="dialog" aria-modal="true" aria-label="全站搜索">
     <div class="gsearch-head">
       <span class="gsearch-icon" aria-hidden="true">🔍</span>
-      <input type="search" id="globalSearchInput" class="gsearch-input" placeholder="秒搜 110 课、478 词条、3 量化工具、21 实战案例、112 双向对读、1739 资料..." autocomplete="off" />
+      <input type="search" id="globalSearchInput" class="gsearch-input" placeholder="秒搜 118 课、5 大量化工具、买入检查清单、27 案例、118 对读、490 词条、1739 资料..." autocomplete="off" />
       <button type="button" class="gsearch-close" onclick="closeGlobalSearch()" aria-label="关闭搜索">ESC</button>
     </div>
     <div class="gsearch-meta" id="globalSearchMeta"></div>
@@ -1863,23 +1864,25 @@
   <script src="courses/vol13-14.js?v=10.0"></script>
   <script src="courses/vol15-16.js?v=10.0"></script>
   <script src="courses/vol17-practice.js?v=13.0"></script>
+  <script src="courses/vol18-deep-invest.js?v=14.0"></script>
   <script src="wiki/data-part1.js?v=11.0"></script>
   <script src="wiki/data-part2.js?v=11.0"></script>
   <script src="wiki/data-part3.js?v=11.0"></script>
   <script src="wiki/data-part4.js?v=11.0"></script>
   <script src="wiki/data-v13.js?v=13.0"></script>
+  <script src="wiki/data-v14-invest.js?v=14.0"></script>
   <script src="wiki/wiki-app.js?v=11.1"></script>
-  <script src="app.js?v=13.0"></script>
+  <script src="app.js?v=14.0"></script>
   <script src="study/sources.js?v=2"></script>
-  <script src="study/readings.js?v=13.0"></script>
+  <script src="study/readings.js?v=14.0"></script>
   <script src="study/world.js?v=13.0"></script>
-  <script src="study/cases.js?v=13.0"></script>
+  <script src="study/cases.js?v=14.0"></script>
   <script src="study/thinkers.js?v=1"></script>
-  <script src="study/labs.js?v=13.0"></script>
+  <script src="study/labs.js?v=14.0"></script>
   <script src="study/plan.js?v=1"></script>
   <script src="study/materials.js?v=6"></script>
   <script src="study/local-library.js?v=7"></script>
-  <script src="study/study.js?v=13.0"></script>
-  <script src="global-search.js?v=13.0"></script>
+  <script src="study/study.js?v=14.0"></script>
+  <script src="global-search.js?v=14.0"></script>
 </body>
 </html>

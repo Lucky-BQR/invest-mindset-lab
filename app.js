@@ -10,7 +10,8 @@ const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_VOL10_12 || []),
   ...(window.EXTRA_COURSES_VOL13_14 || []),
   ...(window.EXTRA_COURSES_VOL15_16 || []),
-  ...(window.EXTRA_COURSES_VOL17 || [])
+  ...(window.EXTRA_COURSES_VOL17 || []),
+  ...(window.EXTRA_COURSES_VOL18 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -33,7 +34,8 @@ const VOLUMES_META = [
   { vol: 14, tag: 'VOL. 14', roman: 'XIV', shortTitle: '地缘人口与大国兴衰', title: '第十四卷 · 地缘政治、人口结构与大国兴衰大周期（85–90 课）', sub: '人口结构慢变量、达利欧500年世界秩序、效率转安全地缘博弈、债务大周期化债、60年康波与全球化出海。' },
   { vol: 15, tag: 'VOL. 15', roman: 'XV', shortTitle: '博弈论与硬核决策科学', title: '第十五卷 · 博弈论、概率论与硬核决策科学（91–96 课）', sub: '贝叶斯动态概率、囚徒困境与纳什均衡、遍历性与时间复利、正凸性不对称赔率、凯恩斯选美与二阶效应。' },
   { vol: 16, tag: 'VOL. 16', roman: 'XVI', shortTitle: '金融工具与高阶财富哲学', title: '第十六卷 · 金融工具进阶与高阶财富哲学（97–102 课）', sub: '债券久期与可转债、期权卖Put本质、REITs永续收息农场、百课四维总图、家族财富传承与无限游戏终章。' },
-  { vol: 17, tag: 'VOL. 17 · 实战特辑', roman: 'XVII', featured: true, shortTitle: '估值标度、排雷与阵型实录', title: '第十七卷 · 实战特辑：估值标度、排雷与阵型实录（103–110 课）', sub: '三年自由现金流估值与存贷双高排雷、股息十年回本、真实要价 EV 与万科平安双复盘、波动率回撤标度律、基金四层框架与估值分位陷阱、博格三基金与 AI 算账期、负资产非线性阈值与巴菲特谢幕书。' }
+  { vol: 17, tag: 'VOL. 17 · 实战特辑Ⅰ', roman: 'XVII', featured: true, shortTitle: '估值标度、排雷与阵型实录', title: '第十七卷 · 实战特辑Ⅰ：估值标度、排雷与阵型实录（103–110 课）', sub: '三年自由现金流估值与存贷双高排雷、股息十年回本、真实要价 EV 与万科平安双复盘、波动率回撤标度律、基金四层框架与估值分位陷阱、博格三基金与 AI 算账期、负资产阈值与巴菲特谢幕书。' },
+  { vol: 18, tag: 'VOL. 18 · 实战特辑Ⅱ', roman: 'XVIII', featured: true, shortTitle: '公司解剖、资源周期与并购因子', title: '第十八卷 · 实战特辑Ⅱ：公司深度解剖、资源周期与并购因子（111–118 课）', sub: '福耀全链制造与 ROE 五连升、腾讯 AI CapEx 拐点、海康 4,200 组件复用、运通重仓 vs 德克斯特/IBM/卡夫四案、稀土/电解铝双锚定价、指数编制与 ERP/DRP 因子真相、并购七维排雷红线与《非凡的成功》买前清单。' }
 ];
 
 const LESSONS = [

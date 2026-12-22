@@ -1,10 +1,13 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['安全边际', '存贷双高', '真实要价', '回撤标度', '估值分位', '分红', 'AI', '阳明心学', '拉康', '渐进超负荷'];
+  const HOT_QUERIES = ['安全边际', '存贷双高', '真实要价', '福耀', '腾讯', '回撤标度', 'ERP', '并购商誉', '电解铝', '斯文森'];
   const QUANT_TOOLS = [
+    { id: 'checklist', title: '📋 买入前十条防错检查清单', sub: '能力圈、护城河、净现比、存贷双高、EV 真实要价与仓位上限十维拦截', badge: '买前清单' },
     { id: 'tools', title: '📐 三年自由现金流估值与买/卖点推演器', sub: '老唐三年估值法 · 三大前提 · 50% 安全垫买点与 50x 动态卖点上限', badge: '量化工具' },
     { id: 'tools', title: '📉 波动率 × 夏普 × 回撤标度律 & 仓位上限器', sub: '挖坑 σ² vs 填坑 μ · 2x/3x 杠杆回撤放大 · 单一品种最大安全仓位', badge: '量化工具' },
     { id: 'tools', title: '🏢 真实要价（EV）排雷 & 股息 10 年回本推演器', sub: '市值 + 净负债真实要价 · 3 倍 PB / 25% ROE 十年分红回本进度', badge: '量化工具' },
+    { id: 'tools', title: '📊 股债性价比（ERP / DRP）与拥挤度温度计', sub: '1/PE − Rf 股债溢价 · 大盘股息债息差 · 拥挤度 ≥95% 过热预警', badge: '量化工具' },
+    { id: 'tools', title: '🛡️ 财报含金量与并购商誉七维排雷体检器', sub: '净现比、商誉/净资产、增值率 >300%/700% 与补偿覆盖率 <47%/30% 红旗', badge: '排雷工具' },
     { id: 'plan', title: '💼 资产配置抗跌压力情景推演器', sub: '股债现金配比 · 极端下跌与资金使用约束检验', badge: '配置推演' }
   ];
   let activeIndex = -1;
@@ -227,21 +230,21 @@
           </div>
           <div class="gsearch-section-label" style="margin-top:18px;">⚡ 快捷直达入口</div>
           <div class="gsearch-quick-grid">
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('checklist')">
+              <span>📋</span>
+              <div><strong>买入前十条防错检查清单</strong><small>下单前逐条核验十道排雷与风控闸门</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('tools')">
+              <span>📐</span>
+              <div><strong>5 大投资量化与排雷工具台</strong><small>三年估值 · 回撤标度 · EV · ERP · 并购排雷</small></div>
+            </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('debates')">
               <span>⚖️</span>
               <div><strong>百组双向对读大厅</strong><small>${stats.debates} 组正反思想交锋与盲盒</small></div>
             </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('tools')">
-              <span>📐</span>
-              <div><strong>量化估值与风控工具台</strong><small>三年估值 · 回撤标度 · EV与股息回本</small></div>
-            </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('cases')">
               <span>⚔️</span>
               <div><strong>投资实战情景演练</strong><small>${stats.cases} 组深度判断与反例推演</small></div>
-            </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); switchView('graph'); if(typeof wikiRandomTerm==='function') wikiRandomTerm();">
-              <span>🎲</span>
-              <div><strong>随机抽一个词条盲盒</strong><small>24 大全领域 ${termCount} 核心概念</small></div>
             </button>
           </div>
         </div>

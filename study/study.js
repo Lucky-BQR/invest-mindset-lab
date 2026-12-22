@@ -12,7 +12,7 @@ function createStudy() {
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {cases:'投资实战', debates:'百组对读', tools:'📐 量化工具台', world:'世界探索', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引'};
+  const tabs = {cases:'投资实战', debates:'百组对读', tools:'📐 量化工具台', checklist:'📋 买入检查清单', world:'世界探索', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -20,7 +20,19 @@ function createStudy() {
   const linkedTrails = id => trails.filter(w => w.cases.includes(id));
   const linkedCases = key => cases.filter(c => c.views.some(([k]) => k === key));
   const key = 'zhixing_study_v1';
-  const data = {drafts:{}, records:[], seen:[]};
+  const data = {drafts:{}, records:[], seen:[], checklist:{target:'',checks:{}}};
+  const CHECKLIST_ITEMS = [
+    { id:'c1', gate:'一、能力圈与护城河硬线', title:'能力圈硬线自测', desc:'我能用三句大白话写清它为何赚钱、怎么赚钱，以及 5 年后大致的盈利区间；估不出来直接放弃。' },
+    { id:'c2', gate:'一、能力圈与护城河硬线', title:'十年真护城河（商誉 ≠ 护城河）', desc:'能说清十年后它靠什么仍比对手更便宜或更被偏爱，不依赖单一明星高管或账面商誉。' },
+    { id:'c3', gate:'一、能力圈与护城河硬线', title:'排除结构性颠覆与模式恶化', desc:'核查未遭遇低成本进口替代、零售自有品牌侵蚀、或客户采购模式集约化逆转。' },
+    { id:'c4', gate:'二、财务真伪与并购排雷', title:'利润含金量与净现比核验', desc:'经营现金流与净利润匹配（近年净现比总体 ≥ 0.8），无“连续净利正而现金流负”或应收失控。' },
+    { id:'c5', gate:'二、财务真伪与并购排雷', title:'排除存贷双高与隐性雷区', desc:'核对货币资金利息率与有息负债匹配度，无离奇存贷双高、关联掏空或拒绝穿透的异常项。' },
+    { id:'c6', gate:'二、财务真伪与并购排雷', title:'商誉与资本开支（CapEx）健康', desc:'商誉占净资产比例可控，无高溢价画饼跨界并购（增值率 >300%/补偿 <47%）或失控低效烧钱。' },
+    { id:'c7', gate:'三、估值赔率与真实要价', title:'按“真实要价 EV = 市值 + 净负债”核算', desc:'没有被高负债企业的表面低 PE 迷惑，且已交叉核对 PB、股息率与股债性价比（ERP/DRP）。' },
+    { id:'c8', gate:'三、估值赔率与真实要价', title:'留足安全边际且远离极端拥挤', desc:'买价留有厚实安全垫（如低于三年合理估值 50% 或估值分位占优），不在成交拥挤度 ≥95% 时追高。' },
+    { id:'c9', gate:'四、仓位纪律与反人性护栏', title:'100% 闲钱无杠杆 + 波动率仓位上限', desc:'绝不用融资/嵌套杠杆，单一品种仓位 ≤（可忍受组合回撤 ÷ 历史最大回撤），亏钱也能安稳入睡。' },
+    { id:'c10', gate:'四、仓位纪律与反人性护栏', title:'事前写清阵型角色与认错退出条件', desc:'明确它是门将/后卫/中场还是前锋，并提前写下“什么基本面变化（而非短期涨跌）会让我果断卖出”。' }
+  ];
   let storageWarning = '';
   let unreadable = false;
   try {
@@ -207,16 +219,61 @@ function createStudy() {
     return header('debates', pair.title, '先听相近思路，再迎正面质询，把观点打磨成经得起反证的真判断。', isCore ? '核心经典 · 双向对读' : '专题研读 · 双向对读') + body;
   }
   function toolsWorkbench() {
-    return header('tools', '量化估值与风控工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本做成可拖动交互模型——先用数学算清安全边界，再做决策。', '3 大硬核交互工具 · 随时实算') +
-      section('01 · 三年自由现金流估值锚', '用三大前提 + 半价安全垫测算买卖点',
+    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP 及并购商誉七维排雷做成交互模型——先算清安全边界，再做决策。', '5 大纯投资量化工具 · 实时交互推演') +
+      section('01 · 三年自由现金流估值锚', '三大前提 + 50% 安全垫买点 + 50 倍上限卖点',
         labs.render('tang3yr') +
-        wrap(lessonButton(103) + caseButton(getCase('cash_debt')) + button('plan', '资产配置压力推演 →'))) +
-      section('02 · 波动率回撤标度律与仓位上限', '回撤约束本质上是波动率约束（挖坑 σ² vs 填坑 μ）',
+        wrap(lessonButton(103) + caseButton(getCase('cash_debt')) + button('checklist', '📋 打开买入检查清单 →'))) +
+      section('02 · 波动率回撤标度律与仓位上限', '回撤约束本质是波动率约束（挖坑 σ² vs 填坑 μ）',
         labs.render('volmdd') +
         wrap(lessonButton(106) + lessonButton(107) + caseButton(getCase('vol_mdd')))) +
       section('03 · 真实要价（EV）与股息 10 年回本', '穿透净负债幻觉，算清长期股东真实回报',
         labs.render('evdiv') +
-        wrap(lessonButton(104) + lessonButton(105) + caseButton(getCase('ev_debt'))));
+        wrap(lessonButton(104) + lessonButton(105) + caseButton(getCase('ev_debt')))) +
+      section('04 · 股债性价比（ERP / DRP）与拥挤度温度计', '跨资产赔率标尺 × 拒绝在 ≥95% 拥挤度追高',
+        labs.render('erpcheck') +
+        wrap(lessonButton(116) + lessonButton(118) + caseButton(getCase('index_disguise')))) +
+      section('05 · 财报含金量与并购商誉七维排雷体检器', '一键触发高溢价画饼、残缺对赌与现金流背离红旗',
+        labs.render('maaudit') +
+        wrap(lessonButton(117) + caseButton(getCase('ma_goodwill')) + button('plan', '💼 资产配置压力推演 →')));
+  }
+  function checklistView() {
+    const cl = data.checklist || (data.checklist = {target:'',checks:{}});
+    if (!cl.checks) cl.checks = {};
+    const checkedCount = CHECKLIST_ITEMS.filter(it => Boolean(cl.checks[it.id])).length;
+    const total = CHECKLIST_ITEMS.length;
+    const pct = Math.round((checkedCount / total) * 100);
+    const verdict = checkedCount >= 9
+      ? '🟢 绿灯放行：已通过十维防错检验，可按既定仓位纪律与买点分批执行。'
+      : checkedCount >= 6
+        ? '🟡 黄灯存疑：尚有关键盲点或风险红线未查清，建议继续深研或仅作观察，切忌重仓。'
+        : '🔴 红灯拦停：尚未满足基本安全边际与排雷底线，按纪律严禁现在扣扳机！';
+    const gates = [...new Set(CHECKLIST_ITEMS.map(it => it.gate))];
+    const bodyHtml = gates.map(gate => {
+      const items = CHECKLIST_ITEMS.filter(it => it.gate === gate);
+      return `<div class="study-checklist-gate">
+        <div class="info-kicker" style="margin-bottom:10px;">${h(gate)}</div>
+        <div class="study-checklist-list">${items.map(it => {
+          const on = Boolean(cl.checks[it.id]);
+          return `<label class="study-check-item ${on ? 'is-checked' : ''}">
+            <input type="checkbox" data-check="${it.id}" ${on ? 'checked' : ''} />
+            <div>
+              <strong>${h(it.title)}</strong>
+              <p>${h(it.desc)}</p>
+            </div>
+          </label>`;
+        }).join('')}</div>
+      </div>`;
+    }).join('');
+    return header('checklist', '买入前十条防错检查清单', '情绪平静时提前定好纪律，绝不在暴涨暴跌时临场拍脑袋。每次真金白银下单前，先给标的过一遍这十道防错闸门。', `买入防错拦截率 · 当前通过 ${checkedCount} / ${total}`) +
+      section('防错体检面板', '输入研究标的，逐项诚实核验',
+        `<label for="checklist-target" class="study-label">本次体检标的 / 基金名称（选填）</label>
+        <input id="checklist-target" class="kg-search" type="text" value="${h(cl.target || '')}" placeholder="例如：福耀玻璃 / 腾讯控股 / 沪深300+红利低波..." />
+        <div class="highlight-box" id="checklist-score-box" aria-live="polite">
+          <strong>当前体检得分：${checkedCount} / ${total} 项（${pct}%）</strong>
+          <p class="study-text" style="margin-top:6px;">${verdict}</p>
+        </div>
+        ${bodyHtml}
+        ${wrap(primary('checklist-save', '生成体检档案，记入我的猜想 →') + askAI + button('tools', '📐 打开量化工具台') + button('checklist-reset', '清空勾选重测'))}`);
   }
   function catalog(isWorld) {
     const items = isWorld ? trails : cases;
@@ -444,7 +501,13 @@ function createStudy() {
       pe_percentile:['估值分位','百分位','银行','PB','科创','温度计'],
       vol_mdd:['波动率','标度律','夏普','最大回撤','杠杆','成熟'],
       active_vs_lazy:['主动基金','躺平','博格','三基金','费率','捐赠基金'],
-      equity_threshold:['负资产','首付','房价','阈值','非线性','均值']
+      equity_threshold:['负资产','首付','房价','阈值','非线性','均值'],
+      heavy_moat:['福耀','重资产','制造业','汽车玻璃','单价','ASP'],
+      capex_turn:['腾讯','资本开支','AI','净现比','回购','自由现金流'],
+      amex_crisis:['运通','色拉油','德克斯特','卡夫','丑闻','黑天鹅'],
+      commodity_anchor:['稀土','电解铝','大宗','铜铝','远月','升水','资源'],
+      index_disguise:['宽基','科创','红利','ERP','DRP','因子','动量','编制'],
+      ma_goodwill:['并购','商誉','对赌','增值率','补偿覆盖率','跨界']
     };
     const input = document.getElementById('reason').value;
     const hits = local.lookup(input);
@@ -643,6 +706,7 @@ function createStudy() {
       case 'debates': mount.innerHTML = debatesCatalog(); break;
       case 'debate': mount.innerHTML = debateDetail(id); break;
       case 'tools': mount.innerHTML = toolsWorkbench(); break;
+      case 'checklist': mount.innerHTML = checklistView(); break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -704,6 +768,14 @@ function createStudy() {
       w && [w.title,w.lead,...w.steps.map(([id,,why]) => terms.get(id).name+' · '+why),w.test].join('\n'),
       t && [t.name,t.idea,t.limit].join('\n'),
       page === 'debate' && pair && ['双向对读议题：' + pair.title, '正方：' + pair.sides[0].stance, '反方：' + pair.sides[1].stance, '区分证据：' + pair.test].join('\n'),
+      page === 'checklist' && (() => {
+        const cl = data.checklist || {target:'',checks:{}};
+        const passed = CHECKLIST_ITEMS.filter(it => cl.checks?.[it.id]).map(it => '✅ ' + it.title);
+        const missing = CHECKLIST_ITEMS.filter(it => !cl.checks?.[it.id]).map(it => '⬜ ' + it.title);
+        return [`买入前十条检查清单体检：${cl.target || '待评估标的'}（已通过 ${passed.length}/${CHECKLIST_ITEMS.length}）`,
+          passed.length ? '已通过：\n' + passed.join('\n') : '',
+          missing.length ? '尚未通过/待核查盲点：\n' + missing.join('\n') : ''].filter(Boolean).join('\n\n');
+      })(),
       r && [r.title,r.answer,r.reason,r.plan,r.falsify && '我愿意改变判断的条件为 '+r.falsify,r.reviews[0]?.note].filter(Boolean).join('\n'),
       pair?.sides[read.first] && '我选的相近思路为“'+pair.sides[read.first].stance+'”。',
       c && [c.title,c.lead].join('\n'),
@@ -744,6 +816,27 @@ function createStudy() {
       filters.debates = el.value;
       const hitsEl = document.getElementById('debate-hits');
       if (hitsEl) hitsEl.innerHTML = renderDebatesHits();
+    } else if (el.id === 'checklist-target') {
+      data.checklist = data.checklist || {target:'',checks:{}};
+      data.checklist.target = el.value;
+      save();
+    } else if (el.dataset.check) {
+      data.checklist = data.checklist || {target:'',checks:{}};
+      data.checklist.checks = data.checklist.checks || {};
+      data.checklist.checks[el.dataset.check] = el.checked;
+      save();
+      el.closest('.study-check-item')?.classList.toggle('is-checked', el.checked);
+      const cnt = CHECKLIST_ITEMS.filter(it => Boolean(data.checklist.checks[it.id])).length;
+      const pct = Math.round((cnt / CHECKLIST_ITEMS.length) * 100);
+      const verdict = cnt >= 9
+        ? '🟢 绿灯放行：已通过十维防错检验，可按既定仓位纪律与买点分批执行。'
+        : cnt >= 6
+          ? '🟡 黄灯存疑：尚有关键盲点或风险红线未查清，建议继续深研或仅作观察，切忌重仓。'
+          : '🔴 红灯拦停：尚未满足基本安全边际与排雷底线，按纪律严禁现在扣扳机！';
+      const box = document.getElementById('checklist-score-box');
+      if (box) box.innerHTML = `<strong>当前体检得分：${cnt} / ${CHECKLIST_ITEMS.length} 项（${pct}%）</strong><p class="study-text" style="margin-top:6px;">${verdict}</p>`;
+      const eyebrow = mount.querySelector('.lesson-header .eyebrow');
+      if (eyebrow) eyebrow.textContent = `买入防错拦截率 · 当前通过 ${cnt} / ${CHECKLIST_ITEMS.length}`;
     } else if (el.dataset.field) {
       edit({[el.dataset.field]:el.value});
       if (el.id.startsWith('plan-')) allocation.update();
@@ -792,6 +885,29 @@ function createStudy() {
         data.drafts['write/free'] = { ...(data.drafts['write/free'] || {}), compare: id };
         save();
         return open('write/free');
+      case 'checklist-reset':
+        data.checklist = { target: '', checks: {} };
+        save();
+        render();
+        return showToast('已清空检查清单，可重新体检新标的');
+      case 'checklist-save': {
+        const cl = data.checklist || { target: '', checks: {} };
+        const passed = CHECKLIST_ITEMS.filter(it => Boolean(cl.checks?.[it.id]));
+        const missing = CHECKLIST_ITEMS.filter(it => !cl.checks?.[it.id]);
+        const summary = [
+          `【买入前十条防错体检】标的：${cl.target?.trim() || '未命名标的'}（通过 ${passed.length} / ${CHECKLIST_ITEMS.length} 项）`,
+          passed.length ? `已核验通过：${passed.map(i => i.title).join('、')}` : '已核验通过：无',
+          missing.length ? `尚未通过/待深查项：${missing.map(i => i.title).join('、')}` : '全部十道防错闸门已通过！'
+        ].join('\n');
+        data.drafts['write/free'] = {
+          ...(data.drafts['write/free'] || {}),
+          reason: summary,
+          falsify: missing.length ? `在核清「${missing[0].title}」之前不贸然加仓。` : '若核心护城河受损或净现比持续恶化即果断退出。'
+        };
+        save();
+        showToast('已把体检摘要带入猜想，可补充理由并保存留档');
+        return open('write/free');
+      }
       case 'resolved': {
         const item = record(id);
         item.researched = !item.researched;

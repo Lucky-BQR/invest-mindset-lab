@@ -110,6 +110,44 @@
 #study-mount [hidden] { display: none; }
 #study-storage { color: var(--danger); }
 #study-mount .scenario-options .choice-btn { line-height: 1.6; }
+.study-checklist-gate { margin-top: 20px; }
+.study-checklist-list { display: grid; gap: 10px; }
+.study-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.study-check-item:hover { border-color: var(--primary); }
+.study-check-item.is-checked {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.study-check-item input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.study-check-item strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.study-check-item p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
 @media (max-width: 860px) {
   #study-mount :is(button, input, textarea, select, a) {
     scroll-margin: 84px 0 88px;

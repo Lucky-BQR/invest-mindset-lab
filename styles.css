@@ -2063,8 +2063,8 @@ input[type="range"] {
 }
 
 .volume-card.volume-card-featured {
-  grid-column: 1 / -1;
-  min-height: 156px;
+  grid-column: span 2;
+  min-height: 196px;
   border-color: var(--gold-border);
   background: linear-gradient(125deg, var(--surface) 0%, var(--gold-soft) 100%);
 }
@@ -2076,7 +2076,6 @@ input[type="range"] {
 
 .volume-card.volume-card-featured p {
   -webkit-line-clamp: 3;
-  max-width: 920px;
 }
 
 .volume-card::before {
@@ -2236,6 +2235,10 @@ input[type="range"] {
 
   .volume-card {
     padding: 20px 18px 18px;
+  }
+
+  .volume-card.volume-card-featured {
+    grid-column: auto;
   }
 
   .volume-card h3 {
