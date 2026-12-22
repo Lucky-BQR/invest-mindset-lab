@@ -188,6 +188,44 @@ function studyLabs() {
         return `${verdict}\n${flags.length ? flags.join('\n') : '✅ 六项定量指标全部落在健康安全区间（净现比充沛、无高溢价商誉地雷、应收与负债克制）。'}`;
       },
       task:'浓缩专业投前审查“七维排雷红线”：试着把并购增值率调到 760%、补偿覆盖率降到 28%，或把净现比拉到 -0.2，体验一键触发并购与财务造假红旗警报！'
+    },
+    bondcb: {
+      title:'🎫 可转债双低 / 强赎杀伤 & 长债久期利率冲击测算器',
+      sliders:[
+        ['可转债当前市场价',75,220,1,118,' 元'],
+        ['对应转股价值（平价）',50,190,1,102,' 元'],
+        ['纯债债底估算值',80,115,1,98,' 元'],
+        ['是否触发强赎（0=未触发 / 1=已公告强赎）',0,1,1,0,''],
+        ['长端债券修正久期',1,25,1,18,' 年'],
+        ['市场利率变动 Δr（基点 bp）',-120,120,10,30,' bp']
+      ],
+      calc([cbPrice,parity,bondFloor,isCall,dur,drBp]) {
+        const convPremPct = ((cbPrice / parity) - 1) * 100;
+        const doubleLow = cbPrice + convPremPct;
+        const newDoubleLow = 2 * cbPrice - bondFloor - parity;
+        const callDropPct = ((parity / cbPrice) - 1) * 100;
+        const drPct = drBp / 100;
+        const bondImpact = -dur * drPct;
+        let cbNote = '';
+        if (isCall === 1) {
+          cbNote = convPremPct > 5
+            ? `🚨【强赎杀溢价警报】公告强赎后 ${convPremPct.toFixed(1)}% 的高转股溢价将向 0 暴力压缩，哪怕正股一分不跌，转债理论即面临 ${callDropPct.toFixed(1)}% 急跌，且切勿忘记在窗口期内卖出或转股！`
+            : `⚠️ 已进入强赎窗口，请务必在最后交易/转股日前卖出或转股，避免被按面值加微薄利息强制赎回！`;
+        } else if (cbPrice < 95) {
+          cbNote = '⚠️ 跌破面值已不再等于“无脑保底”！2023 年搜特/蓝盾已打破零退市，务必核查正股是否 ST、评级下调或有信用违约隐患。';
+        } else if (doubleLow <= 130 && convPremPct <= 25) {
+          cbNote = '🟢 处于经典低双低 / 攻守兼备区间（排除信用雷后适合分散摊大饼或周频轮动）。';
+        } else if (parity >= 125 && convPremPct >= 15) {
+          cbNote = '🟡 临近 130 元强赎敏感带且溢价偏高，谨防突发强赎公告杀溢价！';
+        } else {
+          cbNote = '🟡 中性偏高双低区间，弹性或债底保护相对一般，注意控制仓位与分散度。';
+        }
+        return `【可转债体检】转股溢价率：${convPremPct.toFixed(1)}% ｜ 经典双低值：${doubleLow.toFixed(1)} ｜ 新双低值：${newDoubleLow.toFixed(1)}\n` +
+          `${cbNote}\n` +
+          `【债券久期冲击】修正久期 ${dur} 年的债券遇到利率变动 ${drBp >= 0 ? '+' : ''}${drBp} bp（${drPct >= 0 ? '+' : ''}${drPct.toFixed(2)}%）：理论价格变动 ≈ ${bondImpact >= 0 ? '+' : ''}${bondImpact.toFixed(2)}%` +
+          (dur >= 12 && drBp > 0 ? '（⚠️ 低利率下超长久期回撤极易吞噬全年票息，短期资金严守 <6月货基 / >6月短债分层！）' : '');
+      },
+      task:'上半部测算可转债转股溢价率、双低值与强赎归零杀伤（试把现价拉到 165、平价 135 并把强赎开关拨到 1）；下半部测算超长债在利率反弹 30–50bp 时的真实价格回撤！'
     }
   };
   function describe(key, values) {

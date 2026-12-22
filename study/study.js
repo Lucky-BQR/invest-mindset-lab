@@ -12,7 +12,7 @@ function createStudy() {
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {cases:'投资实战', debates:'百组对读', tools:'📐 量化工具台', checklist:'📋 买入检查清单', world:'世界探索', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引'};
+  const tabs = {roadmap:'🧭 进阶路线图', cases:'投资实战', debates:'百组对读', tools:'📐 量化工具台', checklist:'📋 买入检查清单', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -218,8 +218,54 @@ function createStudy() {
     }
     return header('debates', pair.title, '先听相近思路，再迎正面质询，把观点打磨成经得起反证的真判断。', isCore ? '核心经典 · 双向对读' : '专题研读 · 双向对读') + body;
   }
+  const ROADMAP_TRACKS = [
+    {
+      id:'foundation', icon:'🌱', tag:'STAGE 01 · 新手必修筑基', title:'理念筑基与反人性防线',
+      desc:'先建好底层世界观、能力圈、安全边际与“不为清单”，彻底戒掉追热点与加杠杆冲动。',
+      lessons:[1,2,3,4,5,6,7,118], cases:['loss','fomo','cash_wait'], tool:'checklist', toolLabel:'📋 买入前十条检查清单'
+    },
+    {
+      id:'company', icon:'🔬', tag:'STAGE 02 · 选股与排雷进阶', title:'财报排雷与单公司商业解剖',
+      desc:'打通三表勾稽、老唐三年估值、存贷双高、真实要价 EV、并购七维红线与福耀/腾讯/海康实战拆解。',
+      lessons:[13,16,61,103,105,111,112,117], cases:['cash_debt','ev_debt','heavy_moat','ma_goodwill'], tool:'tools', toolLabel:'📐 三年估值与商誉排雷工具'
+    },
+    {
+      id:'allocation', icon:'📊', tag:'STAGE 03 · 稳健资产配置', title:'宽基指数、红利固收与全天候配置',
+      desc:'掌握斯文森配置、基金四层框架与估值分位陷阱、回撤标度律、ERP/DRP、可转债双低与债券久期防御。',
+      lessons:[55,56,106,107,108,116,119,120], cases:['active_vs_lazy','pe_percentile','index_disguise','cb_redemption'], tool:'plan', toolLabel:'💼 资产配置抗跌情景推演'
+    },
+    {
+      id:'mastery', icon:'⚔️', tag:'STAGE 04 · 周期与买卖执行', title:'大宗周期、龙头横评与买卖仓位总控',
+      desc:'站上全球宏观与实战执行终局：稀土电解铝双锚、CTA与黄金新双锚、招行/比亚迪/长电横评、卖出四标准与左右侧建仓。',
+      lessons:[114,115,121,122,123,124,125,126], cases:['amex_crisis','commodity_anchor','gold_regime','left_vs_right'], tool:'debates', toolLabel:'⚖️ 进入 124 组双向对读大厅'
+    }
+  ];
+  function roadmapView() {
+    const cardsHtml = ROADMAP_TRACKS.map(tr => {
+      const doneCnt = tr.lessons.filter(n => Boolean(appState.completed['lesson' + n])).length;
+      const pct = Math.round((doneCnt / tr.lessons.length) * 100);
+      const nextNum = tr.lessons.find(n => !appState.completed['lesson' + n]) || tr.lessons[0];
+      const nextLesson = lessons.get('lesson' + nextNum);
+      return `<div class="step-block" style="margin-bottom:20px;">
+        <div class="step-label">${h(tr.tag)} · 已修习 ${doneCnt} / ${tr.lessons.length} 课（${pct}%）</div>
+        <h2>${tr.icon} ${h(tr.title)}</h2>
+        ${text(tr.desc)}
+        <div class="volume-bar-track" style="margin: 12px 0 16px;"><div class="volume-bar-fill" style="width:${pct}%;"></div></div>
+        <div class="info-kicker" style="margin-bottom:8px;">本阶段 8 堂核心大课</div>
+        ${wrap(tr.lessons.map(n => {
+          const l = lessons.get('lesson' + n);
+          const isDone = Boolean(appState.completed['lesson' + n]);
+          return button('lesson/lesson' + n, `${isDone ? '✓ ' : ''}第${l.num}课 · ${l.title.replace(/^第.+?课：/, '').slice(0, 14)}`, isDone ? 'kg-link-chip study-current' : 'kg-link-chip');
+        }).join(''))}
+        <div class="info-kicker" style="margin:12px 0 8px;">配套实战案例与武器</div>
+        ${wrap(tr.cases.map(cid => caseButton(getCase(cid))).join('') + button(tr.tool, tr.toolLabel))}
+        ${wrap(primary('lesson/lesson' + nextNum, doneCnt === tr.lessons.length ? `回顾本阶段 · 第${nextLesson.num}课 →` : `继续本阶段下一课 · 第${nextLesson.num}课 →`))}
+      </div>`;
+    }).join('');
+    return header('roadmap', '四阶段纯投资进阶路线图', '面对 126 堂大课、33 组实战案例、124 组对读与 6 大量化工具不知从哪下手？按“筑基 → 财报排雷 → 指数固收配置 → 周期与买卖执行”四阶段稳步通关。', '126 课体系化通关导航 · 实时同步打卡进度') + cardsHtml;
+  }
   function toolsWorkbench() {
-    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP 及并购商誉七维排雷做成交互模型——先算清安全边界，再做决策。', '5 大纯投资量化工具 · 实时交互推演') +
+    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉七维排雷与可转债/久期冲击做成交互模型——先算清安全边界，再做决策。', '6 大纯投资量化工具 · 实时交互推演') +
       section('01 · 三年自由现金流估值锚', '三大前提 + 50% 安全垫买点 + 50 倍上限卖点',
         labs.render('tang3yr') +
         wrap(lessonButton(103) + caseButton(getCase('cash_debt')) + button('checklist', '📋 打开买入检查清单 →'))) +
@@ -234,7 +280,10 @@ function createStudy() {
         wrap(lessonButton(116) + lessonButton(118) + caseButton(getCase('index_disguise')))) +
       section('05 · 财报含金量与并购商誉七维排雷体检器', '一键触发高溢价画饼、残缺对赌与现金流背离红旗',
         labs.render('maaudit') +
-        wrap(lessonButton(117) + caseButton(getCase('ma_goodwill')) + button('plan', '💼 资产配置压力推演 →')));
+        wrap(lessonButton(117) + caseButton(getCase('ma_goodwill')))) +
+      section('06 · 可转债双低 / 强赎杀伤 & 长债久期利率冲击', '量化测算强赎溢价归零跌幅与超长债利率反弹回撤',
+        labs.render('bondcb') +
+        wrap(lessonButton(119) + lessonButton(120) + caseButton(getCase('cb_redemption')) + button('plan', '💼 资产配置压力推演 →')));
   }
   function checklistView() {
     const cl = data.checklist || (data.checklist = {target:'',checks:{}});
@@ -507,7 +556,13 @@ function createStudy() {
       amex_crisis:['运通','色拉油','德克斯特','卡夫','丑闻','黑天鹅'],
       commodity_anchor:['稀土','电解铝','大宗','铜铝','远月','升水','资源'],
       index_disguise:['宽基','科创','红利','ERP','DRP','因子','动量','编制'],
-      ma_goodwill:['并购','商誉','对赌','增值率','补偿覆盖率','跨界']
+      ma_goodwill:['并购','商誉','对赌','增值率','补偿覆盖率','跨界'],
+      cb_redemption:['可转债','强赎','双低','溢价率','久期','债底'],
+      bank_deposit:['招行','招商银行','活期','净息差','拨备','AUM','不良'],
+      ev_vs_hydro:['比亚迪','长江电力','水电','折旧','研发资本化','应付账款'],
+      gold_regime:['黄金','DDRI','央行购金','实际利率','套息','日元','滞胀'],
+      cta_whipsaw:['CTA','趋势跟踪','危机','有效波动','震荡','期货'],
+      left_vs_right:['左侧','右侧','金字塔','止损','反身性','花旗','卖飞']
     };
     const input = document.getElementById('reason').value;
     const hits = local.lookup(input);
@@ -703,6 +758,7 @@ function createStudy() {
     const [type,id] = route.split('/');
     switch(type) {
       case 'cases': case 'world': mount.innerHTML = catalog(type === 'world'); break;
+      case 'roadmap': mount.innerHTML = roadmapView(); break;
       case 'debates': mount.innerHTML = debatesCatalog(); break;
       case 'debate': mount.innerHTML = debateDetail(id); break;
       case 'tools': mount.innerHTML = toolsWorkbench(); break;

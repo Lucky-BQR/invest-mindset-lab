@@ -2063,19 +2063,13 @@ input[type="range"] {
 }
 
 .volume-card.volume-card-featured {
-  grid-column: span 2;
-  min-height: 196px;
   border-color: var(--gold-border);
-  background: linear-gradient(125deg, var(--surface) 0%, var(--gold-soft) 100%);
+  background: linear-gradient(155deg, var(--surface) 0%, var(--gold-soft) 100%);
 }
 
 [data-theme="dark"] .volume-card.volume-card-featured {
-  background: linear-gradient(125deg, #16140E 0%, #0D1411 55%, #0A0C0B 100%);
+  background: linear-gradient(155deg, #17140E 0%, #0D1411 60%, #0A0C0B 100%);
   border-color: rgba(224, 178, 118, 0.36);
-}
-
-.volume-card.volume-card-featured p {
-  -webkit-line-clamp: 3;
 }
 
 .volume-card::before {
@@ -2950,6 +2944,11 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   letter-spacing: 1.4px;
+}
+
+.course-meta strong {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* 9. 桌面端也可优雅唤起的课程目录弹窗（复用 mobile-sheet） */
