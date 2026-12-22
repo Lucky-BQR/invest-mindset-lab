@@ -11,10 +11,22 @@ function createStudy() {
   const labs = studyLabs();
   const dojo = typeof createInvestDojo === 'function' ? createInvestDojo() : null;
   const sandbox = typeof createInvestSandbox === 'function' ? createInvestSandbox() : null;
+  const companion = typeof createInvestCompanion === 'function' ? createInvestCompanion({
+    dojo,
+    sandbox,
+    coreReadings,
+    investTerms: getAllWikiTerms().filter(t => t.domainId === 'invest'),
+    openDraft: (reason, falsify) => {
+      data.drafts['write/free'] = { ...(data.drafts['write/free'] || {}), reason, falsify };
+      save();
+      showToast('已把单股全科体检报告带入猜想，可补充后保存留档');
+      open('write/free');
+    }
+  }) : null;
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {roadmap:'🧭 进阶路线图', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 8 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const tabs = {daily:'⚡ 每日5分钟', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 8 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -781,6 +793,8 @@ function createStudy() {
       case 'charter': mount.innerHTML = dojo ? dojo.renderCharter(header, section, wrap, button, primary) : ''; break;
       case 'backtest': mount.innerHTML = sandbox ? sandbox.renderBacktest(header, section, wrap, button) : ''; break;
       case 'blowups': mount.innerHTML = sandbox ? sandbox.renderBlowups(header, section, wrap, button) : ''; break;
+      case 'daily': mount.innerHTML = companion ? companion.renderDaily(header, section, wrap, button, primary) : ''; break;
+      case 'stockcheck': mount.innerHTML = companion ? companion.renderStockCheck(header, section, wrap, button, primary) : ''; break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -883,6 +897,7 @@ function createStudy() {
     const el = e.target;
     if (dojo?.handleInput(el)) return;
     if (sandbox?.handleInput(el)) return;
+    if (companion?.handleInput(el)) return;
     if (el.id === 'study-subject') {
       showReading(record(route.split('/')[1]),{key:el.value,first:null},'study-dialogue');
     } else if (el.id === 'study-search') {
@@ -931,6 +946,7 @@ function createStudy() {
     const [action,id,sub] = parts;
     if (dojo?.handleClick(action, id, sub, render)) return;
     if (sandbox?.handleClick(action, id, sub, render)) return;
+    if (companion?.handleClick(action, id, sub, render)) return;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {
       case 'dgroup':

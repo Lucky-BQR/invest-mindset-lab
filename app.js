@@ -206,6 +206,7 @@ function switchView(viewName) {
 
   if (viewName === 'notes') {
     renderNotesSummary();
+    if (typeof renderBackupCenter === 'function') renderBackupCenter();
   } else if (viewName === 'graph' && typeof initKnowledgeGraph === 'function') {
     initKnowledgeGraph();
   }
@@ -426,6 +427,7 @@ function renderDynamicLesson(lessonId) {
       <div class="step-label">STEP 01 · 直觉故事</div>
       <h2>${escapeHtml(c.step1.title)}</h2>
       ${c.step1.paragraphs.map(p => `<p>${p}</p>`).join('')}
+      ${typeof renderLessonSvgDiagram === 'function' ? renderLessonSvgDiagram(lessonId) : ''}
       <div class="highlight-box">${c.step1.highlight}</div>
     </div>
 

@@ -928,6 +928,7 @@ function createInvestSandbox() {
     handleClick,
     handleInput,
     getSearchItems,
+    getBlowups: () => BLOWUPS,
     blowupCount: BLOWUPS.length,
     scenarioCount: SCENARIOS.length
   };

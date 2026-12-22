@@ -1,7 +1,9 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['康得新', '暴雷', '回测', '凯利', '研发资本化', '明股实债', '老千股', '卖Put', '安全边际', '投资宪法'];
+  const HOT_QUERIES = ['每日微练', '单股体检', '错题本', '康得新', '暴雷', '回测', '凯利', '研发资本化', '老千股', '投资宪法'];
   const QUANT_TOOLS = [
+    { id: 'daily', title: '⚡ 每日 5 分钟认知微练 & 智能错题本', sub: '今日一测 + 今日一雷 + 今日一辨 + 今日一词 · 连续打卡火苗与错题重做闭环', badge: '每日微练' },
+    { id: 'stockcheck', title: '🏥 单股体检 · 一键全科财报体检台（五维 SVG 雷达）', sub: '单股体检录入 14 项年报数字，一键输出存贷双高/净现比/商誉/EV/三年估值/股东回报诊断书', badge: '全科体检' },
     { id: 'backtest', title: '📈 穿越牛熊模拟仓位回测沙盘（5 大极端历史剧本）', sub: '自由配比股/红利/债/现金与定投 · 机械再平衡 vs 人性追涨杀跌 SVG 净值对比曲线', badge: '回测沙盘' },
     { id: 'blowups', title: '💣 A/港/美股历史经典暴雷博物馆（12 宗法医解剖全案）', sub: '康美/康得新/瑞幸/安然/恒大/乐视/獐子岛/天神/永煤/汉能/辉山/LTCM 事前红灯与排雷铁律', badge: '暴雷库' },
     { id: 'quiz', title: '🎯 纯投资实战模拟考场（28 题库 · 四维能力测评）', sub: '随机抽取 8 道硬核情景题 · 商业护城河 / 财报排雷 / 量化风控 / 周期执行雷达评分', badge: '模拟考场' },
@@ -124,7 +126,7 @@
     const pool = window.Study?.getSearchPool?.();
     if (pool) {
       // 2.5 量化工具与沙盘
-      const toolHits = QUANT_TOOLS.filter(t => matchText(`${t.title} ${t.sub}`));
+      const toolHits = QUANT_TOOLS.filter(t => matchText(`${t.title} ${t.sub} ${t.badge}`));
       if (toolHits.length) {
         groups.push({
           title: '量化工具与沙盘道场',
@@ -255,6 +257,14 @@
           </div>
           <div class="gsearch-section-label" style="margin-top:18px;">⚡ 快捷直达入口</div>
           <div class="gsearch-quick-grid">
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('daily')">
+              <span>⚡</span>
+              <div><strong>每日 5 分钟微练 &amp; 错题本</strong><small>1 题 + 1 雷 + 1 辨 + 1 词 · 打卡火苗</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('stockcheck')">
+              <span>🏥</span>
+              <div><strong>单股一键全科财报体检台</strong><small>14 项年报指标 → 五维雷达与红绿灯报告</small></div>
+            </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('backtest')">
               <span>📈</span>
               <div><strong>穿越牛熊模拟仓位回测沙盘</strong><small>5 大极端历史剧本 · 纪律 vs 追涨杀跌曲线</small></div>
@@ -262,14 +272,6 @@
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('blowups')">
               <span>💣</span>
               <div><strong>A/港/美股经典暴雷博物馆</strong><small>12 宗世纪暴雷法医解剖与事前红灯清单</small></div>
-            </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('quiz')">
-              <span>🎯</span>
-              <div><strong>纯投资实战模拟考场</strong><small>28 题库随机抽 8 题 · 四维雷达打分</small></div>
-            </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('tools')">
-              <span>📐</span>
-              <div><strong>8 大投资量化与凯利排雷工具</strong><small>估值 · 回撤 · EV · ERP · 商誉 · 转债 · SBC · 凯利</small></div>
             </button>
           </div>
         </div>

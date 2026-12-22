@@ -529,7 +529,16 @@ function createInvestDojo() {
       }
       session.submitted = true;
       let correct = 0;
-      session.questions.forEach((q, i) => { if (session.answers[i] === q.ans) correct++; });
+      let wrongAdded = 0;
+      session.questions.forEach((q, i) => {
+        if (session.answers[i] === q.ans) {
+          correct++;
+          window.InvestMistakes?.resolveIfHit?.(q.id);
+        } else {
+          window.InvestMistakes?.record?.(q.id, session.answers[i]);
+          wrongAdded++;
+        }
+      });
       const score = Math.round((correct / session.questions.length) * 100);
       quizStat.runs = (quizStat.runs || 0) + 1;
       quizStat.lastScore = score;
@@ -537,7 +546,7 @@ function createInvestDojo() {
       saveQuizStat(quizStat);
       rerender();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(`交卷成功！本次得分 ${score} 分`);
+      showToast(wrongAdded ? `交卷成功！得分 ${score} 分（${wrongAdded} 道错题已自动收入错题本）` : `交卷成功！满分 ${score} 分 🏆`);
       return true;
     }
     if (action === 'dojo-quiz-new') {
@@ -576,5 +585,5 @@ function createInvestDojo() {
     return false;
   }
 
-  return { renderQuiz, renderCharter, handleInput, handleClick, bankSize: BANK.length };
+  return { renderQuiz, renderCharter, handleInput, handleClick, getBank: () => ({ dims: DIMS, bank: BANK }), bankSize: BANK.length };
 }

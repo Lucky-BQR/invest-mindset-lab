@@ -343,12 +343,307 @@
   color: var(--primary);
 }
 
+/* ==================== v18.0 每日 5 分钟微练 + 单股全科体检 + 跨设备备份 + 课程 SVG 图解 ==================== */
+.daily-streak-card {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.daily-streak-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.daily-stat-num {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.daily-stat-lbl {
+  display: block;
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+.daily-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 12px;
+  text-align: center;
+}
+.daily-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.daily-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.daily-day.is-today .daily-dot {
+  border-color: var(--gold);
+  color: var(--gold-text);
+}
+.daily-day.is-done .daily-dot {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.daily-lbl {
+  font-size: 11px;
+  color: var(--text-light);
+}
+.daily-micro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.mistake-card {
+  margin-bottom: 12px;
+}
+
+/* 单股全科财报体检台 */
+.sc-name-row {
+  margin: 14px 0 12px;
+}
+.sc-input-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+.sc-field {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sc-field:focus-within {
+  border-color: var(--primary);
+}
+.sc-field-lbl {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.sc-field-lbl small {
+  color: var(--text-light);
+  font-weight: 400;
+}
+.sc-field input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 2px 0;
+}
+.sc-result-grid {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+.sc-radar-card {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+.sc-score-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.sc-score-big {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.sc-score-unit {
+  font-size: 13px;
+  color: var(--text-light);
+}
+.sc-grade-badge {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 6px 0 8px;
+}
+.sc-radar-svg {
+  width: 100%;
+  max-width: 316px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.sc-diag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sc-diag-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left-width: 3.5px;
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.sc-diag-item.sc-tone-good { border-left-color: var(--primary); }
+.sc-diag-item.sc-tone-warn { border-left-color: var(--gold); }
+.sc-diag-item.sc-tone-danger {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+.sc-diag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.sc-diag-head span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--text-light);
+}
+.sc-diag-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* 高阶核心课动态 SVG 原理图 */
+.lesson-diagram-card {
+  margin: 18px 0 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 15px 16px 12px;
+}
+.lesson-diagram-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.lesson-diagram-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.lesson-diagram-hint {
+  display: none;
+  font-size: 11px;
+  color: var(--gold-text);
+}
+.lesson-diagram-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.lesson-svg-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.lesson-diagram-cap {
+  margin: 8px 0 0 !important;
+  font-size: 12.5px !important;
+  color: var(--text-light) !important;
+  line-height: 1.55;
+}
+
+/* 跨设备全站备份中心 */
+.backup-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.backup-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.backup-stat strong {
+  display: block;
+  font-size: 18px;
+  color: var(--primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.backup-stat span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.backup-import-label {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (max-width: 860px) {
   .bt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blowup-grid { grid-template-columns: 1fr; }
+  .daily-micro-grid { grid-template-columns: 1fr; }
+  .sc-input-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-result-grid { grid-template-columns: 1fr; }
+  .backup-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #study-mount :is(button, input, textarea, select, a) {
     scroll-margin: 84px 0 88px;
   }
+}
+@media (max-width: 640px) {
+  .daily-streak-card { padding: 13px 12px; }
+  .daily-stat-num { font-size: 19px; }
+  .daily-dot { width: 26px; height: 26px; font-size: 12px; }
+  .sc-input-grid { gap: 8px; }
+  .sc-field { padding: 8px 9px; }
+  .sc-field-lbl { font-size: 11.5px; }
+  .backup-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .backup-actions { flex-direction: column; }
+  .backup-actions .btn { width: 100%; justify-content: center; }
+  .lesson-diagram-card { padding: 12px 10px 10px; }
+  .lesson-diagram-hint { display: inline-block; }
+  .lesson-svg-diagram { min-width: 520px; }
 }
 @media (max-width: 640px) {
   .study-doors { margin: 0 0 26px; }
