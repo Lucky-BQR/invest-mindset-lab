@@ -14,7 +14,8 @@ const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_VOL18 || []),
   ...(window.EXTRA_COURSES_VOL19_20 || []),
   ...(window.EXTRA_COURSES_VOL21_24 || []),
-  ...(window.EXTRA_COURSES_VOL25_28 || [])
+  ...(window.EXTRA_COURSES_VOL25_28 || []),
+  ...(window.EXTRA_COURSES_VOL29_32 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -48,7 +49,11 @@ const VOLUMES_META = [
   { vol: 25, tag: 'VOL. 25 · 实战特辑Ⅸ', roman: 'XXV', featured: true, shortTitle: '经典暴雷法医解剖', title: '第二十五卷 · 实战特辑Ⅸ：A/港/美股经典暴雷解剖室（139–141 课）', sub: '康美 300 亿消失与康得新 122 亿归零、乐视/天神商誉与预付黑洞、瑞幸 22 亿流水/安然表外 SPE 与浑水草根调研手册。' },
   { vol: 26, tag: 'VOL. 26 · 实战特辑Ⅹ', roman: 'XXVI', featured: true, shortTitle: '多行业财报排雷术', title: '第二十六卷 · 实战特辑Ⅹ：多行业财报排雷深度实案（142–144 课）', sub: '银行 1.67% 临界不良与保险 ±50bp 利差损、房企三道红线与明股实债、科技研发资本化与半导体库存、PPP 垫资与生物资产黑箱。' },
   { vol: 27, tag: 'VOL. 27 · 实战特辑Ⅺ', roman: 'XXVII', featured: true, shortTitle: '仓位再平衡与回测', title: '第二十七卷 · 实战特辑Ⅺ：仓位管理、动态再平衡与回测科学（145–147 课）', sub: '凯利公式与半凯利方差砍 75% 生存法则、50/50 股债再平衡红利与第 5 年定投钝化、过拟合/幸存者偏差与夏普 >2.5 未来函数排雷。' },
-  { vol: 28, tag: 'VOL. 28 · 实战特辑Ⅻ', roman: 'XXVIII', featured: true, shortTitle: '极端危机与 150 课终章', title: '第二十八卷 · 实战特辑Ⅻ：极端危机求生与穿越牛熊实录（148–150 课 · 150 课终章）', sub: 'LTCM/2015 配资爆仓超 80%/2020 黄金同跌流动性踩踏、2000/2007/2015/2021 泡沫六大定量前兆与 150 课反脆弱财富机器终极圆桌。' }
+  { vol: 28, tag: 'VOL. 28 · 实战特辑Ⅻ', roman: 'XXVIII', featured: true, shortTitle: '极端危机与 150 课终章', title: '第二十八卷 · 实战特辑Ⅻ：极端危机求生与穿越牛熊实录（148–150 课 · 150 课终章）', sub: 'LTCM/2015 配资爆仓超 80%/2020 黄金同跌流动性踩踏、2000/2007/2015/2021 泡沫六大定量前兆与 150 课反脆弱财富机器终极圆桌。' },
+  { vol: 29, tag: 'VOL. 29 · 实战特辑ⅩⅢ', roman: 'XXIX', featured: true, shortTitle: 'ETF 红利与 QDII 溢价', title: '第二十九卷 · 实战特辑ⅩⅢ：ETF 微观构造、红利全景与 QDII 排雷（151–153 课）', sub: '红利指数全景横评与全收益 +4pct 真相、高股息陷阱三硬线、0.4% 费率十年差 9.1 万、QDII 限购与 42% 极端高溢价三档红线。' },
+  { vol: 30, tag: 'VOL. 30 · 实战特辑ⅩⅣ', roman: 'XXX', featured: true, shortTitle: 'REITs 与水电能源现金牛', title: '第三十卷 · 实战特辑ⅩⅣ：公募 REITs、能源现金牛与公用事业折旧红利（154–156 课）', sub: '特许经营权 REITs 到期归零“还本付息”与 IRR 标尺、中国神华 630–730 元长协与中国海油 CapEx 收敛、长江电力 530 亿真金流与折旧红利。' },
+  { vol: 31, tag: 'VOL. 31 · 实战特辑ⅩⅤ', roman: 'XXXI', featured: true, shortTitle: '散户乙段永平巴菲特实录', title: '第三十一卷 · 实战特辑ⅩⅤ：散户乙、段永平与巴菲特重仓复盘（157–159 课）', sub: '散户乙“老母鸡下蛋”与老窖换神华实盘、段永平商业模式>文化>价格与八类不投、巴菲特日本五大商社 1.3 万亿固定日元债套利封神。' },
+  { vol: 32, tag: 'VOL. 32 · 实战特辑ⅩⅥ', roman: 'XXXII', featured: true, shortTitle: '永久组合出清与 SVB 危机', title: '第三十二卷 · 实战特辑ⅩⅥ：永久组合 52 年实证、产能出清与 SVB 挤兑（160–162 课）', sub: '哈利·布朗永久组合 25%×4 与 15%/35% 带及 A 股 ETF 实测、CapEx/营收 −1SD 供给侧出清拐点、硅谷银行 48 小时 420 亿挤兑期限错配铁律。' }
 ];
 
 const LESSONS = [

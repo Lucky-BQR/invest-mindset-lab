@@ -180,6 +180,102 @@
           <text x="340" y="128" text-anchor="middle" fill="var(--primary)" font-size="15" font-weight="700">反脆弱长期复利</text>
           <text x="340" y="148" text-anchor="middle" fill="var(--text-muted)" font-size="12">永远留在牌桌上 · 把时间变朋友</text>
         </svg>`
+    },
+    lesson153: {
+      title: '🚨 一图秒懂：QDII 高溢价回归如何让“指数涨 10% 反亏 8%”',
+      caption: '高溢价状态平均仅维持 1.7 天；严守 >0.5% 换场外、>3% 不买、>8% 绝对禁区三档红线！',
+      svg: `
+        <svg viewBox="0 0 680 215" class="lesson-svg-diagram" role="img" aria-label="QDII高溢价回归双杀图">
+          <rect x="26" y="42" width="182" height="92" rx="12" fill="rgba(224,93,93,0.18)" stroke="var(--danger)" stroke-width="2" />
+          <text x="117" y="72" text-anchor="middle" fill="var(--danger)" font-size="14" font-weight="700">高位追买（+20% 溢价）</text>
+          <text x="117" y="96" text-anchor="middle" fill="var(--text)" font-size="13">真实净值：1.00 元</text>
+          <text x="117" y="118" text-anchor="middle" fill="var(--danger)" font-size="13" font-weight="700">你付市价：1.20 元</text>
+
+          <rect x="248" y="42" width="184" height="92" rx="12" fill="rgba(224,178,118,0.16)" stroke="var(--gold)" stroke-width="2" />
+          <text x="340" y="72" text-anchor="middle" fill="var(--gold-text)" font-size="14" font-weight="700">方向看对了！涨 +10%</text>
+          <text x="340" y="96" text-anchor="middle" fill="var(--primary)" font-size="13">净值升至：1.10 元</text>
+          <text x="340" y="118" text-anchor="middle" fill="var(--text-muted)" font-size="12.5">但额度放开 · 溢价回归 2%</text>
+
+          <rect x="472" y="42" width="182" height="92" rx="12" fill="rgba(224,93,93,0.24)" stroke="var(--danger)" stroke-width="2" />
+          <text x="563" y="72" text-anchor="middle" fill="var(--danger)" font-size="14" font-weight="700">残酷结局：反亏 -6.5%</text>
+          <text x="563" y="96" text-anchor="middle" fill="var(--text)" font-size="13">回归市价：1.12 元</text>
+          <text x="563" y="118" text-anchor="middle" fill="var(--danger)" font-size="13" font-weight="700">若 50% 溢价归零亏 -33%!</text>
+
+          <line x1="208" y1="88" x2="244" y2="88" stroke="var(--gold)" stroke-width="2.4" />
+          <line x1="432" y1="88" x2="468" y2="88" stroke="var(--danger)" stroke-width="2.4" />
+          <text x="340" y="178" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">铁律：&gt;0.5% 换场外按净值申购 ｜ &gt;3% 不买 ｜ &gt;8% 绝对不追反可同类高抛置换！</text>
+        </svg>`
+    },
+    lesson154: {
+      title: '🏗️ 一图秒懂：特许经营权 REITs “还本付息” vs 永续国债/产权资产',
+      caption: '同样 100 元买入、10 年每年收 10 元：国债到期还本真实赚 10%/年，而到期归零的 REITs 真实 IRR 为 0%！',
+      svg: `
+        <svg viewBox="0 0 680 218" class="lesson-svg-diagram" role="img" aria-label="特许经营权REITs还本付息对比图">
+          <text x="340" y="28" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">100 元本金 · 10 年每年派息 10 元（表面均为“10% 分派率”）</text>
+
+          <rect x="28" y="48" width="292" height="114" rx="12" fill="rgba(82,183,136,0.16)" stroke="var(--primary)" stroke-width="2" />
+          <text x="174" y="76" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700">🟢 债券 / 永续产权资产</text>
+          <text x="174" y="102" text-anchor="middle" fill="var(--text)" font-size="13">10 年累计分红：100 元</text>
+          <text x="174" y="124" text-anchor="middle" fill="var(--text)" font-size="13">第 10 年末残值：100 元（还本/物业仍在）</text>
+          <text x="174" y="148" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">真实年化 IRR = +10.0%</text>
+
+          <rect x="360" y="48" width="292" height="114" rx="12" fill="rgba(224,93,93,0.16)" stroke="var(--danger)" stroke-width="2" />
+          <text x="506" y="76" text-anchor="middle" fill="var(--danger)" font-size="14" font-weight="700">🔴 特许经营权 REITs（剩余 10 年）</text>
+          <text x="506" y="102" text-anchor="middle" fill="var(--text)" font-size="13">10 年累计分红：100 元（含本金返还）</text>
+          <text x="506" y="124" text-anchor="middle" fill="var(--danger)" font-size="13">第 10 年末残值：0 元（收费权到期归零！）</text>
+          <text x="506" y="148" text-anchor="middle" fill="var(--danger)" font-size="13.5" font-weight="700">真实年化 IRR = 0.0%！</text>
+
+          <text x="340" y="194" text-anchor="middle" fill="var(--gold-text)" font-size="12.5" font-weight="600">估值结论：买高速/环保/新能源等特许经营权 REITs，永远按剩余期限与到期归零算 IRR！</text>
+        </svg>`
+    },
+    lesson159: {
+      title: '🇯🇵 一图秒懂：巴菲特日本五大商社“借 1.35 亿收 8.12 亿”无汇率风险套利闭环',
+      caption: '资产端收日元高股息，负债端发 1.3 万亿固定低息日元债——既锁定汇率又每年净白赚 6.77 亿美元利差！',
+      svg: `
+        <svg viewBox="0 0 680 220" class="lesson-svg-diagram" role="img" aria-label="巴菲特日本五大商社日元债套利闭环图">
+          <rect x="24" y="42" width="192" height="90" rx="12" fill="rgba(224,178,118,0.18)" stroke="var(--gold)" stroke-width="2" />
+          <text x="120" y="70" text-anchor="middle" fill="var(--gold-text)" font-size="13.5" font-weight="700">负债端 · 发固定日元债</text>
+          <text x="120" y="94" text-anchor="middle" fill="var(--text)" font-size="13">规模：1.3 万亿日元</text>
+          <text x="120" y="116" text-anchor="middle" fill="var(--danger)" font-size="13" font-weight="700">年债息成本：~1.35 亿美元</text>
+
+          <rect x="244" y="42" width="192" height="90" rx="12" fill="rgba(82,183,136,0.18)" stroke="var(--primary)" stroke-width="2" />
+          <text x="340" y="70" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">资产端 · 日本五大商社</text>
+          <text x="340" y="94" text-anchor="middle" fill="var(--text)" font-size="13">成本 138 亿 → 市值 235 亿</text>
+          <text x="340" y="116" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">年收股息：~8.12 亿美元</text>
+
+          <rect x="464" y="42" width="192" height="90" rx="12" fill="rgba(82,183,136,0.26)" stroke="var(--primary)" stroke-width="2.2" />
+          <text x="560" y="70" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">双重套利净果</text>
+          <text x="560" y="94" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">年净息差：+6.77 亿美元</text>
+          <text x="560" y="116" text-anchor="middle" fill="var(--gold-text)" font-size="12.5">外汇对冲反赚 23 亿税后收益</text>
+
+          <line x1="216" y1="87" x2="240" y2="87" stroke="var(--gold)" stroke-width="2.4" />
+          <line x1="436" y1="87" x2="460" y2="87" stroke="var(--primary)" stroke-width="2.4" />
+          <text x="340" y="176" text-anchor="middle" fill="var(--text-muted)" font-size="12.5">关键护栏：全发“固定利率”无浮动利率风险 + 仅分红 1/3、其余 2/3 利润留在商社继续滚雪球！</text>
+        </svg>`
+    },
+    lesson160: {
+      title: '🧭 一图秒懂：哈利·布朗《永久投资组合》25%×4 经济四季与 15%/35% 带',
+      caption: '不赌明年通胀还是衰退，每一季都有 25% 主力资产狂飙托底；1972–2023 年 52 年仅 7 年小亏！',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="永久投资组合25%四象限矩阵图">
+          <rect x="26" y="24" width="302" height="76" rx="12" fill="rgba(82,183,136,0.18)" stroke="var(--primary)" stroke-width="2" />
+          <text x="177" y="52" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700">☀️ 经济繁荣 → 25% 股票宽基</text>
+          <text x="177" y="78" text-anchor="middle" fill="var(--text)" font-size="11.8">1980–1999 名义年化 +17.9% · A股 510300/159338</text>
+
+          <rect x="352" y="24" width="302" height="76" rx="12" fill="rgba(224,178,118,0.18)" stroke="var(--gold)" stroke-width="2" />
+          <text x="503" y="52" text-anchor="middle" fill="var(--gold-text)" font-size="14" font-weight="700">🔥 高通胀滞胀 → 25% 黄金</text>
+          <text x="503" y="78" text-anchor="middle" fill="var(--text)" font-size="12.5">1972–1979 黄金年化 +34.1% 救场 · A股 518880</text>
+
+          <rect x="26" y="114" width="302" height="76" rx="12" fill="rgba(120,165,230,0.16)" stroke="#68a0e6" stroke-width="2" />
+          <text x="177" y="142" text-anchor="middle" fill="#7cb3f5" font-size="14" font-weight="700">❄️ 经济通缩 → 25% 长期国债</text>
+          <text x="177" y="168" text-anchor="middle" fill="var(--text)" font-size="12.5">2000–2009 稳拿 +7.7% · A股 511260/511090</text>
+
+          <rect x="352" y="114" width="302" height="76" rx="12" fill="rgba(160,165,162,0.14)" stroke="var(--border-strong)" stroke-width="2" />
+          <text x="503" y="142" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">🌧️ 流动性衰退 → 25% 现金短债</text>
+          <text x="503" y="168" text-anchor="middle" fill="var(--text)" font-size="12.5">抗 12–24 月衰退之锚 · A股 511360/货币基金</text>
+
+          <text x="340" y="213" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700">铁纪律：每年查一次，任一资产跌破 15% 或涨破 35% 即全部重置回 25%×4！</text>
+        </svg>`
     }
   };
 
@@ -257,7 +353,7 @@
           <div class="backup-stat"><strong>${st.wikiDone}</strong><span>已读词条</span></div>
           <div class="backup-stat"><strong>${st.noteChars}</strong><span>笔记字数</span></div>
           <div class="backup-stat"><strong>${st.dailyDays}</strong><span>微练天数</span></div>
-          <div class="backup-stat"><strong>${st.blowups} / 12</strong><span>暴雷雷达</span></div>
+          <div class="backup-stat"><strong>${st.blowups} / 16</strong><span>暴雷雷达</span></div>
           <div class="backup-stat"><strong>${st.mistakes}</strong><span>待攻克错题</span></div>
         </div>
         <div class="backup-actions">

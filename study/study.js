@@ -276,7 +276,7 @@ function createStudy() {
         ${wrap(primary('lesson/lesson' + nextNum, doneCnt === tr.lessons.length ? `回顾本阶段 · 第${nextLesson.num}课 →` : `继续本阶段下一课 · 第${nextLesson.num}课 →`))}
       </div>`;
     }).join('');
-    return header('roadmap', '四阶段纯投资进阶路线图', `面对 ${LESSONS.length} 堂大课、${cases.length} 组实战案例、${Object.keys(readings).length} 组对读、8 大量化工具、12 宗暴雷档案与 5 大牛熊回测沙盘不知从哪下手？按四阶段稳步通关。`, `${LESSONS.length} 课体系化通关导航 · 实时同步打卡进度`) + cardsHtml;
+    return header('roadmap', '四阶段纯投资进阶路线图', `面对 ${LESSONS.length} 堂大课、${cases.length} 组实战案例、${Object.keys(readings).length} 组对读、8 大量化工具、${sandbox ? sandbox.blowupCount : 16} 宗暴雷档案与 5 大牛熊回测沙盘不知从哪下手？按四阶段稳步通关。`, `${LESSONS.length} 课体系化通关导航 · 实时同步打卡进度`) + cardsHtml;
   }
   function toolsWorkbench() {
     return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉七维排雷、可转债/久期冲击、跨境 SBC 净回购税后股息与凯利半凯利仓位上限做成交互模型——先算清安全边界，再做决策。', '8 大纯投资量化工具 · 实时交互推演') +
