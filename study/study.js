@@ -26,7 +26,7 @@ function createStudy() {
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {daily:'⚡ 每日5分钟', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 8 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const tabs = {daily:'⚡ 每日5分钟', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -249,9 +249,9 @@ function createStudy() {
       lessons:[55,56,106,107,108,116,119,120], cases:['active_vs_lazy','pe_percentile','index_disguise','cb_redemption'], tool:'plan', toolLabel:'💼 资产配置抗跌情景推演'
     },
     {
-      id:'mastery', icon:'⚔️', tag:'STAGE 04 · 危机手术、宏观周期与 180 课终章', title:'买方全栈尽调、危机处置与穿越牛熊总控',
-      desc:'站上买方纯投资宗师终局：经典暴雷排雷、30 分钟年报 SOP、突发跌停五问手术、凯利半凯利回测、社融与 42.6 月库存周期及 180 课全栈闭环。',
-      lessons:[139,145,149,159,163,172,177,180], cases:['cash_pool_fraud','kelly_overbet','limit_down_sop','credit_kitchin'], tool:'backtest', toolLabel:'📈 启动模拟仓位回测沙盘'
+      id:'mastery', icon:'⚔️', tag:'STAGE 04 · 危机手术、高阶排雷与 200 课满级终章', title:'买方全栈尽调、会计排雷与穿越牛熊总控',
+      desc:'站上买方纯投资 40 卷 200 课殿堂满级终局：暴雷排雷、30 分钟年报 SOP、突发跌停五问手术、会计迁徙率与 EPV 半衰期、30 年费率红利税及 200 课全栈闭环。',
+      lessons:[139,145,159,163,172,181,194,200], cases:['cash_pool_fraud','limit_down_sop','ar_mig_trick','fund_ac_fee'], tool:'backtest', toolLabel:'📈 启动模拟仓位回测沙盘'
     }
   ];
   function roadmapView() {
@@ -276,10 +276,10 @@ function createStudy() {
         ${wrap(primary('lesson/lesson' + nextNum, doneCnt === tr.lessons.length ? `回顾本阶段 · 第${nextLesson.num}课 →` : `继续本阶段下一课 · 第${nextLesson.num}课 →`))}
       </div>`;
     }).join('');
-    return header('roadmap', '四阶段纯投资进阶路线图', `面对 ${LESSONS.length} 堂大课、${cases.length} 组实战案例、${Object.keys(readings).length} 组对读、8 大量化工具、${sandbox ? sandbox.blowupCount : 16} 宗暴雷档案与 5 大牛熊回测沙盘不知从哪下手？按四阶段稳步通关。`, `${LESSONS.length} 课体系化通关导航 · 实时同步打卡进度`) + cardsHtml;
+    return header('roadmap', '四阶段纯投资进阶路线图', `面对 ${LESSONS.length} 堂大课、${cases.length} 组实战案例、${Object.keys(readings).length} 组对读、11 大量化工具、${sandbox ? sandbox.blowupCount : 16} 宗暴雷档案与 5 大牛熊回测沙盘不知从哪下手？按四阶段稳步通关。`, `${LESSONS.length} 课体系化通关导航 · 实时同步打卡进度`) + cardsHtml;
   }
   function toolsWorkbench() {
-    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉七维排雷、可转债/久期冲击、跨境 SBC 净回购税后股息与凯利半凯利仓位上限做成交互模型——先算清安全边界，再做决策。', '8 大纯投资量化工具 · 实时交互推演') +
+    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉排雷、可转债/久期、跨境 SBC 净回购、凯利半凯利、基金 A/C 30 年费率黑洞、坏账/EPV 护城河半衰期与网格/50ETF 备兑沙盘做成 11 大交互神器——先算清再动手！', '11 大纯投资量化工具 · 实时交互推演与动态图表') +
       section('01 · 三年自由现金流估值锚', '三大前提 + 50% 安全垫买点 + 50 倍上限卖点',
         labs.render('tang3yr') +
         wrap(lessonButton(103) + caseButton(getCase('cash_debt')) + button('checklist', '📋 打开买入检查清单 →'))) +
@@ -303,7 +303,16 @@ function createStudy() {
         wrap(lessonButton(127) + lessonButton(128) + caseButton(getCase('hk_scam_tax')))) +
       section('08 · 凯利公式、半凯利单票上限 & 连亏残余本金测算器', '用半凯利把净值方差狂砍 75%，提前测算连错 5–8 次的账户生存底线',
         labs.render('kelly') +
-        wrap(lessonButton(145) + lessonButton(148) + caseButton(getCase('kelly_overbet')) + button('backtest', '📈 进入模拟仓位回测沙盘 →')));
+        wrap(lessonButton(145) + lessonButton(148) + caseButton(getCase('kelly_overbet')) + button('backtest', '📈 进入模拟仓位回测沙盘 →'))) +
+      section('09 · 基金 A/C 份额临界 & 30 年费率黑洞 + A 股红利税测算器', '算清 174 万 vs 95 万费率黑洞、1 折 A/C 10 倍临界差与 20%/10%/0% 红利税三档',
+        labs.render('fundtax') +
+        wrap(lessonButton(194) + lessonButton(195) + caseButton(getCase('fund_ac_fee')))) +
+      section('10 · 财报“坏账/隐藏利润”侦探 & EPV 护城河半衰期模拟器', '一键还原迁徙率少提坏账、倒推茅台母子隐藏营收，并模拟 ROIC 半衰期衰减曲线与 EPV 地板价',
+        labs.render('epvmoat') +
+        wrap(lessonButton(181) + lessonButton(182) + lessonButton(188) + lessonButton(189) + caseButton(getCase('epv_half_life')))) +
+      section('11 · 网格破网压力测试 & 50ETF 备兑开仓（Covered Call）收益沙盘', '测出单边暴跌何时打光子弹破网，并实时绘制 50ETF 备兑开仓 vs 纯持股到期盈亏曲线',
+        labs.render('gridcc') +
+        wrap(lessonButton(192) + lessonButton(193) + caseButton(getCase('grid_dot_myth'))));
   }
   function checklistView() {
     const cl = data.checklist || (data.checklist = {target:'',checks:{}});

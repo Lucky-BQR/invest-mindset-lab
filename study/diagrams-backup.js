@@ -406,6 +406,115 @@
 
           <text x="340" y="216" text-anchor="middle" fill="var(--text-muted)" font-size="12">顺时针流转 ①→②→③→④ · 注意 2021 后受 PPI 价格与政策影响周期钝化，须叠合 M1–M2 与 OWC 互验！</text>
         </svg>`
+    },
+    lesson182: {
+      title: '🕵️ 一图秒懂：资产负债表“三道跨期利润暗门”全景图',
+      caption: '同样是调节利润：前两道向上注水藏雷，第三道则是顶级消费白马合法向下蓄水的业绩金库！',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="资产负债表三道跨期利润暗门全景图">
+          <rect x="20" y="24" width="200" height="156" rx="12" fill="rgba(224,93,93,0.16)" stroke="var(--danger)" stroke-width="2" />
+          <text x="120" y="50" text-anchor="middle" fill="var(--danger)" font-size="13.5" font-weight="700">🔴 暗门一 · 在建工程</text>
+          <text x="120" y="75" text-anchor="middle" fill="var(--text)" font-size="12">已投产却故意不转固</text>
+          <text x="120" y="96" text-anchor="middle" fill="var(--text)" font-size="12">躲折旧 + 利息资本化</text>
+          <text x="120" y="122" text-anchor="middle" fill="var(--danger)" font-size="12" font-weight="700">致命信号：投入连增</text>
+          <text x="120" y="142" text-anchor="middle" fill="var(--danger)" font-size="12" font-weight="700">工程进度却卡死停滞！</text>
+          <text x="120" y="166" text-anchor="middle" fill="var(--text-muted)" font-size="11">防关联工程款体外循环</text>
+
+          <rect x="240" y="24" width="200" height="156" rx="12" fill="rgba(224,178,118,0.16)" stroke="var(--gold)" stroke-width="2" />
+          <text x="340" y="50" text-anchor="middle" fill="var(--gold-text)" font-size="13.5" font-weight="700">🟡 暗门二 · 跌价转回</text>
+          <text x="340" y="75" text-anchor="middle" fill="var(--text)" font-size="12">商誉/固资减值永不可转回</text>
+          <text x="340" y="96" text-anchor="middle" fill="var(--gold-text)" font-size="12" font-weight="700">唯独存货跌价可合法转回!</text>
+          <text x="340" y="122" text-anchor="middle" fill="var(--text)" font-size="12">寒冬洗大澡 → 次年转回</text>
+          <text x="340" y="142" text-anchor="middle" fill="var(--text)" font-size="12">冲减减值损失瞬间暴利</text>
+          <text x="340" y="166" text-anchor="middle" fill="var(--text-muted)" font-size="11">标本：中铝 2015 转回 14 亿</text>
+
+          <rect x="460" y="24" width="200" height="156" rx="12" fill="rgba(82,183,136,0.18)" stroke="var(--primary)" stroke-width="2" />
+          <text x="560" y="50" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">🟢 暗门三 · 内部蓄水池</text>
+          <text x="560" y="75" text-anchor="middle" fill="var(--text)" font-size="12">母公司发货给销售子公司</text>
+          <text x="560" y="96" text-anchor="middle" fill="var(--text)" font-size="12">未对外售出则合并抵消</text>
+          <text x="560" y="122" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">2024 茅台未实现 186 亿</text>
+          <text x="560" y="142" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">反推 396 亿隐藏营收!</text>
+          <text x="560" y="166" text-anchor="middle" fill="var(--text-muted)" font-size="11">隐藏归母净利 196 亿 / 税 47 亿</text>
+
+          <text x="340" y="208" text-anchor="middle" fill="var(--text-muted)" font-size="12">买方铁律：读利润表永远对照资产负债表科目变动，识破注水雷、算清蓄水金库！</text>
+        </svg>`
+    },
+    lesson189: {
+      title: '⏳ 一图秒懂：护城河半衰期衰减曲线与 EPV 地板价护栏',
+      caption: '美的 10 年 ROIC 从 19.3% 缓降至 12.4%（T≈10 年、年衰减 7.2%）；提前焊死 ROIC 10% 警戒线与 EPV 地板价！',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="护城河半衰期衰减与EPV地板价示意图">
+          <line x1="56" y1="176" x2="390" y2="176" stroke="var(--border-strong)" stroke-width="1.5" />
+          <line x1="56" y1="26" x2="56" y2="176" stroke="var(--border-strong)" stroke-width="1.5" />
+
+          <line x1="56" y1="118" x2="390" y2="118" stroke="var(--danger)" stroke-dasharray="5 4" stroke-width="1.8" />
+          <text x="386" y="136" text-anchor="end" fill="var(--danger)" font-size="11.8" font-weight="700">ROIC 10% 减仓警戒线</text>
+
+          <path d="M56,46 Q180,68 370,104" fill="none" stroke="var(--primary)" stroke-width="3.2" />
+          <circle cx="56" cy="46" r="5" fill="var(--primary)" />
+          <text x="128" y="42" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">2016: 19.3% (2.4x WACC)</text>
+          <circle cx="370" cy="104" r="5" fill="var(--gold)" />
+          <text x="305" y="88" text-anchor="middle" fill="var(--gold-text)" font-size="12" font-weight="700">2025: 12.4% (1.45x)</text>
+
+          <text x="220" y="196" text-anchor="middle" fill="var(--text-muted)" font-size="11.8">半衰期 T ≈ 10 年 ｜ 年均衰减率 f = (72/T)% = 7.2%</text>
+
+          <rect x="414" y="26" width="246" height="174" rx="12" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.8" />
+          <text x="537" y="52" text-anchor="middle" fill="var(--gold-text)" font-size="13.5" font-weight="700">🏛️ 护城河定量五预警</text>
+          <text x="430" y="78" fill="var(--text)" font-size="11.8">1. ROIC 连续 3–5 年阶梯下行</text>
+          <text x="430" y="102" fill="var(--text)" font-size="11.8">2. 砍必要研发/加杠杆硬撑 ROE</text>
+          <text x="430" y="126" fill="var(--text)" font-size="11.8">3. 提价丢份额 · 靠打折保销量</text>
+          <text x="430" y="150" fill="var(--text)" font-size="11.8">4. 跨界高溢价并购拖垮 ROIC</text>
+          <text x="430" y="176" fill="var(--primary)" font-size="11.8" font-weight="700">底线：EPV 地板 &gt; 资产重置价值</text>
+        </svg>`
+    },
+    lesson193: {
+      title: '🕸️ 一图秒懂：网格“单边破网绞肉机”与做 T 期望值为负真相',
+      caption: '震荡箱体里每格小赚 3% 令人沉迷；一旦跌穿下沿打光子弹“破网”，就瞬间变成 100% 满仓硬扛腰斩！',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="网格交易震荡区与单边破网风险示意图">
+          <rect x="26" y="34" width="290" height="92" rx="10" fill="rgba(82,183,136,0.12)" stroke="var(--primary)" stroke-dasharray="5 3" stroke-width="1.6" />
+          <text x="171" y="56" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700">🟢 震荡箱体区（每格小赚 +3%）</text>
+          <polyline points="42,96 86,68 130,108 174,72 218,112 262,76 300,118" fill="none" stroke="var(--primary)" stroke-width="2.8" />
+
+          <rect x="332" y="114" width="322" height="86" rx="10" fill="rgba(224,93,93,0.16)" stroke="var(--danger)" stroke-width="2" />
+          <polyline points="300,118 360,136 430,152 510,174 610,192" fill="none" stroke="var(--danger)" stroke-width="3.2" />
+          <circle cx="360" cy="136" r="5.5" fill="var(--danger)" />
+          <text x="498" y="138" text-anchor="middle" fill="var(--danger)" font-size="13" font-weight="700">🔴 破网死区：子弹 100% 打光!</text>
+          <text x="498" y="160" text-anchor="middle" fill="var(--text)" font-size="12">越跌越满仓 · 随后全仓硬扛腰斩</text>
+          <text x="498" y="182" text-anchor="middle" fill="var(--gold-text)" font-size="11.5" font-weight="700">50/50 随机游走：含费数学期望 &lt; 0</text>
+
+          <rect x="332" y="34" width="322" height="68" rx="10" fill="rgba(224,178,118,0.14)" stroke="var(--gold)" stroke-width="1.6" />
+          <text x="493" y="58" text-anchor="middle" fill="var(--gold-text)" font-size="13" font-weight="700">⚠️ 向上突破：早早卖光筹码踏空十倍!</text>
+          <text x="493" y="82" text-anchor="middle" fill="var(--text)" font-size="11.8">做 T 同理：段永平自曝做波段亏 1.5–2 亿美元</text>
+
+          <text x="171" y="158" text-anchor="middle" fill="var(--text-muted)" font-size="11.8">唯一安全区：永不退市宽基 ETF</text>
+          <text x="171" y="178" text-anchor="middle" fill="var(--text-muted)" font-size="11.8">波动 &gt;20% · 成交 &gt;5亿 · 格利 &gt;5×费</text>
+        </svg>`
+    },
+    lesson194: {
+      title: '💸 一图秒懂：30 年基金费率复利黑洞（174 万 vs 129 万 vs 95 万）',
+      caption: '10 万元按年化 10% 复利 30 年：每年仅多扣 2% 费率，竟活生生吃掉近一半终值身家！',
+      svg: `
+        <svg viewBox="0 0 680 225" class="lesson-svg-diagram" role="img" aria-label="30年0%、1%、2%基金费率复利三线黑洞图">
+          <line x1="56" y1="176" x2="420" y2="176" stroke="var(--border-strong)" stroke-width="1.5" />
+          <line x1="56" y1="24" x2="56" y2="176" stroke="var(--border-strong)" stroke-width="1.5" />
+
+          <path d="M56,168 Q240,152 406,36" fill="none" stroke="var(--primary)" stroke-width="3.2" />
+          <text x="408" y="34" fill="var(--primary)" font-size="12.5" font-weight="700">0% 理想：174.5 万</text>
+
+          <path d="M56,168 Q240,156 406,74" fill="none" stroke="var(--gold)" stroke-width="2.8" />
+          <text x="408" y="76" fill="var(--gold-text)" font-size="12.5" font-weight="700">1% 年费：~129 万</text>
+
+          <path d="M56,168 Q240,160 406,106" fill="none" stroke="var(--danger)" stroke-width="3" />
+          <text x="408" y="110" fill="var(--danger)" font-size="12.5" font-weight="700">2% 高费：~95 万!</text>
+
+          <rect x="414" y="130" width="246" height="72" rx="10" fill="rgba(224,93,93,0.14)" stroke="var(--danger)" stroke-width="1.6" />
+          <text x="537" y="152" text-anchor="middle" fill="var(--danger)" font-size="12.5" font-weight="700">🚨 每年 2% 吞掉近半财富!</text>
+          <text x="537" y="173" text-anchor="middle" fill="var(--text)" font-size="11.5">三方 1 折买 A 类仅 137 天反超 C 类</text>
+          <text x="537" y="191" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">红利税：&lt;1月20% · 1月-1年10% · &gt;1年0%</text>
+
+          <text x="236" y="198" text-anchor="middle" fill="var(--text-muted)" font-size="11.8">起点 10 万（第 0 年） → 复利 30 年（第 30 年终值）</text>
+        </svg>`
     }
   };
 
@@ -476,7 +585,7 @@
         <div class="step-label">CROSS-DEVICE SYNC · 跨设备学习档案备份中心</div>
         <h2>💾 全站进度一键导出与跨设备恢复</h2>
         <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">
-          本网站所有数据 100% 存储在你自己的设备本地，无任何隐私上传。电脑与手机之间同步学习进度（含 180 课打卡、全部笔记、暴雷雷达、每日微练、错题本、个人投资宪法与单股体检数据），只需导出一个 <code>.json</code> 文件发给另一台设备导入即可无缝接续！
+          本网站所有数据 100% 存储在你自己的设备本地，无任何隐私上传。电脑与手机之间同步学习进度（含 200 课打卡、全部笔记、暴雷雷达、每日微练、错题本、个人投资宪法与单股体检数据），只需导出一个 <code>.json</code> 文件发给另一台设备导入即可无缝接续！
         </p>
         <div class="backup-stats-grid">
           <div class="backup-stat"><strong>${st.doneLessons}</strong><span>已修大课</span></div>
@@ -500,7 +609,7 @@
   window.exportFullBackupJson = function () {
     const payload = {
       app: 'zhixing-invest-mindset-lab',
-      version: '20.0',
+      version: '21.0',
       exportedAt: new Date().toISOString(),
       storage: {}
     };

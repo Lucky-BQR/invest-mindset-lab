@@ -1,14 +1,14 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['每日微练', '单股体检', '年报', '股权激励', 'SOTP', '跌停', '社融', '库存周期', 'OWC', '永久组合'];
+  const HOT_QUERIES = ['每日微练', '单股体检', 'A/C费率', '红利税', 'EPV', '半衰期', '迁徙率', '网格', '备兑开仓', '原奶周期'];
   const QUANT_TOOLS = [
     { id: 'daily', title: '⚡ 每日 5 分钟认知微练 & 智能错题本', sub: '今日一测 + 今日一雷 + 今日一辨 + 今日一词 · 连续打卡火苗与错题重做闭环', badge: '每日微练' },
     { id: 'stockcheck', title: '🏥 单股体检 · 一键全科财报体检台（五维 SVG 雷达）', sub: '单股体检录入 14 项年报数字，一键输出存贷双高/净现比/商誉/EV/三年估值/股东回报诊断书', badge: '全科体检' },
     { id: 'backtest', title: '📈 穿越牛熊模拟仓位回测沙盘（5 大极端历史剧本）', sub: '自由配比股/红利/债/现金与定投 · 机械再平衡 vs 人性追涨杀跌 SVG 净值对比曲线', badge: '回测沙盘' },
     { id: 'blowups', title: '💣 A/港/美股历史经典暴雷博物馆（16 宗法医解剖全案）', sub: '康美/康得新/瑞幸/安然/恒大/乐视/獐子岛/天神/永煤/汉能/辉山/LTCM/世通/蓝田/硅谷银行/碧桂园', badge: '暴雷库' },
-    { id: 'quiz', title: '🎯 纯投资实战模拟考场（44 题库 · 四维能力测评）', sub: '随机抽取 8 道硬核情景题 · 商业护城河 / 财报排雷 / 量化风控 / 周期执行雷达评分', badge: '模拟考场' },
+    { id: 'quiz', title: '🎯 纯投资实战模拟考场（52 题库 · 四维能力测评）', sub: '随机抽取 8 道硬核情景题 · 商业护城河 / 财报排雷 / 量化风控 / 周期执行雷达评分', badge: '模拟考场' },
     { id: 'charter', title: '📜 个人投资宪法生成器（可导出 .md）', sub: '定制能力圈白名单、八条不为清单、战略资产配比与 -15%/-25% 回撤熔断闸', badge: '投资宪法' },
-    { id: 'roadmap', title: '🧭 四阶段纯投资进阶路线图（180 课通关导航）', sub: '筑基 → 财报尽调排雷 → 指数固收与物种估值 → 危机手术、宏观周期与 180 课大圆满', badge: '路线图' },
+    { id: 'roadmap', title: '🧭 四阶段纯投资进阶路线图（200 课通关导航）', sub: '筑基 → 财报尽调与会计排雷 → 物种估值与低费配置 → 危机手术、周期标本与 200 课满级大圆满', badge: '路线图' },
     { id: 'checklist', title: '📋 买入前十条防错检查清单', sub: '能力圈、护城河、净现比、存贷双高、EV 真实要价与仓位上限十维拦截', badge: '买前清单' },
     { id: 'tools', title: '🎲 凯利公式、半凯利单票上限 & 连亏残余本金测算器', sub: '胜率×赔率期望优势 · 半凯利方差砍 75% · 连亏 5–10 次压力测试', badge: '仓位工具' },
     { id: 'tools', title: '📐 三年自由现金流估值与买/卖点推演器', sub: '老唐三年估值法 · 三大前提 · 50% 安全垫买点与 50x 动态卖点上限', badge: '量化工具' },
@@ -18,6 +18,9 @@
     { id: 'tools', title: '🛡️ 财报含金量与并购商誉七维排雷体检器', sub: '净现比、商誉/净资产、增值率 >300%/700% 与补偿覆盖率 <47%/30% 红旗', badge: '排雷工具' },
     { id: 'tools', title: '🎫 可转债双低 / 强赎杀伤 & 长债久期利率冲击测算器', sub: '转股溢价率、双低值、强赎溢价归零预警与修正久期利率回撤估算', badge: '固收工具' },
     { id: 'tools', title: '💰 跨境净回购（扣 SBC 稀释）& 港股通税后股息测算器', sub: '净回购率 (回购−SBC)/总股本 · 港股通 20% vs 红筹 28% 叠加红利税与汇率', badge: '跨境工具' },
+    { id: 'tools', title: '💸 基金 A/C 份额临界 & 30 年费率黑洞 + A 股红利税测算器', sub: '174万 vs 95万 30年费率对比 · 三方1折 A/C 临界天数 · 20%/10%/0% 红利税三档', badge: '省钱工具' },
+    { id: 'tools', title: '🕵️ 财报“坏账/隐藏利润”侦探 & EPV 护城河半衰期模拟器', sub: '迁徙率少提坏账还原 · 茅台母子隐藏业绩倒推 · 小商品城 EPV 地板与美的 ROIC 半衰期曲线', badge: '排雷估值' },
+    { id: 'tools', title: '🕸️ 网格破网压力测试 & 50ETF 备兑开仓（Covered Call）收益沙盘', sub: '测试单边跌幅何时打光子弹破网 · 50ETF 备兑收租 vs 纯持股动态折线图', badge: '交易沙盘' },
     { id: 'plan', title: '💼 资产配置抗跌压力情景推演器', sub: '股债现金配比 · 极端下跌与资金使用约束检验', badge: '配置推演' }
   ];
   let activeIndex = -1;
@@ -290,7 +293,7 @@
     if (!groups.length) {
       body.innerHTML = `
         <div class="gsearch-empty" style="text-align:center; padding: 34px 16px;">
-          <p style="color:var(--text-muted); margin-bottom:14px;">没有在 180 课、554 词条、16 宗暴雷、148 对读与 1,739 份材料中找到 “${escapeHtml(q)}”</p>
+          <p style="color:var(--text-muted); margin-bottom:14px;">没有在 200 课、574 词条、16 宗暴雷、154 对读与 1,739 份材料中找到 “${escapeHtml(q)}”</p>
           <div class="gsearch-chips" style="justify-content:center;">
             ${HOT_QUERIES.slice(0, 6).map(word => `<button type="button" class="kg-link-chip" onclick="fillGlobalSearch('${word}')">${word}</button>`).join('')}
           </div>

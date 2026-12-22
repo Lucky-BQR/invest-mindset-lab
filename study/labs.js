@@ -295,6 +295,200 @@ function studyLabs() {
           warning;
       },
       task:'输入你对某笔机会估算的胜率与赔率，对比全凯利 / 半凯利 / 1/4 凯利的仓位差异，并测试极端连亏 5–8 次后你的总账户还能活下来多少本金！'
+    },
+    fundtax: {
+      title:'💸 基金 A/C 份额临界 & 30 年费率黑洞 + A 股红利税测算器',
+      sliders:[
+        ['初始投资本金',1,200,1,10,' 万元'],
+        ['底层资产年化毛收益',4,16,0.5,10,'%'],
+        ['目标基金综合年费率',0.15,2.5,0.05,1.5,'%'],
+        ['A 类折后申购费（三方1折=0.15 / 银行=1.5）',0,1.5,0.05,0.15,'%'],
+        ['C 类年化销售服务费',0.1,0.8,0.05,0.4,'%'],
+        ['计划持有月数（0=不足7天惩罚）',0,60,1,12,' 个月']
+      ],
+      calc([cap,grossPct,annFee,buyA,svcC,holdM]) {
+        const w0 = cap * Math.pow(1 + grossPct / 100, 30);
+        const wLow = cap * Math.pow(1 + (grossPct - 0.15) / 100, 30);
+        const wCur = cap * Math.pow(1 + (grossPct - annFee) / 100, 30);
+        const wHigh = cap * Math.pow(1 + (grossPct - 2.0) / 100, 30);
+        const lostVsLow = wLow - wCur;
+        const critDays = Math.round((buyA / Math.max(0.05, svcC)) * 365);
+        const bankCritDays = Math.round((1.5 / Math.max(0.05, svcC)) * 365);
+        const holdDays = holdM === 0 ? 5 : holdM * 30;
+        const acRec = holdM === 0
+          ? '🚨 持有不足 7 天将触发 ≥1.5% 惩罚性赎回费，无论 A 类还是 C 类均严重亏损，严禁短炒！'
+          : holdDays >= critDays
+            ? `🟢 计划持有 ${holdM} 个月（约 ${holdDays} 天 ≥ 临界 ${critDays} 天）：果断选【A 类】更省钱！`
+            : `🟡 计划持有 ${holdM} 个月（约 ${holdDays} 天 < 临界 ${critDays} 天）：短期可暂选【C 类】，但务必满 7 天免赎回费！`;
+        const divTax = holdM < 1 ? '20%（持股 <1 个月全额征税，除息前抢分红必亏！）'
+          : holdM < 12 ? '10%（持股 1 个月–1 年减按 50% 征税）'
+          : '0% 暂免（持股满 1 年彻底免征红利个税！）';
+        const feeWarn = annFee >= 2.0 ? ' 🔴 综合年费 ≥2.0% 触发“费率吸血鬼”红灯！' : '';
+        return `【30 年复利费率黑洞】${cap} 万按 ${grossPct}% 复利 30 年：0 费率 ${w0.toFixed(1)} 万 ｜ 0.15% 超低费宽基 ${wLow.toFixed(1)} 万 ｜ 当前 ${annFee.toFixed(2)}% 费率仅剩 ${wCur.toFixed(1)} 万（比超低费少赚 ${lostVsLow.toFixed(1)} 万！）｜ 2.0% 高费基腰斩至 ${wHigh.toFixed(1)} 万。${feeWarn}\n` +
+          `【A vs C 份额临界】当前 ${buyA.toFixed(2)}% 申购费 vs ${svcC.toFixed(2)}%/年销售服务费 → 精确临界点：${critDays} 天（若按银行原价 1.5% 则高达 ${bankCritDays} 天，差 ${Math.max(1, Math.round(bankCritDays / Math.max(1, critDays)))} 倍！）。\n` +
+          `${acRec}\n` +
+          `【A 股红利税三档】持股 ${holdM} 个月对应税率：${divTax}`;
+      },
+      chart([cap,grossPct,annFee]) {
+        const vals = [
+          { lbl:'0% 理想基准', v: cap * Math.pow(1 + grossPct / 100, 30), col:'var(--text-muted)' },
+          { lbl:'0.15% 超低费宽基', v: cap * Math.pow(1 + (grossPct - 0.15) / 100, 30), col:'var(--primary)' },
+          { lbl:`当前 ${annFee.toFixed(2)}% 费率`, v: cap * Math.pow(1 + (grossPct - annFee) / 100, 30), col:'var(--gold)' },
+          { lbl:'2.00% 高费黑洞', v: cap * Math.pow(1 + (grossPct - 2.0) / 100, 30), col:'var(--danger)' }
+        ];
+        const maxV = Math.max(1, vals[0].v);
+        const rows = vals.map((it, idx) => {
+          const y = 34 + idx * 42;
+          const w = Math.max(24, Math.round((it.v / maxV) * 410));
+          return `<text x="150" y="${y + 18}" text-anchor="end" fill="var(--text)" font-size="12.5" font-weight="600">${it.lbl}</text>
+            <rect x="162" y="${y + 2}" width="${w}" height="24" rx="6" fill="${it.col}" fill-opacity="0.82" />
+            <text x="${170 + w}" y="${y + 19}" fill="${it.col}" font-size="12.5" font-weight="700">${it.v.toFixed(1)} 万</text>`;
+        }).join('');
+        return `<svg viewBox="0 0 680 205" class="lesson-svg-diagram" role="img" aria-label="30年基金费率复利对比柱图">
+          <text x="340" y="20" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700">30 年复利终值对比（初始 ${cap} 万 · 毛年化 ${grossPct}%）</text>
+          ${rows}
+        </svg>`;
+      },
+      task:'默认还原“10 万本金 10% 复利 30 年”及三方 1 折（0.15%）vs 银行原价（1.5%）的 10 倍临界差；拖动综合费率与持有月数，实时看清隐形费率黑洞与红利税三档！'
+    },
+    epvmoat: {
+      title:'🕵️ 财报“坏账/隐藏利润”侦探 & EPV 护城河半衰期模拟器',
+      sliders:[
+        ['1 年内应收账款规模（还原坏账美化）',10,400,5,85,' 亿元'],
+        ['公司实提比例（对照 5% 标杆）',0.5,6,0.5,0.5,'%'],
+        ['母子内部未实现利润（如茅台=186）',0,250,5,186,' 亿元'],
+        ['可持续税后营业利润（测 EPV）',5,150,1,42,' 亿元'],
+        ['资产重置价值 AV（如小商品城=189）',10,450,5,189,' 亿元'],
+        ['当前 ROIC（护城河半衰期 T=10年）',10,32,1,19,'%']
+      ],
+      calc([ar,arPct,innerProf,nopat,av,roic0]) {
+        const arGap = Math.max(0, (5 - arPct) / 100) * ar;
+        const profitInflate = arGap * 0.82; // 按 18% 税负还原
+        const hidRev = innerProf / 0.47;
+        const hidNet = hidRev * 0.495;
+        const dtAsset = innerProf * 0.25;
+        const wacc = 0.087;
+        const epv = nopat / wacc;
+        const franchise = epv - av;
+        const epvRatio = epv / Math.max(1, av);
+        const decay = 0.072; // T=10年 -> f = 7.2%
+        const roic5 = roic0 * Math.pow(1 - decay, 5);
+        const roic10 = roic0 * Math.pow(1 - decay, 10);
+        const yrsTo10 = roic0 <= 10 ? 0 : Math.log(10 / roic0) / Math.log(1 - decay);
+        const arMsg = arPct < 5
+          ? `⚠️ 比 5% 行业标杆少提坏账 ${arGap.toFixed(2)} 亿 → 按 18% 税率相当虚增净利约 +${profitInflate.toFixed(2)} 亿！`
+          : `✅ 坏账计提比例（${arPct}%）达到或严于 5% 标杆，无明显宽松注水。`;
+        const epvMsg = franchise > 0
+          ? `🟢 EPV 地板价 ${epv.toFixed(1)} 亿 = 重置价值 ${av} 亿的 ${epvRatio.toFixed(2)} 倍 → 隐含无形特许权净值 +${franchise.toFixed(1)} 亿！`
+          : `🔴 EPV (${epv.toFixed(1)} 亿) 低于重置价值 (${av} 亿)，说明缺乏护城河或产能过剩！`;
+        return `【① 应收迁徙率还原】${arMsg}\n` +
+          `【② 母子隐藏利润倒推】内部未实现毛利 ${innerProf} 亿 → 反推隐藏合并营收 ≈ ${hidRev.toFixed(0)} 亿、隐藏归母净利 ≈ ${hidNet.toFixed(0)} 亿、递延税资产 ≈ ${dtAsset.toFixed(0)} 亿。\n` +
+          `【③ EPV 地板价与护城河半衰期】${epvMsg}\n` +
+          `按半衰期 T=10 年（年衰减 7.2%）：当前 ROIC ${roic0}% → 5 年后 ${roic5.toFixed(1)}% → 10 年后 ${roic10.toFixed(1)}%（预计约 ${yrsTo10.toFixed(1)} 年触及 10% 减仓警戒线）。`;
+      },
+      chart([,,,nopat,av,roic0]) {
+        const epv = nopat / 0.087;
+        const decay = 0.072;
+        const pts = [];
+        for (let y = 0; y <= 10; y++) {
+          const r = roic0 * Math.pow(1 - decay, y);
+          const px = 52 + y * 31;
+          const py = 172 - Math.min(35, r) * 4.1;
+          pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+        }
+        const y10 = 172 - 10 * 4.1;
+        const maxBar = Math.max(epv, av, 1);
+        const hEpv = Math.max(14, Math.round((epv / maxBar) * 115));
+        const hAv = Math.max(14, Math.round((av / maxBar) * 115));
+        return `<svg viewBox="0 0 680 205" class="lesson-svg-diagram" role="img" aria-label="护城河半衰期ROIC曲线与EPV重置对照图">
+          <text x="206" y="20" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">ROIC 护城河半衰期衰减曲线（T=10年）</text>
+          <line x1="52" y1="172" x2="372" y2="172" stroke="var(--border-strong)" stroke-width="1.4" />
+          <line x1="52" y1="30" x2="52" y2="172" stroke="var(--border-strong)" stroke-width="1.4" />
+          <line x1="52" y1="${y10.toFixed(1)}" x2="372" y2="${y10.toFixed(1)}" stroke="var(--danger)" stroke-dasharray="5 4" stroke-width="1.6" />
+          <text x="368" y="${(y10 - 5).toFixed(1)}" text-anchor="end" fill="var(--danger)" font-size="11.2" font-weight="700">10% 减仓红线</text>
+          <polyline points="${pts.join(' ')}" fill="none" stroke="var(--primary)" stroke-width="3" />
+          <text x="52" y="190" text-anchor="middle" fill="var(--text-muted)" font-size="11">今年(${roic0}%)</text>
+          <text x="207" y="190" text-anchor="middle" fill="var(--text-muted)" font-size="11">第5年(${(roic0*Math.pow(1-decay,5)).toFixed(1)}%)</text>
+          <text x="362" y="190" text-anchor="middle" fill="var(--text-muted)" font-size="11">第10年(${(roic0*Math.pow(1-decay,10)).toFixed(1)}%)</text>
+
+          <line x1="406" y1="24" x2="406" y2="188" stroke="var(--border-strong)" stroke-dasharray="3 3" stroke-width="1.2" />
+          <text x="544" y="20" text-anchor="middle" fill="var(--gold-text)" font-size="13" font-weight="700">EPV 地板 vs 资产重置（亿）</text>
+          <rect x="448" y="${168 - hAv}" width="72" height="${hAv}" rx="6" fill="var(--gold)" fill-opacity="0.78" />
+          <text x="484" y="${162 - hAv}" text-anchor="middle" fill="var(--gold-text)" font-size="12" font-weight="700">${av} 亿</text>
+          <text x="484" y="186" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">资产重置 AV</text>
+
+          <rect x="556" y="${168 - hEpv}" width="72" height="${hEpv}" rx="6" fill="var(--primary)" fill-opacity="0.82" />
+          <text x="592" y="${162 - hEpv}" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${epv.toFixed(0)} 亿</text>
+          <text x="592" y="186" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">EPV 地板价</text>
+        </svg>`;
+      },
+      task:'默认集成四大真实样本参数：海康 85 亿应收 0.5% 计提还原、茅台 186 亿内部毛利反推、小商品城 483 亿 EPV 对照 189 亿重置、美的 19% ROIC 半衰期衰减曲线！'
+    },
+    gridcc: {
+      title:'🕸️ 网格破网压力测试 & 50ETF 备兑开仓（Covered Call）收益沙盘',
+      sliders:[
+        ['网格投入总资金',5,100,5,20,' 万元'],
+        ['单格下跌间距（硬门槛需 >5×费率）',1,10,0.5,3,'%'],
+        ['资金切分总格数 N',4,20,1,10,' 格'],
+        ['单边暴跌压力测试幅度',10,75,5,45,'%'],
+        ['50ETF 现货持仓成本（1万份）',2.0,3.5,0.02,2.52,' 元'],
+        ['卖出 1 月认购行权价（备兑收租）',2.1,3.6,0.05,2.50,' 元']
+      ],
+      calc([fund,stepPct,grids,dropPct,cost,strike]) {
+        const breakDrop = (1 - Math.pow(1 - stepPct / 100, grids)) * 100;
+        const isBroken = dropPct > breakDrop;
+        const filledGrids = isBroken ? grids : Math.min(grids, Math.floor(Math.log(1 - dropPct / 100) / Math.log(1 - stepPct / 100)));
+        const usedRatio = Math.round((filledGrids / grids) * 100);
+        // 近似持仓浮亏计算
+        let shares = 0;
+        const perGrid = fund / grids;
+        for (let g = 0; g < filledGrids; g++) {
+          shares += perGrid / Math.pow(1 - stepPct / 100, g);
+        }
+        const curPrice = 1 - dropPct / 100;
+        const cashLeft = fund - filledGrids * perGrid;
+        const curTotal = cashLeft + shares * curPrice;
+        const gridLoss = curTotal - fund;
+        const gridMsg = isBroken
+          ? `🚨【严重破网！】在暴跌 -${breakDrop.toFixed(1)}% 时 ${grids} 格资金已 100% 打光，剩余下跌被迫全仓硬扛！单边跌 -${dropPct}% 时浮亏 ${gridLoss.toFixed(2)} 万（-${(Math.abs(gridLoss)/fund*100).toFixed(1)}%）！`
+          : `🟡 触发 ${filledGrids}/${grids} 格（已用资金 ${usedRatio}%，暂未破网），当前账面浮亏 ${gridLoss.toFixed(2)} 万；提醒：随机游走下传统网格含费期望为负，严禁对衰退个股使用！`;
+        const prem = Number((cost * 0.0458).toFixed(4)); // 2.52 对应 0.1154（复现小周实算）
+        const breakeven = cost - prem;
+        const maxProfit = (strike - cost + prem) * 10000;
+        const testDown = Number((cost - 0.08).toFixed(2));
+        const pureDown = (testDown - cost) * 10000;
+        const ccDown = (Math.min(testDown, strike) - cost + prem) * 10000;
+        const safePut = cost * Math.pow(0.9, 3);
+        return `【网格压力测试】向下破网临界跌幅：-${breakDrop.toFixed(1)}% ｜ 单格利润 ${stepPct}% ${stepPct < 1.5 ? '⚠️ 网距过窄易被手续费侵蚀并快速破网！' : '✅ 满足 >5 倍双边费门槛'}\n` +
+          `${gridMsg}\n` +
+          `【50ETF 备兑开仓（10,000 份）】估算近月权利金 ≈ ${prem} 元/份（收租 +${(prem * 10000).toFixed(0)} 元）→ 盈亏平衡价降至 ${breakeven.toFixed(3)} 元，上涨封顶最大盈利：${maxProfit >= 0 ? '+' : ''}${maxProfit.toFixed(0)} 元。\n` +
+          `若震荡小跌至 ${testDown} 元：纯持股亏 ${pureDown.toFixed(0)} 元 vs 备兑开仓变 ${ccDown >= 0 ? '+' : ''}${ccDown.toFixed(0)} 元！（附：深度虚值卖沽防三跌停安全行权价 < ${safePut.toFixed(2)} 元）`;
+      },
+      chart([,,,,cost,strike]) {
+        const prem = cost * 0.0458;
+        const pMin = cost * 0.85;
+        const pMax = cost * 1.18;
+        const mapX = p => 58 + ((p - pMin) / (pMax - pMin)) * 580;
+        const maxYVal = Math.max(Math.abs((pMax - cost) * 10000), Math.abs((pMin - cost) * 10000), 1000);
+        const mapY = pnl => 112 - (pnl / maxYVal) * 76;
+        const purePts = [pMin, pMax].map(p => `${mapX(p).toFixed(1)},${mapY((p - cost) * 10000).toFixed(1)}`).join(' ');
+        const ccPts = [pMin, Math.min(strike, pMax), pMax].map(p => `${mapX(p).toFixed(1)},${mapY((Math.min(p, strike) - cost + prem) * 10000).toFixed(1)}`).join(' ');
+        const sx = mapX(Math.min(Math.max(strike, pMin), pMax));
+        const sy = mapY((strike - cost + prem) * 10000);
+        return `<svg viewBox="0 0 680 210" class="lesson-svg-diagram" role="img" aria-label="50ETF备兑开仓与纯持股到期盈亏曲线图">
+          <text x="340" y="20" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">50ETF 备兑开仓（绿实线）vs 纯持股（灰虚线）到期盈亏曲线</text>
+          <line x1="58" y1="112" x2="638" y2="112" stroke="var(--border-strong)" stroke-width="1.4" />
+          <line x1="58" y1="30" x2="58" y2="188" stroke="var(--border-strong)" stroke-width="1.4" />
+          <text x="52" y="116" text-anchor="end" fill="var(--text-muted)" font-size="11">0元</text>
+          <polyline points="${purePts}" fill="none" stroke="var(--text-muted)" stroke-dasharray="6 4" stroke-width="2.2" />
+          <polyline points="${ccPts}" fill="none" stroke="var(--primary)" stroke-width="3.2" />
+          <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5.5" fill="var(--gold)" />
+          <text x="${Math.min(545, Math.max(140, sx)).toFixed(1)}" y="${Math.max(42, sy - 10).toFixed(1)}" text-anchor="middle" fill="var(--gold-text)" font-size="11.8" font-weight="700">行权价 ${strike.toFixed(2)} 封顶拐点 (+${((strike-cost+prem)*10000).toFixed(0)}元)</text>
+          <text x="155" y="196" text-anchor="middle" fill="var(--primary)" font-size="11.5">左段：震荡/小跌多赚权利金缓冲</text>
+          <text x="530" y="196" text-anchor="middle" fill="var(--danger)" font-size="11.5">右段：暴涨超行权价则收益封顶</text>
+        </svg>`;
+      },
+      task:'上半部输入网距与单边跌幅测试“何时会彻底打光子弹破网”；下半部默认复现小周 2.52 元买 50ETF 卖 2.50 认购案例，拖动行权价观察备兑折线与封顶拐点！'
     }
   };
   function describe(key, values) {
@@ -315,13 +509,19 @@ function studyLabs() {
           <input type="range" min="${min}" max="${max}" step="${step}" value="${values[i]}" aria-label="${label}">
         </label>`).join('')}</div>
       <div class="highlight-box study-text" aria-live="polite">${lab.calc(values)}</div>
+      ${typeof lab.chart === 'function' ? `<div class="lesson-diagram-scroll" data-lab-chart="${key}" style="margin-top:12px;">${lab.chart(values)}</div>` : ''}
     </div>`;
   }
   function update(input) {
     const box = input.closest('[data-lab]');
     input.closest('label').querySelector('.control-val span').textContent = input.value;
     const values = Array.from(box.querySelectorAll('input'), el => Number(el.value));
-    box.querySelector('.highlight-box').textContent = labs[box.dataset.lab].calc(values);
+    const lab = labs[box.dataset.lab];
+    box.querySelector('.highlight-box').textContent = lab.calc(values);
+    if (typeof lab.chart === 'function') {
+      const chartBox = box.querySelector('[data-lab-chart]');
+      if (chartBox) chartBox.innerHTML = lab.chart(values);
+    }
     return values;
   }
   return {render, update, describe};

@@ -17,7 +17,9 @@ const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_VOL25_28 || []),
   ...(window.EXTRA_COURSES_VOL29_32 || []),
   ...(window.EXTRA_COURSES_VOL33_34 || []),
-  ...(window.EXTRA_COURSES_VOL35_36 || [])
+  ...(window.EXTRA_COURSES_VOL35_36 || []),
+  ...(window.EXTRA_COURSES_VOL37_38 || []),
+  ...(window.EXTRA_COURSES_VOL39_40 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -59,7 +61,11 @@ const VOLUMES_META = [
   { vol: 33, tag: 'VOL. 33 · 实战特辑ⅩⅦ', roman: 'XXXIII', featured: true, shortTitle: '买方尽调与治理暗战', title: '第三十三卷 · 实战特辑ⅩⅦ：年报精读 SOP、股权激励与治理暗战（163–166 课）', sub: '30 分钟解剖 300 页年报与三分钟六步排雷、卖方研报去伪与未决诉讼鱼雷、真假股权激励与减持消化公式、央国企一利五率与关联交易。' },
   { vol: 34, tag: 'VOL. 34 · 实战特辑ⅩⅧ', roman: 'XXXIV', featured: true, shortTitle: '特殊商业物种与三地估值', title: '第三十四卷 · 实战特辑ⅩⅧ：特许过路费、SaaS 单位经济与三地估值（167–171 课）', sub: '收过路费超通胀提价杠杆与小商品城 EPV、顶奢/工业气体/重人力平台悖论、SaaS LTV/CAC 与 Rule of 40、SOTP 折价陷阱与 A/港/美定价差。' },
   { vol: 35, tag: 'VOL. 35 · 实战特辑ⅩⅨ', roman: 'XXXV', featured: true, shortTitle: '持仓危机与观察池手术', title: '第三十五卷 · 实战特辑ⅩⅨ：暴雷跌停 SOP、深套换股与翻倍止盈（172–175 课）', sub: '突发业绩雷跌停 30 分钟五问处置树、忘记成本重置视角与同底比价换股、事件期望公式 E 与高位利好出尽卖点、买方观察池与 1000 股跟踪法。' },
-  { vol: 36, tag: 'VOL. 36 · 实战特辑ⅩⅩ', roman: 'XXXVI', featured: true, shortTitle: '宏观周期与 180 课终章', title: '第三十六卷 · 实战特辑ⅩⅩ：社融库存周期、全 A 现金流拐点与宗师终章（176–180 课）', sub: '社融 M1–M2 与信贷脉冲、美林时钟失灵与 42.6 月基钦库存罗盘、2Y–10Y 倒挂与滞胀三杀、全 A 自由现金流与消费 OWC 拐点及 180 课宗师总纲。' }
+  { vol: 36, tag: 'VOL. 36 · 实战特辑ⅩⅩ', roman: 'XXXVI', featured: true, shortTitle: '宏观周期与 180 课终章', title: '第三十六卷 · 实战特辑ⅩⅩ：社融库存周期、全 A 现金流拐点与宗师终章（176–180 课）', sub: '社融 M1–M2 与信贷脉冲、美林时钟失灵与 42.6 月基钦库存罗盘、2Y–10Y 倒挂与滞胀三杀、全 A 自由现金流与消费 OWC 拐点及 180 课宗师总纲。' },
+  { vol: 37, tag: 'VOL. 37 · 实战特辑ⅩⅪ', roman: 'XXXVII', featured: true, shortTitle: '会计魔术与实盘错题录', title: '第三十七卷 · 实战特辑ⅩⅪ：高阶会计魔术、交叉排雷与大师实盘错题（181–185 课）', sub: '应收迁徙率与递延税脉冲、在建工程延迟转固与茅台隐藏利润反推、单商动销穿铺货假繁荣、老唐 5 大亏损错题与散户乙股息自由临界点。' },
+  { vol: 38, tag: 'VOL. 38 · 实战特辑ⅩⅫ', roman: 'XXXVIII', featured: true, shortTitle: '冷门原著与 EPV 半衰期', title: '第三十八卷 · 实战特辑ⅩⅫ：卡拉曼安全边际、EPV 地板与护城河半衰期（186–190 课）', sub: '卡拉曼 80/20 法则与困境债、帕伯莱白送厂房与 Net-Net 清算尺、小商品城 EPV 地板价、美的 ROIC 半衰期衰减模型与十倍股四象限。' },
+  { vol: 39, tag: 'VOL. 39 · 实战特辑ⅩⅩⅢ', roman: 'XXXIX', featured: true, shortTitle: '套利备兑与暗坑数学证伪', title: '第三十九卷 · 实战特辑ⅩⅩⅢ：事件套利、50ETF 备兑与做 T 费率黑洞（191–195 课）', sub: '巴菲特 25% 套利闸与转股期/合股挤出暗礁、IC/IM 贴水与 50ETF 备兑开仓、做 T/网格负期望证伪、30 年基金费率黑洞与红利税三档。' },
+  { vol: 40, tag: 'VOL. 40 · 实战特辑ⅩⅩⅣ', roman: 'XL', featured: true, shortTitle: '周期标本与 200 课终章', title: '第四十卷 · 实战特辑ⅩⅩⅣ：原奶出清标本、定价权迁徙与 200 课满级总纲（196–200 课）', sub: '2021–2026 原奶周期与曹名长复苏三指标、林奇六类股配比、A 股定价权四迁与 Brinson 实证、埃尔德左右页日志及 200 课殿堂满级大典。' }
 ];
 
 const LESSONS = [
