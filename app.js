@@ -9,7 +9,8 @@ const EXTRA_COURSES = [
   ...(window.EXTRA_COURSES_VOL7_9 || []),
   ...(window.EXTRA_COURSES_VOL10_12 || []),
   ...(window.EXTRA_COURSES_VOL13_14 || []),
-  ...(window.EXTRA_COURSES_VOL15_16 || [])
+  ...(window.EXTRA_COURSES_VOL15_16 || []),
+  ...(window.EXTRA_COURSES_VOL17 || [])
 ];
 
 const EXTRA_COURSE_MAP = {};
@@ -31,7 +32,8 @@ const VOLUMES_META = [
   { vol: 13, tag: 'VOL. 13', roman: 'XIII', shortTitle: '六大超级产业深度解剖', title: '第十三卷 · 产业解剖与未来十年超级赛道（79–84 课）', sub: '半导体硅周期、AI 四层价值分层、创新药与医疗耗材、互联网网络效应、新能源电力格局与银行保险浮存金。' },
   { vol: 14, tag: 'VOL. 14', roman: 'XIV', shortTitle: '地缘人口与大国兴衰', title: '第十四卷 · 地缘政治、人口结构与大国兴衰大周期（85–90 课）', sub: '人口结构慢变量、达利欧500年世界秩序、效率转安全地缘博弈、债务大周期化债、60年康波与全球化出海。' },
   { vol: 15, tag: 'VOL. 15', roman: 'XV', shortTitle: '博弈论与硬核决策科学', title: '第十五卷 · 博弈论、概率论与硬核决策科学（91–96 课）', sub: '贝叶斯动态概率、囚徒困境与纳什均衡、遍历性与时间复利、正凸性不对称赔率、凯恩斯选美与二阶效应。' },
-  { vol: 16, tag: 'VOL. 16', roman: 'XVI', shortTitle: '金融工具与高阶财富哲学', title: '第十六卷 · 金融工具进阶与高阶财富哲学（97–102 课）', sub: '债券久期与可转债、期权卖Put本质、REITs永续收息农场、百课四维总图、家族财富传承与无限游戏终章。' }
+  { vol: 16, tag: 'VOL. 16', roman: 'XVI', shortTitle: '金融工具与高阶财富哲学', title: '第十六卷 · 金融工具进阶与高阶财富哲学（97–102 课）', sub: '债券久期与可转债、期权卖Put本质、REITs永续收息农场、百课四维总图、家族财富传承与无限游戏终章。' },
+  { vol: 17, tag: 'VOL. 17 · 实战特辑', roman: 'XVII', featured: true, shortTitle: '估值标度、排雷与阵型实录', title: '第十七卷 · 实战特辑：估值标度、排雷与阵型实录（103–110 课）', sub: '三年自由现金流估值与存贷双高排雷、股息十年回本、真实要价 EV 与万科平安双复盘、波动率回撤标度律、基金四层框架与估值分位陷阱、博格三基金与 AI 算账期、负资产非线性阈值与巴菲特谢幕书。' }
 ];
 
 const LESSONS = [
@@ -249,7 +251,7 @@ function renderBookshelf() {
     const doneCnt = volLessons.filter(l => Boolean(appState.completed[l.id])).length;
     const pct = volLessons.length ? Math.round((doneCnt / volLessons.length) * 100) : 0;
     return `
-      <article class="volume-card" onclick="openVolumePage(${vm.vol})">
+      <article class="volume-card ${vm.featured ? 'volume-card-featured' : ''}" onclick="openVolumePage(${vm.vol})">
         <span class="volume-roman" aria-hidden="true">${vm.roman}</span>
         <div>
           <div class="volume-card-top">
@@ -307,7 +309,7 @@ function openVolumePage(volNum) {
   mount.innerHTML = `
     <div class="volume-page-head">
       <div class="volume-page-top">
-        <button class="back-link" style="margin-bottom:0;" onclick="switchView('home')">← 返回藏书楼六卷大厅</button>
+        <button class="back-link" style="margin-bottom:0;" onclick="switchView('home')">← 返回藏书楼大厅</button>
         <div class="volume-page-nav">
           ${prevVol ? `<button class="btn btn-secondary" style="padding:7px 14px; font-size:13px;" onclick="openVolumePage(${prevVol})">← 上一卷</button>` : ''}
           ${nextVol ? `<button class="btn btn-primary" style="padding:7px 14px; font-size:13px;" onclick="openVolumePage(${nextVol})">下一卷 →</button>` : ''}

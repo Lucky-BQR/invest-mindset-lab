@@ -2062,6 +2062,23 @@ input[type="range"] {
   border-color: #222925;
 }
 
+.volume-card.volume-card-featured {
+  grid-column: 1 / -1;
+  min-height: 156px;
+  border-color: var(--gold-border);
+  background: linear-gradient(125deg, var(--surface) 0%, var(--gold-soft) 100%);
+}
+
+[data-theme="dark"] .volume-card.volume-card-featured {
+  background: linear-gradient(125deg, #16140E 0%, #0D1411 55%, #0A0C0B 100%);
+  border-color: rgba(224, 178, 118, 0.36);
+}
+
+.volume-card.volume-card-featured p {
+  -webkit-line-clamp: 3;
+  max-width: 920px;
+}
+
 .volume-card::before {
   content: "";
   position: absolute;

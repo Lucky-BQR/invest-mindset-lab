@@ -12,7 +12,7 @@ function createStudy() {
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {cases:'投资实战', debates:'百组对读', world:'世界探索', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引'};
+  const tabs = {cases:'投资实战', debates:'百组对读', tools:'📐 量化工具台', world:'世界探索', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -205,6 +205,18 @@ function createStudy() {
       }
     }
     return header('debates', pair.title, '先听相近思路，再迎正面质询，把观点打磨成经得起反证的真判断。', isCore ? '核心经典 · 双向对读' : '专题研读 · 双向对读') + body;
+  }
+  function toolsWorkbench() {
+    return header('tools', '量化估值与风控工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本做成可拖动交互模型——先用数学算清安全边界，再做决策。', '3 大硬核交互工具 · 随时实算') +
+      section('01 · 三年自由现金流估值锚', '用三大前提 + 半价安全垫测算买卖点',
+        labs.render('tang3yr') +
+        wrap(lessonButton(103) + caseButton(getCase('cash_debt')) + button('plan', '资产配置压力推演 →'))) +
+      section('02 · 波动率回撤标度律与仓位上限', '回撤约束本质上是波动率约束（挖坑 σ² vs 填坑 μ）',
+        labs.render('volmdd') +
+        wrap(lessonButton(106) + lessonButton(107) + caseButton(getCase('vol_mdd')))) +
+      section('03 · 真实要价（EV）与股息 10 年回本', '穿透净负债幻觉，算清长期股东真实回报',
+        labs.render('evdiv') +
+        wrap(lessonButton(104) + lessonButton(105) + caseButton(getCase('ev_debt'))));
   }
   function catalog(isWorld) {
     const items = isWorld ? trails : cases;
@@ -426,7 +438,13 @@ function createStudy() {
       queue:['排队','网红','茶饮','加盟','新消费','同店'],
       ai_capex:['算力','AI','硬件','资本开支','光模块','芯片'],
       fomo:['卖飞','踏空','追高','晒收益','牛顿','南海'],
-      cash_wait:['现金','空仓','满仓','等待','短债','击球区']
+      cash_wait:['现金','空仓','满仓','等待','短债','击球区'],
+      cash_debt:['存贷双高','货币资金','康得新','永煤','造假','利息收入'],
+      ev_debt:['净负债','企业价值','真实要价','EV','万科','平安','负债'],
+      pe_percentile:['估值分位','百分位','银行','PB','科创','温度计'],
+      vol_mdd:['波动率','标度律','夏普','最大回撤','杠杆','成熟'],
+      active_vs_lazy:['主动基金','躺平','博格','三基金','费率','捐赠基金'],
+      equity_threshold:['负资产','首付','房价','阈值','非线性','均值']
     };
     const input = document.getElementById('reason').value;
     const hits = local.lookup(input);
@@ -624,6 +642,7 @@ function createStudy() {
       case 'cases': case 'world': mount.innerHTML = catalog(type === 'world'); break;
       case 'debates': mount.innerHTML = debatesCatalog(); break;
       case 'debate': mount.innerHTML = debateDetail(id); break;
+      case 'tools': mount.innerHTML = toolsWorkbench(); break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -731,7 +750,8 @@ function createStudy() {
       if (el.id === 'reason') suggestCase();
       if (el.id === 'compare') suggestCase();
     } else if (el.closest('[data-lab]')) {
-      edit({values:labs.update(el)});
+      const vals = labs.update(el);
+      if (route !== 'tools') edit({values:vals});
     }
   });
   document.addEventListener('click',e => {
@@ -869,7 +889,7 @@ function createStudy() {
   }
   function getSearchPool() {
     return {
-      cases: cases.map(c => ({ id: c.id, title: c.title, group: c.group, text: c.lead + ' ' + c.ask })),
+      cases: cases.map(c => ({ id: c.id, title: c.title, group: c.group, text: `${c.lead} ${c.ask} ${c.evidence || ''}` })),
       trails: trails.map(w => ({ id: w.id, title: w.title, group: w.group, text: w.lead + ' ' + w.bridge })),
       debates: Object.entries(readings).map(([k, p]) => ({
         id: k,

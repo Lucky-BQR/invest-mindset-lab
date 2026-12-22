@@ -1,6 +1,12 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['安全边际', '复利', '茅台', '分红', 'AI', '银行', '拉康', '遍历性', '周期', '护城河'];
+  const HOT_QUERIES = ['安全边际', '存贷双高', '真实要价', '回撤标度', '估值分位', '分红', 'AI', '阳明心学', '拉康', '渐进超负荷'];
+  const QUANT_TOOLS = [
+    { id: 'tools', title: '📐 三年自由现金流估值与买/卖点推演器', sub: '老唐三年估值法 · 三大前提 · 50% 安全垫买点与 50x 动态卖点上限', badge: '量化工具' },
+    { id: 'tools', title: '📉 波动率 × 夏普 × 回撤标度律 & 仓位上限器', sub: '挖坑 σ² vs 填坑 μ · 2x/3x 杠杆回撤放大 · 单一品种最大安全仓位', badge: '量化工具' },
+    { id: 'tools', title: '🏢 真实要价（EV）排雷 & 股息 10 年回本推演器', sub: '市值 + 净负债真实要价 · 3 倍 PB / 25% ROE 十年分红回本进度', badge: '量化工具' },
+    { id: 'plan', title: '💼 资产配置抗跌压力情景推演器', sub: '股债现金配比 · 极端下跌与资金使用约束检验', badge: '配置推演' }
+  ];
   let activeIndex = -1;
   let flatResults = [];
 
@@ -54,12 +60,19 @@
     const q = rawQuery.trim().toLowerCase();
     const groups = [];
     if (!q) return groups;
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const matchText = hay => {
+      const low = String(hay || '').toLowerCase();
+      return tokens.every(tok => low.includes(tok));
+    };
 
-    // 1. 核心大课 (102)
+    // 1. 核心大课 (110)
     if (typeof LESSONS !== 'undefined') {
-      const lessonHits = LESSONS.filter(l =>
-        `${l.num} ${l.title} ${l.source} ${l.desc}`.toLowerCase().includes(q)
-      );
+      const lessonHits = LESSONS.filter(l => {
+        const extra = typeof EXTRA_COURSE_MAP !== 'undefined' ? EXTRA_COURSE_MAP[l.id] : null;
+        const extraHay = extra ? `${extra.step1?.title || ''} ${extra.step2?.title || ''} ${(extra.step2?.cards || []).map(c => c.title).join(' ')}` : '';
+        return matchText(`${l.num} ${l.title} ${l.source} ${l.desc} ${extraHay}`);
+      });
       if (lessonHits.length) {
         groups.push({
           title: '核心大课',
@@ -76,10 +89,10 @@
       }
     }
 
-    // 2. 全领域词条 (454)
+    // 2. 全领域词条 (478)
     if (typeof getAllWikiTerms === 'function') {
       const wikiHits = getAllWikiTerms().filter(t =>
-        `${t.name} ${t.group} ${t.domainName} ${t.source} ${t.summary}`.toLowerCase().includes(q)
+        matchText(`${t.name} ${t.group} ${t.domainName} ${t.source} ${t.summary} ${t.detail || ''}`)
       );
       if (wikiHits.length) {
         groups.push({
@@ -99,9 +112,20 @@
 
     const pool = window.Study?.getSearchPool?.();
     if (pool) {
-      // 3. 投资实战案例 (15)
+      // 2.5 量化工具台
+      const toolHits = QUANT_TOOLS.filter(t => matchText(`${t.title} ${t.sub}`));
+      if (toolHits.length) {
+        groups.push({
+          title: '量化交互工具台',
+          icon: '📐',
+          total: toolHits.length,
+          items: toolHits.map(t => ({ type: 'tool', id: t.id, title: t.title, sub: t.sub, badge: t.badge }))
+        });
+      }
+
+      // 3. 投资实战案例 (21)
       const caseHits = pool.cases.filter(c =>
-        `${c.title} ${c.group} ${c.text}`.toLowerCase().includes(q)
+        matchText(`${c.title} ${c.group} ${c.text}`)
       );
       if (caseHits.length) {
         groups.push({
@@ -118,9 +142,9 @@
         });
       }
 
-      // 4. 百组双向对读 (106)
+      // 4. 百组双向对读 (112)
       const debateHits = pool.debates.filter(d =>
-        `${d.title} ${d.text}`.toLowerCase().includes(q)
+        matchText(`${d.title} ${d.text}`)
       );
       if (debateHits.length) {
         groups.push({
@@ -137,9 +161,9 @@
         });
       }
 
-      // 5. 跨学科世界探索 (18)
+      // 5. 跨学科世界探索 (22)
       const trailHits = pool.trails.filter(w =>
-        `${w.title} ${w.group} ${w.text}`.toLowerCase().includes(q)
+        matchText(`${w.title} ${w.group} ${w.text}`)
       );
       if (trailHits.length) {
         groups.push({
@@ -158,7 +182,7 @@
 
       // 6. 研读资料索引 (1,739)
       const matHits = pool.materials.filter(m =>
-        `${m.title} ${m.shelf} ${m.text}`.toLowerCase().includes(q)
+        matchText(`${m.title} ${m.shelf} ${m.text}`)
       );
       if (matHits.length) {
         groups.push({
@@ -207,13 +231,13 @@
               <span>⚖️</span>
               <div><strong>百组双向对读大厅</strong><small>${stats.debates} 组正反思想交锋与盲盒</small></div>
             </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('tools')">
+              <span>📐</span>
+              <div><strong>量化估值与风控工具台</strong><small>三年估值 · 回撤标度 · EV与股息回本</small></div>
+            </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('cases')">
               <span>⚔️</span>
               <div><strong>投资实战情景演练</strong><small>${stats.cases} 组深度判断与反例推演</small></div>
-            </button>
-            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('plan')">
-              <span>💼</span>
-              <div><strong>资产配置压力推演</strong><small>股债现金抗跌情景模拟</small></div>
             </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); switchView('graph'); if(typeof wikiRandomTerm==='function') wikiRandomTerm();">
               <span>🎲</span>
@@ -301,6 +325,9 @@
         break;
       case 'material':
         window.Study?.openLibrarySearch(item.id);
+        break;
+      case 'tool':
+        window.Study?.open(item.id);
         break;
     }
   }
