@@ -76,7 +76,7 @@ function createStudy() {
     const link = (name,url) => `<a class="kg-link-chip" target="_blank" rel="noopener noreferrer" href="${h(url)}">${h(name)} ↗</a>`;
     const original = local.origin(r);
     return `<div class="study-hint">${h(local.sourceName(r))}</div>` +
-      sources.map(pub=>text('公开材料核对 · '+pub[2])).join('') +
+      sources.map(pub=>text((pub===local.publication(r) ? '公开材料核对 · ' : '延伸阅读 · ')+pub[2])).join('') +
       ((original || sources.length) ? wrap((original ? link('打开 ima 原库',original) : '') + sources.map(pub=>link(pub[0],pub[1])).join('')) : '');
   }
   function materialView(r) {
@@ -100,8 +100,8 @@ function createStudy() {
       (items.length>3 ? `<details><summary>再看 ${items.length-3} 条材料</summary>${items.slice(3).map(materialView).join('')}</details>` : ''),
       cases.filter(c => c.shelves.includes(i)).map(caseButton).join(''));
   };
-  const shelfNote = privateCopy ? '以下是根据目录或摘要整理的检索线索。请在 ima 中搜索短标题，核对原文日期、数据和上下文。练习中的推演由本站编写。' :
-    '材料按主题整理，部分题名经过改写。摘要中的数据、预测和交易观点未经逐项核实，仅供学习。练习中的推演由本站编写。';
+  const shelfNote = (privateCopy ? '部分题名经过改写，可在 ima 中用关键词查找。' : '材料按主题整理，部分题名经过改写。') +
+    '“原文片段”仅据可见段落整理。自动摘要中的数据与观点未经逐项核实。练习与反例由本站编写。';
   function header(sectionKey,title,lead,kicker) {
     return `<div class="lesson-header">
       ${button('back',stack.length ? '← 返回上一页' : '← 返回认知路线图','back-link')}
