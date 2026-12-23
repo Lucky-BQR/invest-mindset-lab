@@ -793,3 +793,117 @@
   .ind-grade-pill { font-size: 11.8px; padding: 4px 10px; }
   .dossier-stage { padding: 10px 11px; gap: 10px; }
 }
+
+/* ==================== v23.0 埃尔德左右页情绪决策日志 ==================== */
+.elder-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.elder-kpi {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.elder-kpi strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.elder-kpi span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+.elder-emo-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.elder-emo-row + .elder-emo-row { margin-top: 9px; }
+.elder-emo-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.elder-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.elder-select {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 14px;
+  outline: none;
+}
+.elder-emo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.elder-emo-btn {
+  text-align: center;
+  padding: 9px 6px !important;
+  font-size: 12.5px !important;
+}
+.elder-spread-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.elder-page {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+}
+.elder-right.sc-tone-good { border-left: 3.5px solid var(--primary); }
+.elder-right.sc-tone-warn { border-left: 3.5px solid var(--gold); }
+.elder-right.sc-tone-danger { border-left: 3.5px solid var(--danger); background: var(--danger-soft); }
+.elder-right-empty { border-style: dashed; }
+.elder-meta-tags, .elder-grade-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.elder-chk-tag, .elder-outcome-tag {
+  font-size: 12px;
+  color: var(--text-light);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+@media (max-width: 860px) {
+  .elder-form-grid { grid-template-columns: 1fr; }
+  .elder-emo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .elder-spread-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .elder-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .elder-kpi strong { font-size: 20px; }
+  .elder-spread-card { padding: 10px; gap: 10px; }
+  .elder-page { padding: 11px; }
+}

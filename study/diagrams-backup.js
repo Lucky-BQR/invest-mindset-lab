@@ -545,7 +545,8 @@
     'zhixing_invest_daily_v1',
     'zhixing_invest_mistakes_v1',
     'zhixing_invest_stockcheck_v1',
-    'zhixing_invest_blindbox_v1'
+    'zhixing_invest_blindbox_v1',
+    'zhixing_invest_elderlog_v1'
   ];
 
   function safeParse(k, fallback) {
@@ -604,13 +605,22 @@
           </label>
           <button type="button" class="btn btn-gold" onclick="exportAllNotes()">📝 导出全部笔记 (.md)</button>
         </div>
+        <div class="highlight-box" style="margin-top:14px; margin-bottom:0;">
+          <strong>📱 安装到手机桌面（PWA 纯黑独立 App · 断网离线可读）：</strong>
+          <p class="study-text" style="margin:6px 0 0;">• <strong>iPhone（Safari）</strong>：点底部「分享 ⬆️」→「添加到主屏幕」，即可变身全屏纯黑 App <strong>「知行认知」</strong>，地铁/飞机断网也能秒开 200 课与全部工具！<br/>• <strong>安卓（Chrome / Edge）</strong>：点右上角菜单「安装应用 / 添加到主屏幕」即可一键安装。</p>
+          <div id="pwaInstallMount" style="margin-top:8px;"></div>
+        </div>
       </div>`;
+    if (window.__pwaDeferredPrompt) {
+      const m = document.getElementById('pwaInstallMount');
+      if (m) m.innerHTML = `<button type="button" class="btn btn-primary" onclick="triggerPwaInstall()">📲 一键安装「知行认知」到桌面</button>`;
+    }
   };
 
   window.exportFullBackupJson = function () {
     const payload = {
       app: 'zhixing-invest-mindset-lab',
-      version: '22.0',
+      version: '23.0',
       exportedAt: new Date().toISOString(),
       storage: {}
     };

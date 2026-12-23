@@ -33,10 +33,11 @@ function createStudy() {
       }
     }
   }) : null;
+  const elderLog = typeof createElderLog === 'function' ? createElderLog() : null;
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {daily:'⚡ 每日5分钟', blindbox:'⏳ 去名盲盒', industries:'🧭 行业图鉴', roundtable:'🪑 宗师圆桌', dossiers:'🧬 十年病例', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const tabs = {daily:'⚡ 每日5分钟', blindbox:'⏳ 去名盲盒', industries:'🧭 行业图鉴', roundtable:'🪑 宗师圆桌', dossiers:'🧬 十年病例', elderlog:'📓 情绪日志', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -818,6 +819,7 @@ function createStudy() {
       case 'blindbox': mount.innerHTML = playbook ? playbook.renderBlindbox(header, section, wrap, button, primary) : ''; break;
       case 'roundtable': mount.innerHTML = mastersDossiers ? mastersDossiers.renderRoundtable(header, section, wrap, button) : ''; break;
       case 'dossiers': mount.innerHTML = mastersDossiers ? mastersDossiers.renderDossiers(header, section, wrap, button, primary) : ''; break;
+      case 'elderlog': mount.innerHTML = elderLog ? elderLog.renderElderLog(header, section, wrap, button, primary) : ''; break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -922,6 +924,7 @@ function createStudy() {
     if (sandbox?.handleInput(el)) return;
     if (companion?.handleInput(el)) return;
     if (playbook?.handleInput(el, render)) return;
+    if (elderLog?.handleInput(el)) return;
     if (el.id === 'study-subject') {
       showReading(record(route.split('/')[1]),{key:el.value,first:null},'study-dialogue');
     } else if (el.id === 'study-search') {
@@ -975,6 +978,7 @@ function createStudy() {
     if (companion?.handleClick(action, id, sub, render)) return;
     if (playbook?.handleClick(action, id, sub, render)) return;
     if (mastersDossiers?.handleClick(action, id, sub, render)) return;
+    if (elderLog?.handleClick(action, id, sub, render)) return;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {
       case 'dgroup':

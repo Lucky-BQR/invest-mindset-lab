@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050706" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="知行认知" />
   <title>知行认知</title>
+  <link rel="manifest" href="manifest.json?v=23.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css?v=18.0" />
-  <link rel="stylesheet" href="study/study.css?v=22.0" />
+  <link rel="stylesheet" href="study/study.css?v=23.0" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -20,7 +27,7 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">200 课 · 40 卷 · 11 工具 · v22.0</span>
+          <span class="brand-sub">200 课 · 40 卷 · PWA · v23.0</span>
         </div>
       </div>
 
@@ -87,7 +94,7 @@
           <div class="kpi-meta">
             <span class="kpi-label">SANDBOX &amp; ARENA · 实战沙盘</span>
             <span class="kpi-num" data-kpi="study">63 案例 · 154 对读</span>
-            <span class="kpi-sub">11 工具 · 盲盒 · 行业 · 16 暴雷 →</span>
+            <span class="kpi-sub">11 工具 · 盲盒 · 16 暴雷 →</span>
           </div>
           <div class="kpi-icon">⚔️</div>
         </div>
@@ -113,6 +120,7 @@
             <button class="kg-link-chip" data-study="industries">🧭 12行业图鉴</button>
             <button class="kg-link-chip" data-study="roundtable">🪑 宗师圆桌</button>
             <button class="kg-link-chip" data-study="dossiers">🧬 10十年病例</button>
+            <button class="kg-link-chip" data-study="elderlog">📓 情绪日志</button>
             <button class="kg-link-chip" data-study="stockcheck">🏥 单股体检</button>
             <button class="kg-link-chip" data-study="backtest">📈 回测沙盘</button>
             <button class="kg-link-chip" data-study="blowups">💣 暴雷博物馆</button>
@@ -157,16 +165,16 @@
         </div>
         <ul class="changelog-list">
           <li>
+            <span class="ver-tag">v23.0</span>
+            <span>「手机 PWA 离线独立 App + 埃尔德左右页情绪决策日志收官版」：① 支持将「知行认知」一键安装到 iPhone / 安卓主屏幕变身全屏纯黑独立 App（专属翡翠黑「知」字图标 + Service Worker 智能离线缓存，在线永拿新版、地铁飞机断网秒开全部 200 课与工具）；② 全新上线「📓 埃尔德左右页情绪决策日志 &amp; 过程 A–E 打分台」（左页锁死物种、买前清单通过数、当下真实情绪与证伪卖出红线，右页事后按过程守纪度独立打 A–E 分，实时输出“情绪 × 违规透视雷达”并支持导出 Markdown 与跨设备 JSON 备份）！</span>
+          </li>
+          <li>
             <span class="ver-tag">v22.0</span>
-            <span>「买方全栈沉浸实战大典 · 四大内容形态质变升级」：超越传统阅读灌输，一次性重磅上线四大一线买方实战训练基地——① 🧭 十二大核心行业买方案头速查图鉴（覆盖白酒/乳业原奶/煤炭油气/水电公用/银行保险/互联网/海康 vs 大华安防 AIoT/电池储能 PCS 与系统集成/器械 vs 创新药/定制家居避坑警示/乖宝 vs 中宠宠物经济/半导体，配生死前三领先指标、排雷红灯与冠亚军硬碰硬对照表）；② ⏳ 去名盲盒 · 10 家真实历史公司逐年决策剧场（彻底隐去真名，Year 1→Year 3 迷雾盲测后震撼揭晓真身、后续结局与买方法医复盘，进度同步支持跨设备 JSON 备份）；③ 🪑 六大宗师跨时空圆桌（巴菲特/芒格/段永平/马克斯/老唐/散户乙同屏直答套牢、踏空、10 万起步、辞职全职三硬条件、现金心痒等 12 大真实心魔）；④ 🧬 10 家经典公司跨十年全生命周期深度病例档案库（含海康、茅台、腾讯、分众、古井 B、陕煤、伊利、福寿园、洋河、福耀十年时间轴与财务里程碑，并打通一键导入「🏥 单股全科体检台」直出五维 SVG 雷达）！</span>
+            <span>「买方全栈沉浸实战大典」：上线 12 大核心行业买方案头速查图鉴、10 家真实公司去名盲盒逐年决策剧场、六大宗师跨时空 12 心魔圆桌直答馆、以及 10 家经典公司跨十年深度病例档案（打通一键导入单股体检台出五维雷达）。</span>
           </li>
           <li>
             <span class="ver-tag">v21.0</span>
             <span>「买方宗师 40 卷 · 200 堂大课殿堂满级版 · 10×4 终极对称矩阵」：新增第 37–40 卷共 20 堂压箱底纯投资大课、3 大带动态 SVG 曲线的全新算账工具（工具台扩至 11 个）、20 张高阶课 SVG 图解、52 题模拟考场与 130 项纯投资核心词条（全站 574 条）。</span>
-          </li>
-          <li>
-            <span class="ver-tag">v20.0</span>
-            <span>「买方全栈纯投资宗师大典 · 9×4 三十六卷 180 课」：新增第 33–36 卷共 18 堂买方大课（30 分钟年报 SOP、股权激励与减持消化、收过路费/顶奢/SaaS/SOTP、暴雷跌停 30 分钟五问 SOP、社融 M1–M2/基钦库存周期与 OWC 拐点）。</span>
           </li>
         </ul>
       </div>
@@ -1637,7 +1645,7 @@
           <div class="kpi-meta">
             <span class="kpi-label">SANDBOX &amp; ARENA · 实战沙盘</span>
             <span class="kpi-num" data-kpi="study">63 案例 · 154 对读</span>
-            <span class="kpi-sub">11 工具 · 盲盒 · 行业 · 16 暴雷 →</span>
+            <span class="kpi-sub">11 工具 · 盲盒 · 16 暴雷 →</span>
           </div>
           <div class="kpi-icon">⚔️</div>
         </div>
@@ -1896,7 +1904,7 @@
   <script src="wiki/data-v21-invest.js?v=21.0"></script>
   <script src="wiki/wiki-app.js?v=11.1"></script>
   <script src="app.js?v=21.0"></script>
-  <script src="study/diagrams-backup.js?v=22.0"></script>
+  <script src="study/diagrams-backup.js?v=23.0"></script>
   <script src="study/sources.js?v=2"></script>
   <script src="study/readings.js?v=21.0"></script>
   <script src="study/world.js?v=13.0"></script>
@@ -1908,10 +1916,33 @@
   <script src="study/companion.js?v=22.0"></script>
   <script src="study/playbook-theater.js?v=22.0"></script>
   <script src="study/masters-dossiers.js?v=22.0"></script>
+  <script src="study/elder-log.js?v=23.0"></script>
   <script src="study/plan.js?v=1"></script>
   <script src="study/materials.js?v=6"></script>
   <script src="study/local-library.js?v=7"></script>
-  <script src="study/study.js?v=22.0"></script>
-  <script src="global-search.js?v=22.0"></script>
+  <script src="study/study.js?v=23.0"></script>
+  <script src="global-search.js?v=23.0"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      window.__pwaDeferredPrompt = e;
+      const m = document.getElementById('pwaInstallMount');
+      if (m) m.innerHTML = '<button type="button" class="btn btn-primary" onclick="triggerPwaInstall()">📲 一键安装「知行认知」到桌面</button>';
+    });
+    window.triggerPwaInstall = async function () {
+      const dp = window.__pwaDeferredPrompt;
+      if (!dp) return;
+      dp.prompt();
+      try { await dp.userChoice; } catch {}
+      window.__pwaDeferredPrompt = null;
+      const m = document.getElementById('pwaInstallMount');
+      if (m) m.innerHTML = '';
+    };
+  </script>
 </body>
 </html>

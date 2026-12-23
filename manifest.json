@@ -1,0 +1,31 @@
+{
+  "name": "知行认知 · 投资认知实验室",
+  "short_name": "知行认知",
+  "description": "40 卷 200 堂纯投资大课 · 12 大行业买方图鉴 · 10 家去名盲盒剧场 · 六大宗师圆桌 · 11 大量化工具 · 埃尔德情绪日志",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050706",
+  "theme_color": "#050706",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
