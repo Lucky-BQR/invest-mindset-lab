@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css?v=18.0" />
-  <link rel="stylesheet" href="study/study.css?v=25.0" />
+  <link rel="stylesheet" href="study/study.css?v=25.1" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -111,40 +111,80 @@
 
       <div class="info-grid cols-2 study-doors">
         <div class="info-card tone-primary">
-          <div class="info-kicker">投资实战与思辨 · 先判断，再交锋</div>
-          <h4 id="practice-pick">基金的科技仓位下降，经理卖出了吗？</h4>
-          <div class="kg-links-wrap">
-            <button class="btn btn-primary" id="practice-start" data-study="case/weight">开始练习 →</button>
-            <button class="kg-link-chip" data-study="guide">🗺️ 使用指南</button>
-            <button class="kg-link-chip" data-study="etflab">📊 ETF配置台</button>
-            <button class="kg-link-chip" data-study="macrolab">🌊 宏观利率</button>
-            <button class="kg-link-chip" data-study="reportlab">🔍 年报逐行拆</button>
-            <button class="kg-link-chip" data-study="masters">🏛️ 8大宗师馆</button>
-            <button class="kg-link-chip" data-study="daily">⚡ 每日5分钟</button>
-            <button class="kg-link-chip" data-study="blindbox">⏳ 15去名盲盒</button>
-            <button class="kg-link-chip" data-study="industries">🧭 12行业图鉴</button>
-            <button class="kg-link-chip" data-study="roundtable">🪑 宗师圆桌</button>
-            <button class="kg-link-chip" data-study="dossiers">🧬 15十年病例</button>
-            <button class="kg-link-chip" data-study="elderlog">📓 情绪日志</button>
-            <button class="kg-link-chip" data-study="stockcheck">🏥 单股体检</button>
-            <button class="kg-link-chip" data-study="backtest">📈 回测沙盘</button>
-            <button class="kg-link-chip" data-study="blowups">💣 暴雷博物馆</button>
-            <button class="kg-link-chip" data-study="tools">📐 11 大工具</button>
-            <button class="kg-link-chip" data-study="quiz">🎯 模拟考场</button>
-            <button class="kg-link-chip" data-study="charter">📜 投资宪法</button>
-            <button class="kg-link-chip" data-study="checklist">📋 买前清单</button>
-            <button class="kg-link-chip" data-study="cases">63 案例</button>
-            <button class="kg-link-chip" data-study="debates">⚖️ 154 对读</button>
+          <div class="door-head">
+            <div class="door-head-text">
+              <div class="info-kicker">实操工具台 · 先学方法，再建交易防线</div>
+              <h4 id="practice-pick">基金的科技仓位下降，经理卖出了吗？</h4>
+            </div>
+            <button class="btn btn-primary door-cta" id="practice-start" data-study="case/weight">开始练习 →</button>
+          </div>
+          <div class="door-groups">
+            <div class="door-group">
+              <span class="door-group-label">起手入门</span>
+              <div class="door-group-grid">
+                <button class="door-tile" data-study="guide">🗺️ 使用指南</button>
+                <button class="door-tile" data-study="daily">⚡ 每日5分钟</button>
+                <button class="door-tile" data-study="etflab">📊 ETF配置台</button>
+                <button class="door-tile" data-study="macrolab">🌊 宏观利率</button>
+              </div>
+            </div>
+            <div class="door-group">
+              <span class="door-group-label">年报排雷</span>
+              <div class="door-group-grid">
+                <button class="door-tile" data-study="reportlab">🔍 年报逐行拆</button>
+                <button class="door-tile" data-study="stockcheck">🏥 单股体检</button>
+                <button class="door-tile" data-study="blowups">💣 暴雷博物馆</button>
+                <button class="door-tile" data-study="tools">📐 11大工具</button>
+              </div>
+            </div>
+            <div class="door-group">
+              <span class="door-group-label">交易护栏</span>
+              <div class="door-group-grid">
+                <button class="door-tile" data-study="checklist">📋 买前清单</button>
+                <button class="door-tile" data-study="elderlog">📓 情绪日志</button>
+                <button class="door-tile" data-study="charter">📜 投资宪法</button>
+                <button class="door-tile" data-study="backtest">📈 回测沙盘</button>
+              </div>
+            </div>
           </div>
         </div>
+
         <div class="info-card tone-gold">
-          <div class="info-kicker">世界探索与资料 · 跨学科打通底层逻辑</div>
-          <h4 id="world-pick">为什么十篇文章可能只有一个消息源？</h4>
-          <div class="kg-links-wrap">
-            <button class="btn btn-gold" id="world-start" data-study="trail/echo">沿问题探索 →</button>
-            <button class="kg-link-chip" data-study="world">22 条探索</button>
-            <button class="kg-link-chip" data-study="thinkers">思想流派</button>
-            <button class="kg-link-chip" data-study="library">🗂️ 1739 资料</button>
+          <div class="door-head">
+            <div class="door-head-text">
+              <div class="info-kicker">实战剧场与宗师 · 打破事后诸葛亮</div>
+              <h4 id="world-pick">为什么十篇文章可能只有一个消息源？</h4>
+            </div>
+            <button class="btn btn-gold door-cta" id="world-start" data-study="trail/echo">沿问题探索 →</button>
+          </div>
+          <div class="door-groups">
+            <div class="door-group">
+              <span class="door-group-label">沉浸剧场</span>
+              <div class="door-group-grid">
+                <button class="door-tile" data-study="blindbox">⏳ 15去名盲盒</button>
+                <button class="door-tile" data-study="dossiers">🧬 15十年病例</button>
+                <button class="door-tile" data-study="industries">🧭 12行业图鉴</button>
+                <button class="door-tile" data-study="quiz">🎯 模拟考场</button>
+              </div>
+            </div>
+            <div class="door-group">
+              <span class="door-group-label">宗师思辨</span>
+              <div class="door-group-grid">
+                <button class="door-tile" data-study="masters">🏛️ 8大宗师馆</button>
+                <button class="door-tile" data-study="roundtable">🪑 宗师圆桌</button>
+                <button class="door-tile" data-study="debates">⚖️ 154 对读</button>
+                <button class="door-tile" data-study="cases">⚔️ 63 案例</button>
+              </div>
+            </div>
+            <div class="door-group">
+              <span class="door-group-label">广域视野</span>
+              <div class="door-group-grid">
+                <button class="door-tile" data-study="world">🌍 22条探索</button>
+                <button class="door-tile" data-study="thinkers">💡 思想流派</button>
+                <button class="door-tile" data-study="library">🗂️ 1739资料</button>
+                <button class="door-tile" data-study="roadmap">🧭 进阶路线</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

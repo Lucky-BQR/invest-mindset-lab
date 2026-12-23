@@ -7,9 +7,86 @@
   min-width: 0;
   background: var(--surface);
 }
-.study-doors .info-card { padding: 20px 22px; }
-.study-doors .info-card h4 { margin-bottom: 9px; }
-.study-doors .kg-links-wrap,
+.study-doors .info-card {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.study-doors .info-card h4 { margin: 2px 0 0; font-size: 16px; line-height: 1.4; }
+.door-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.door-head-text {
+  min-width: 0;
+  flex: 1;
+}
+.door-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+}
+.door-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.door-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.door-group-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+.tone-primary .door-group-label { color: var(--primary); opacity: 0.88; }
+.tone-gold .door-group-label { color: var(--gold-text); opacity: 0.92; }
+.door-group-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.door-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.16s ease, color 0.18s ease;
+}
+.tone-primary .door-tile:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+.tone-gold .door-tile:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-text);
+  transform: translateY(-1px);
+}
 #study-mount .info-card .kg-links-wrap {
   margin-top: auto;
   padding-top: 6px;
@@ -1108,5 +1185,26 @@
   .etf-sliders-grid,
   .alloc-donut-grid {
     grid-template-columns: 1fr;
+  }
+  .door-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .door-cta {
+    align-self: flex-start;
+  }
+  .door-group-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .door-tile {
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 781px) and (max-width: 1120px) {
+  .door-group-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
