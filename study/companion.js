@@ -700,9 +700,16 @@ function createInvestCompanion({ dojo, sandbox, coreReadings, investTerms, openD
     return true;
   }
 
+  function loadStock(customData) {
+    if (!customData || typeof customData !== 'object') return;
+    stock = { ...STOCK_SAMPLES[0].data, ...customData };
+    saveStock(stock);
+  }
+
   return {
     renderDaily,
     renderStockCheck,
+    loadStock,
     handleClick,
     handleInput,
     getStreak: () => calcStreak(dailyStore.dates),

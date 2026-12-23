@@ -1,7 +1,11 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['每日微练', '单股体检', 'A/C费率', '红利税', 'EPV', '半衰期', '迁徙率', '网格', '备兑开仓', '原奶周期'];
+  const HOT_QUERIES = ['去名盲盒', '行业图鉴', '宗师圆桌', '十年病例', '海康', '定制家居', '储能', '乖宝', 'A/C费率', 'EPV'];
   const QUANT_TOOLS = [
+    { id: 'blindbox', title: '⏳ 去名盲盒 · 10 家真实公司逐年决策剧场', sub: '隐去真名 · Year 1→Year 3 迷雾中盲测决策，通关揭晓真身与买方法医复盘', badge: '去名盲盒' },
+    { id: 'industries', title: '🧭 十二大核心行业 · 买方案头速查图鉴', sub: '白酒/乳业/煤炭/水电/银行/互联网/安防海康大华/储能/器械/定制家居避坑/宠食/半导体', badge: '行业图鉴' },
+    { id: 'roundtable', title: '🪑 六大宗师跨时空圆桌 · 12 大心魔直答馆', sub: '巴菲特/芒格/段永平/马克斯/老唐/散户乙同屏直答套牢/踏空/10万起步/辞职全职/集中分散', badge: '宗师圆桌' },
+    { id: 'dossiers', title: '🧬 经典公司“跨十年全生命周期”深度病例档案库', sub: '10 大经典公司十年演变时间轴与财务里程碑 · 支持一键导入单股全科体检台出五维雷达', badge: '十年病例' },
     { id: 'daily', title: '⚡ 每日 5 分钟认知微练 & 智能错题本', sub: '今日一测 + 今日一雷 + 今日一辨 + 今日一词 · 连续打卡火苗与错题重做闭环', badge: '每日微练' },
     { id: 'stockcheck', title: '🏥 单股体检 · 一键全科财报体检台（五维 SVG 雷达）', sub: '单股体检录入 14 项年报数字，一键输出存贷双高/净现比/商誉/EV/三年估值/股东回报诊断书', badge: '全科体检' },
     { id: 'backtest', title: '📈 穿越牛熊模拟仓位回测沙盘（5 大极端历史剧本）', sub: '自由配比股/红利/债/现金与定投 · 机械再平衡 vs 人性追涨杀跌 SVG 净值对比曲线', badge: '回测沙盘' },
@@ -139,7 +143,45 @@
         });
       }
 
-      // 2.6 A/港/美股经典暴雷博物馆 (12)
+      // 2.55 行业图鉴 / 去名盲盒 / 宗师圆桌 / 十年病例 (v22.0)
+      const indHits = (pool.industries || []).filter(x => matchText(`${x.title} ${x.group} ${x.text}`));
+      if (indHits.length) {
+        groups.push({
+          title: '核心行业买方图鉴',
+          icon: '🧭',
+          total: indHits.length,
+          items: indHits.slice(0, 4).map(x => ({ type: 'industry', id: x.id, title: x.title, sub: x.text, badge: x.group }))
+        });
+      }
+      const dosHits = (pool.dossiers || []).filter(x => matchText(`${x.title} ${x.group} ${x.text}`));
+      if (dosHits.length) {
+        groups.push({
+          title: '跨十年公司病例库',
+          icon: '🧬',
+          total: dosHits.length,
+          items: dosHits.slice(0, 4).map(x => ({ type: 'dossier', id: x.id, title: x.title, sub: x.text, badge: x.group }))
+        });
+      }
+      const rtHits = (pool.roundtable || []).filter(x => matchText(`${x.title} ${x.text}`));
+      if (rtHits.length) {
+        groups.push({
+          title: '六大宗师心魔圆桌',
+          icon: '🪑',
+          total: rtHits.length,
+          items: rtHits.slice(0, 4).map(x => ({ type: 'roundtable', id: x.id, title: x.title, sub: x.text, badge: '宗师直答' }))
+        });
+      }
+      const bbHits = (pool.blindboxes || []).filter(x => matchText(`${x.title} ${x.group} ${x.text}`));
+      if (bbHits.length) {
+        groups.push({
+          title: '去名盲盒逐年剧场',
+          icon: '⏳',
+          total: bbHits.length,
+          items: bbHits.slice(0, 4).map(x => ({ type: 'blindbox', id: x.id, title: x.title, sub: x.text, badge: x.group }))
+        });
+      }
+
+      // 2.6 A/港/美股经典暴雷博物馆 (16)
       const blowupHits = (pool.blowups || []).filter(b => matchText(`${b.title} ${b.text}`));
       if (blowupHits.length) {
         groups.push({
@@ -364,6 +406,18 @@
         break;
       case 'blowup':
         window.Study?.open('blowups');
+        break;
+      case 'industry':
+        window.Study?.open('industries');
+        break;
+      case 'dossier':
+        window.Study?.open('dossiers');
+        break;
+      case 'roundtable':
+        window.Study?.open('roundtable');
+        break;
+      case 'blindbox':
+        window.Study?.open('blindbox');
         break;
     }
   }

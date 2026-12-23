@@ -544,7 +544,8 @@
     'zhixing_invest_blowups_v1',
     'zhixing_invest_daily_v1',
     'zhixing_invest_mistakes_v1',
-    'zhixing_invest_stockcheck_v1'
+    'zhixing_invest_stockcheck_v1',
+    'zhixing_invest_blindbox_v1'
   ];
 
   function safeParse(k, fallback) {
@@ -609,7 +610,7 @@
   window.exportFullBackupJson = function () {
     const payload = {
       app: 'zhixing-invest-mindset-lab',
-      version: '21.0',
+      version: '22.0',
       exportedAt: new Date().toISOString(),
       storage: {}
     };

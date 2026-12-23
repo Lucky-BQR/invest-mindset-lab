@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>项目资料库</title>
   <link rel="stylesheet" href="styles.css?v=18.0" />
-  <link rel="stylesheet" href="study/study.css?v=18.0" />
+  <link rel="stylesheet" href="study/study.css?v=22.0" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -20,7 +20,7 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">200 课 · 40 卷 · 11 工具 · v21.0</span>
+          <span class="brand-sub">200 课 · 40 卷 · 11 工具 · v22.0</span>
         </div>
       </div>
 
@@ -54,8 +54,8 @@
             这里不是教你追热点、看 K 线赚快钱的地方。所有内容均精读提炼自<strong>经典投资原著</strong>（《大道：段永平投资问答录》《复利的智慧》《穷查理宝典》《投资至简》等），把抽象的大师思想拆解成<strong>直觉故事、交互实验、正反案例与深度思考</strong>，并随着你的成长持续迭代。
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="window.Study?.open('daily')">⚡ 每日 5 分钟认知微练 &amp; 错题本 →</button>
-            <button class="btn btn-secondary" onclick="window.Study?.open('stockcheck')">🏥 单股全科体检 · 📈 回测沙盘 · 💣 暴雷库</button>
+            <button class="btn btn-primary" onclick="window.Study?.open('blindbox')">⏳ 去名盲盒逐年决策剧场 · 每日微练 →</button>
+            <button class="btn btn-secondary" onclick="window.Study?.open('industries')">🧭 12 行业图鉴 · 🪑 宗师圆桌 · 🧬 十年病例</button>
           </div>
         </div>
         <div class="hero-visual">
@@ -87,7 +87,7 @@
           <div class="kpi-meta">
             <span class="kpi-label">SANDBOX &amp; ARENA · 实战沙盘</span>
             <span class="kpi-num" data-kpi="study">63 案例 · 154 对读</span>
-            <span class="kpi-sub">11 工具 · 回测沙盘 · 16 暴雷 →</span>
+            <span class="kpi-sub">11 工具 · 盲盒 · 行业 · 16 暴雷 →</span>
           </div>
           <div class="kpi-icon">⚔️</div>
         </div>
@@ -109,6 +109,10 @@
           <div class="kg-links-wrap">
             <button class="btn btn-primary" id="practice-start" data-study="case/weight">开始练习 →</button>
             <button class="kg-link-chip" data-study="daily">⚡ 每日5分钟</button>
+            <button class="kg-link-chip" data-study="blindbox">⏳ 10去名盲盒</button>
+            <button class="kg-link-chip" data-study="industries">🧭 12行业图鉴</button>
+            <button class="kg-link-chip" data-study="roundtable">🪑 宗师圆桌</button>
+            <button class="kg-link-chip" data-study="dossiers">🧬 10十年病例</button>
             <button class="kg-link-chip" data-study="stockcheck">🏥 单股体检</button>
             <button class="kg-link-chip" data-study="backtest">📈 回测沙盘</button>
             <button class="kg-link-chip" data-study="blowups">💣 暴雷博物馆</button>
@@ -153,16 +157,16 @@
         </div>
         <ul class="changelog-list">
           <li>
+            <span class="ver-tag">v22.0</span>
+            <span>「买方全栈沉浸实战大典 · 四大内容形态质变升级」：超越传统阅读灌输，一次性重磅上线四大一线买方实战训练基地——① 🧭 十二大核心行业买方案头速查图鉴（覆盖白酒/乳业原奶/煤炭油气/水电公用/银行保险/互联网/海康 vs 大华安防 AIoT/电池储能 PCS 与系统集成/器械 vs 创新药/定制家居避坑警示/乖宝 vs 中宠宠物经济/半导体，配生死前三领先指标、排雷红灯与冠亚军硬碰硬对照表）；② ⏳ 去名盲盒 · 10 家真实历史公司逐年决策剧场（彻底隐去真名，Year 1→Year 3 迷雾盲测后震撼揭晓真身、后续结局与买方法医复盘，进度同步支持跨设备 JSON 备份）；③ 🪑 六大宗师跨时空圆桌（巴菲特/芒格/段永平/马克斯/老唐/散户乙同屏直答套牢、踏空、10 万起步、辞职全职三硬条件、现金心痒等 12 大真实心魔）；④ 🧬 10 家经典公司跨十年全生命周期深度病例档案库（含海康、茅台、腾讯、分众、古井 B、陕煤、伊利、福寿园、洋河、福耀十年时间轴与财务里程碑，并打通一键导入「🏥 单股全科体检台」直出五维 SVG 雷达）！</span>
+          </li>
+          <li>
             <span class="ver-tag">v21.0</span>
-            <span>「买方宗师 40 卷 · 200 堂大课殿堂满级版 · 10×4 终极对称矩阵」：新增第 37–40 卷共 20 堂压箱底纯投资大课——① 高阶会计魔术与实盘错题录（应收迁徙率少提坏账与递延税脉冲、在建工程延迟转固/存货跌价转回与茅台 186 亿母子隐藏利润反推、单商动销穿铺货假繁荣、老唐 5 大实盘亏损错题复盘、散户乙股息自由临界点与 7 层不借钱铁律）；② 大师冷门原著与定量护城河（卡拉曼 80/20 法则与困境债、帕伯莱白送厂房与 Net-Net 清算尺、小商品城 EPV 地板价、美的 ROIC 护城河半衰期与十倍股四象限）；③ 套利备兑与高频暗坑数学证伪（巴菲特 25% 套利闸与转股期/超级合股挤出暗礁、股指贴水与 50ETF 备兑开仓、做 T 与网格负期望证伪、30 年基金费率黑洞 174 万 vs 95 万、A/C 临界 10 倍差与 A 股红利税三档）；④ 周期标本与 200 课满级总纲（2021–2026 原奶出清与曹名长三指标、林奇六类股、A 股定价权四迁与 Brinson 实证、埃尔德左右页职业日志与 200 课毕业大典）！同步上线 3 大日常刚需交互神器（工具台扩至 11 个：基金 A/C 与 30 年费率红利税、坏账与 EPV 半衰期侦探、网格破网与 50ETF 备兑沙盘），高阶 SVG 图解扩至 20 张、考场扩至 52 题、纯投资词条达 130 条（全站 574 条）、63 案例与 154 组对读！</span>
+            <span>「买方宗师 40 卷 · 200 堂大课殿堂满级版 · 10×4 终极对称矩阵」：新增第 37–40 卷共 20 堂压箱底纯投资大课、3 大带动态 SVG 曲线的全新算账工具（工具台扩至 11 个）、20 张高阶课 SVG 图解、52 题模拟考场与 130 项纯投资核心词条（全站 574 条）。</span>
           </li>
           <li>
             <span class="ver-tag">v20.0</span>
             <span>「买方全栈纯投资宗师大典 · 9×4 三十六卷 180 课」：新增第 33–36 卷共 18 堂买方大课（30 分钟年报 SOP、股权激励与减持消化、收过路费/顶奢/SaaS/SOTP、暴雷跌停 30 分钟五问 SOP、社融 M1–M2/基钦库存周期与 OWC 拐点）。</span>
-          </li>
-          <li>
-            <span class="ver-tag">v19.0</span>
-            <span>「深水区大师与资产专题大典 · 8×4 三十二卷 162 课」：新增第 29–32 卷共 12 堂大课（ETF 红利与 QDII 溢价、公募 REITs 与水电能源、散户乙/段永平/巴菲特日本商社、永久组合 52 年与 SVB 危机），暴雷博物馆扩至 16 宗。</span>
           </li>
         </ul>
       </div>
@@ -1633,7 +1637,7 @@
           <div class="kpi-meta">
             <span class="kpi-label">SANDBOX &amp; ARENA · 实战沙盘</span>
             <span class="kpi-num" data-kpi="study">63 案例 · 154 对读</span>
-            <span class="kpi-sub">11 工具 · 回测沙盘 · 16 暴雷 →</span>
+            <span class="kpi-sub">11 工具 · 盲盒 · 行业 · 16 暴雷 →</span>
           </div>
           <div class="kpi-icon">⚔️</div>
         </div>
@@ -1852,7 +1856,7 @@
   <div class="gsearch-modal" id="globalSearchModal" role="dialog" aria-modal="true" aria-label="全站搜索">
     <div class="gsearch-head">
       <span class="gsearch-icon" aria-hidden="true">🔍</span>
-      <input type="search" id="globalSearchInput" class="gsearch-input" placeholder="秒搜 200 课、11 量化工具、A/C费率、EPV半衰期、迁徙率、网格备兑、574 词条..." autocomplete="off" />
+      <input type="search" id="globalSearchInput" class="gsearch-input" placeholder="秒搜 200 课、12 行业图鉴、10 去名盲盒、宗师圆桌、十年病例、11 量化工具、574 词条..." autocomplete="off" />
       <button type="button" class="gsearch-close" onclick="closeGlobalSearch()" aria-label="关闭搜索">ESC</button>
     </div>
     <div class="gsearch-meta" id="globalSearchMeta"></div>
@@ -1892,7 +1896,7 @@
   <script src="wiki/data-v21-invest.js?v=21.0"></script>
   <script src="wiki/wiki-app.js?v=11.1"></script>
   <script src="app.js?v=21.0"></script>
-  <script src="study/diagrams-backup.js?v=21.0"></script>
+  <script src="study/diagrams-backup.js?v=22.0"></script>
   <script src="study/sources.js?v=2"></script>
   <script src="study/readings.js?v=21.0"></script>
   <script src="study/world.js?v=13.0"></script>
@@ -1901,11 +1905,13 @@
   <script src="study/labs.js?v=21.0"></script>
   <script src="study/dojo.js?v=21.0"></script>
   <script src="study/sandbox.js?v=19.0"></script>
-  <script src="study/companion.js?v=18.0"></script>
+  <script src="study/companion.js?v=22.0"></script>
+  <script src="study/playbook-theater.js?v=22.0"></script>
+  <script src="study/masters-dossiers.js?v=22.0"></script>
   <script src="study/plan.js?v=1"></script>
   <script src="study/materials.js?v=6"></script>
   <script src="study/local-library.js?v=7"></script>
-  <script src="study/study.js?v=21.0"></script>
-  <script src="global-search.js?v=21.0"></script>
+  <script src="study/study.js?v=22.0"></script>
+  <script src="global-search.js?v=22.0"></script>
 </body>
 </html>

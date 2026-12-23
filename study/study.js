@@ -23,10 +23,20 @@ function createStudy() {
       open('write/free');
     }
   }) : null;
+  const playbook = typeof createPlaybookTheater === 'function' ? createPlaybookTheater() : null;
+  const mastersDossiers = typeof createMastersDossiers === 'function' ? createMastersDossiers({
+    onImportToStockCheck: payload => {
+      if (companion?.loadStock) {
+        companion.loadStock(payload);
+        showToast(`🏥 已导入「${payload.name}」14 项年报参数并生成五维雷达！`);
+        open('stockcheck');
+      }
+    }
+  }) : null;
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {daily:'⚡ 每日5分钟', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const tabs = {daily:'⚡ 每日5分钟', blindbox:'⏳ 去名盲盒', industries:'🧭 行业图鉴', roundtable:'🪑 宗师圆桌', dossiers:'🧬 十年病例', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -804,6 +814,10 @@ function createStudy() {
       case 'blowups': mount.innerHTML = sandbox ? sandbox.renderBlowups(header, section, wrap, button) : ''; break;
       case 'daily': mount.innerHTML = companion ? companion.renderDaily(header, section, wrap, button, primary) : ''; break;
       case 'stockcheck': mount.innerHTML = companion ? companion.renderStockCheck(header, section, wrap, button, primary) : ''; break;
+      case 'industries': mount.innerHTML = playbook ? playbook.renderIndustries(header, section, wrap, button) : ''; break;
+      case 'blindbox': mount.innerHTML = playbook ? playbook.renderBlindbox(header, section, wrap, button, primary) : ''; break;
+      case 'roundtable': mount.innerHTML = mastersDossiers ? mastersDossiers.renderRoundtable(header, section, wrap, button) : ''; break;
+      case 'dossiers': mount.innerHTML = mastersDossiers ? mastersDossiers.renderDossiers(header, section, wrap, button, primary) : ''; break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -907,6 +921,7 @@ function createStudy() {
     if (dojo?.handleInput(el)) return;
     if (sandbox?.handleInput(el)) return;
     if (companion?.handleInput(el)) return;
+    if (playbook?.handleInput(el, render)) return;
     if (el.id === 'study-subject') {
       showReading(record(route.split('/')[1]),{key:el.value,first:null},'study-dialogue');
     } else if (el.id === 'study-search') {
@@ -952,10 +967,14 @@ function createStudy() {
     if (!btn) return;
     const dest = btn.dataset.study;
     const parts = dest.split('/');
-    const [action,id,sub] = parts;
+    const action = parts[0];
+    const id = parts[1];
+    const sub = parts.slice(2).join('/');
     if (dojo?.handleClick(action, id, sub, render)) return;
     if (sandbox?.handleClick(action, id, sub, render)) return;
     if (companion?.handleClick(action, id, sub, render)) return;
+    if (playbook?.handleClick(action, id, sub, render)) return;
+    if (mastersDossiers?.handleClick(action, id, sub, render)) return;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {
       case 'dgroup':
@@ -1107,7 +1126,13 @@ function createStudy() {
     };
   }
   function getSearchPool() {
+    const pb = playbook ? playbook.getSearchItems() : { industries: [], blindboxes: [] };
+    const md = mastersDossiers ? mastersDossiers.getSearchItems() : { roundtable: [], dossiers: [] };
     return {
+      industries: pb.industries,
+      blindboxes: pb.blindboxes,
+      roundtable: md.roundtable,
+      dossiers: md.dossiers,
       blowups: sandbox ? sandbox.getSearchItems() : [],
       cases: cases.map(c => ({ id: c.id, title: c.title, group: c.group, text: `${c.lead} ${c.ask} ${c.evidence || ''}` })),
       trails: trails.map(w => ({ id: w.id, title: w.title, group: w.group, text: w.lead + ' ' + w.bridge })),
