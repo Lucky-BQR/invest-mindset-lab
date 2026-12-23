@@ -698,15 +698,55 @@
   border: 1px solid var(--border);
   border-radius: 12px;
 }
-.ind-duel-table {
+/* 覆盖 .library-table 在移动端的块级卡片化，保留买方财务对照表的表头与列对齐（容器内平滑横滑） */
+.dossier-table-wrap .ind-duel-table {
+  display: table !important;
   width: 100%;
   min-width: 540px;
   margin: 0;
+  border-collapse: collapse;
+  background: var(--surface);
   font-size: 13px;
 }
-.ind-duel-table th, .ind-duel-table td {
-  padding: 9px 11px;
+.dossier-table-wrap .ind-duel-table thead {
+  display: table-header-group !important;
+}
+.dossier-table-wrap .ind-duel-table tbody {
+  display: table-row-group !important;
+}
+.dossier-table-wrap .ind-duel-table tr {
+  display: table-row !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.dossier-table-wrap .ind-duel-table th,
+.dossier-table-wrap .ind-duel-table td {
+  display: table-cell !important;
+  width: auto !important;
+  padding: 9px 11px !important;
+  margin: 0 !important;
+  font-size: 12.8px !important;
+  line-height: 1.5;
   vertical-align: top;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-muted);
+}
+.dossier-table-wrap .ind-duel-table th {
+  background: var(--bg);
+  color: var(--primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dossier-table-wrap .ind-duel-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+.dossier-table-wrap .ind-duel-table td:first-child {
+  color: var(--text) !important;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* 去名盲盒剧场 */
