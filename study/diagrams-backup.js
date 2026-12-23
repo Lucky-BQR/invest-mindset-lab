@@ -546,7 +546,9 @@
     'zhixing_invest_mistakes_v1',
     'zhixing_invest_stockcheck_v1',
     'zhixing_invest_blindbox_v1',
-    'zhixing_invest_elderlog_v1'
+    'zhixing_invest_elderlog_v1',
+    'zhixing_invest_guide30_v1',
+    'zhixing_invest_reportlab_v1'
   ];
 
   function safeParse(k, fallback) {

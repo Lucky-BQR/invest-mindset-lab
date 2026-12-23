@@ -1,6 +1,6 @@
-// ==================== 知行认知 · PWA 离线缓存引擎 (v24.0) ====================
+// ==================== 知行认知 · PWA 离线缓存引擎 (v25.0) ====================
 // 策略：HTML/JS/CSS 采用 Network-First（在线永拿最新版，断网无缝回退离线缓存）；图片采用 Cache-First
-const CACHE_NAME = 'zhixing-invest-pwa-v24-0';
+const CACHE_NAME = 'zhixing-invest-pwa-v25-0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -56,6 +56,9 @@ const CORE_ASSETS = [
   './study/playbook-theater.js',
   './study/masters-dossiers.js',
   './study/elder-log.js',
+  './study/guide-playbook.js',
+  './study/macro-alloc.js',
+  './study/report-masters.js',
   './study/plan.js',
   './study/materials.js',
   './study/local-library.js',

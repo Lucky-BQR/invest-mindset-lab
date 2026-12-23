@@ -1,7 +1,12 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['去名盲盒', '情绪日志', '行业图鉴', '宗师圆桌', '十年病例', '海康', '定制家居', '储能', 'A/C费率', 'EPV'];
+  const HOT_QUERIES = ['使用指南', 'ETF', '宏观利率', '年报拆解', '段永平', '去名盲盒', '情绪日志', '行业图鉴', '十年病例', 'EPV'];
   const QUANT_TOOLS = [
+    { id: 'guide', title: '🗺️ 全站新手使用指南 & 30 天手把手通关路线图', sub: '30 秒看懂五大板块怎么配合 · 3 套场景 SOP · 30 天可勾选打卡主线 · 手机 PWA 安装与备份教程', badge: '使用指南' },
+    { id: 'etflab', title: '📊 资产配置 & ETF 实操手把手特训台', sub: '家庭三笔钱防火墙 · 永久/全天候/股债平衡 SVG 环形图与股灾压测 · 6 条挑基铁律与再平衡算账', badge: 'ETF配置' },
+    { id: 'macrolab', title: '🌊 宏观周期、利率重力与资产定价仪表盘', sub: '美林投资时钟 4 象限互动罗盘 · 10 年国债利率杀估值模拟器 · 5 个免费宏观先行指标速查', badge: '宏观利率' },
+    { id: 'reportlab', title: '🔍 真实年报逐行手把手拆解实训营（7 步通关）', sub: '茅台/苹果 10-K/康美三份真实年报切片对照 · 审计/扣非/存贷双高/应收存货/净现比/FCF 验真小测', badge: '年报拆解' },
+    { id: 'masters', title: '🏛️ 殿堂级 8 大投资宗师全景流派档案馆', sub: '格雷厄姆/巴菲特/芒格/林奇/马克斯/段永平/达利欧/费雪卡拉曼 · 核心铁律、封神一战与真实翻车教训', badge: '8大宗师' },
     { id: 'elderlog', title: '📓 埃尔德左右页情绪决策日志 & 过程 A–E 打分台', sub: '左页锁死物种/清单/证伪红线/真实情绪 · 右页事后按过程纪律独立打 A–E 分与情绪违规透视', badge: '情绪日志' },
     { id: 'blindbox', title: '⏳ 去名盲盒 · 15 家中外真实公司逐年决策剧场', sub: '10 中国经典 + 5 全球巨头（苹果/英伟达/微软/好市多/爱马仕）· Year 1→Year 3 迷雾盲测揭晓真身', badge: '去名盲盒' },
     { id: 'industries', title: '🧭 十二大核心行业 · 买方案头速查图鉴', sub: '白酒/乳业/煤炭/水电/银行/互联网/安防海康大华/储能/器械/定制家居避坑/宠食/半导体', badge: '行业图鉴' },
@@ -182,6 +187,16 @@
         });
       }
 
+      const masterHits = (pool.masters || []).filter(x => matchText(`${x.title} ${x.group} ${x.text}`));
+      if (masterHits.length) {
+        groups.push({
+          title: '8 大投资宗师档案',
+          icon: '🏛️',
+          total: masterHits.length,
+          items: masterHits.slice(0, 4).map(x => ({ type: 'master', id: x.id, title: x.title, sub: x.text, badge: x.group }))
+        });
+      }
+
       // 2.6 A/港/美股经典暴雷博物馆 (16)
       const blowupHits = (pool.blowups || []).filter(b => matchText(`${b.title} ${b.text}`));
       if (blowupHits.length) {
@@ -303,6 +318,18 @@
           </div>
           <div class="gsearch-section-label" style="margin-top:18px;">⚡ 快捷直达入口</div>
           <div class="gsearch-quick-grid">
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('guide')">
+              <span>🗺️</span>
+              <div><strong>全站新手使用指南 &amp; 30 天路线图</strong><small>不知道怎么用？3 分钟看懂并开始打卡</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('reportlab')">
+              <span>🔍</span>
+              <div><strong>真实年报逐行手把手拆解营</strong><small>茅台/苹果/康美 7 步逐行对账验真</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('etflab')">
+              <span>📊</span>
+              <div><strong>资产配置 &amp; ETF 实操特训台</strong><small>三笔钱防火墙 · 股债金配仓与股灾压测</small></div>
+            </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('daily')">
               <span>⚡</span>
               <div><strong>每日 5 分钟微练 &amp; 错题本</strong><small>1 题 + 1 雷 + 1 辨 + 1 词 · 打卡火苗</small></div>
@@ -419,6 +446,9 @@
         break;
       case 'blindbox':
         window.Study?.open('blindbox');
+        break;
+      case 'master':
+        window.Study?.open('masters/' + item.id);
         break;
     }
   }

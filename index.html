@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="知行认知" />
   <title>知行认知</title>
-  <link rel="manifest" href="manifest.json?v=24.0" />
+  <link rel="manifest" href="manifest.json?v=25.0" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css?v=18.0" />
-  <link rel="stylesheet" href="study/study.css?v=24.0" />
+  <link rel="stylesheet" href="study/study.css?v=25.0" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -27,7 +27,7 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">200 课 · 40 卷 · PWA · v24.0</span>
+          <span class="brand-sub">200 课 · 40 卷 · PWA · v25.0</span>
         </div>
       </div>
 
@@ -61,8 +61,8 @@
             这里不是教你追热点、看 K 线赚快钱的地方。所有内容均精读提炼自<strong>经典投资原著</strong>（《大道：段永平投资问答录》《复利的智慧》《穷查理宝典》《投资至简》等），把抽象的大师思想拆解成<strong>直觉故事、交互实验、正反案例与深度思考</strong>，并随着你的成长持续迭代。
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="window.Study?.open('blindbox')">⏳ 去名盲盒逐年决策剧场 · 每日微练 →</button>
-            <button class="btn btn-secondary" onclick="window.Study?.open('industries')">🧭 12 行业图鉴 · 🪑 宗师圆桌 · 🧬 十年病例</button>
+            <button class="btn btn-primary" onclick="window.Study?.open('guide')">🗺️ 新手使用指南 · 30 天通关路线图 →</button>
+            <button class="btn btn-secondary" onclick="window.Study?.open('reportlab')">🔍 年报逐行拆 · 📊 ETF 配置 · 🌊 宏观利率</button>
           </div>
         </div>
         <div class="hero-visual">
@@ -115,6 +115,11 @@
           <h4 id="practice-pick">基金的科技仓位下降，经理卖出了吗？</h4>
           <div class="kg-links-wrap">
             <button class="btn btn-primary" id="practice-start" data-study="case/weight">开始练习 →</button>
+            <button class="kg-link-chip" data-study="guide">🗺️ 使用指南</button>
+            <button class="kg-link-chip" data-study="etflab">📊 ETF配置台</button>
+            <button class="kg-link-chip" data-study="macrolab">🌊 宏观利率</button>
+            <button class="kg-link-chip" data-study="reportlab">🔍 年报逐行拆</button>
+            <button class="kg-link-chip" data-study="masters">🏛️ 8大宗师馆</button>
             <button class="kg-link-chip" data-study="daily">⚡ 每日5分钟</button>
             <button class="kg-link-chip" data-study="blindbox">⏳ 15去名盲盒</button>
             <button class="kg-link-chip" data-study="industries">🧭 12行业图鉴</button>
@@ -165,16 +170,16 @@
         </div>
         <ul class="changelog-list">
           <li>
+            <span class="ver-tag">v25.0</span>
+            <span>「全站新手使用指南 &amp; 手把手四大实战特训营」：重磅上线 🗺️ 全站新手使用指南（五大板块导览 + 3 套现实场景 SOP + 可勾选 30 天买方通关打卡表 + PWA/备份图文 FAQ）；📊 资产配置 &amp; ETF 实操台（三笔钱防火墙 + 四大经典配仓甜甜圈图/股灾压测/再平衡算账 + 6 条挑基铁律）；🌊 宏观周期与利率重力仪表盘（美林时钟四象限罗盘 + 利率杀估值实时柱图 + 5 大免费宏观指标）；🔍 真实年报 7 步逐行拆解营（茅台/苹果 10-K/康美三样本同屏对照 + 随堂验真小测 + 一键导入五维雷达）；🏛️ 殿堂级 8 大投资宗师全景档案馆（铁律 + 封神一战 + 真实翻车教训）！</span>
+          </li>
+          <li>
             <span class="ver-tag">v24.0</span>
-            <span>「全球顶级巨头视野对称收官版 · 15 去名盲盒 &amp; 15 十年病例」：在 10 家 A/港股核心标本基础上，重磅补齐 5 家全球美/欧股殿堂级标杆——🍎 苹果（生态锁定与千亿注销缩股 >35%）、⚡ 英伟达（CUDA 软件壁垒与两次腰斩 -66% 逆袭及 CapEx 周期）、☁️ 微软（13 年恐龙股“刷新”买断转云订阅重生）、🛒 好市多 Costco（11% 极低毛利 + 93% 续费率飞轮与 50x 估值警惕）、👜 爱马仕（极致供给克制 30% 净利碾压 LVMH）！全部 15 家均配齐去名盲盒逐年剧场、跨十年财务时间轴与一键导入单股五维雷达，离线缓存同步升级至 v24.0！</span>
+            <span>「全球顶级巨头视野对称收官版 · 15 去名盲盒 &amp; 15 十年病例」：补齐苹果、英伟达、微软、好市多与爱马仕 5 家全球标杆去名盲盒、跨十年财务时间轴与一键五维雷达。</span>
           </li>
           <li>
             <span class="ver-tag">v23.0</span>
             <span>「手机 PWA 离线独立 App + 埃尔德左右页情绪决策日志」：支持一键安装到手机桌面变身纯黑独立 App（断网离线可读），上线埃尔德左右页情绪日志与过程 A–E 打分台。</span>
-          </li>
-          <li>
-            <span class="ver-tag">v22.0</span>
-            <span>「买方全栈沉浸实战大典」：上线 12 大核心行业买方作战图鉴、去名盲盒逐年决策剧场、六大宗师跨时空 12 心魔圆桌与十年公司病例档案库。</span>
           </li>
         </ul>
       </div>
@@ -1904,7 +1909,7 @@
   <script src="wiki/data-v21-invest.js?v=21.0"></script>
   <script src="wiki/wiki-app.js?v=11.1"></script>
   <script src="app.js?v=21.0"></script>
-  <script src="study/diagrams-backup.js?v=23.0"></script>
+  <script src="study/diagrams-backup.js?v=25.0"></script>
   <script src="study/sources.js?v=2"></script>
   <script src="study/readings.js?v=21.0"></script>
   <script src="study/world.js?v=13.0"></script>
@@ -1917,11 +1922,14 @@
   <script src="study/playbook-theater.js?v=24.0"></script>
   <script src="study/masters-dossiers.js?v=24.0"></script>
   <script src="study/elder-log.js?v=23.0"></script>
+  <script src="study/guide-playbook.js?v=25.0"></script>
+  <script src="study/macro-alloc.js?v=25.0"></script>
+  <script src="study/report-masters.js?v=25.0"></script>
   <script src="study/plan.js?v=1"></script>
   <script src="study/materials.js?v=24.0"></script>
   <script src="study/local-library.js?v=7"></script>
-  <script src="study/study.js?v=23.0"></script>
-  <script src="global-search.js?v=24.0"></script>
+  <script src="study/study.js?v=25.0"></script>
+  <script src="global-search.js?v=25.0"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => {

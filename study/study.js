@@ -34,10 +34,21 @@ function createStudy() {
     }
   }) : null;
   const elderLog = typeof createElderLog === 'function' ? createElderLog() : null;
+  const guidePlaybook = typeof createGuidePlaybook === 'function' ? createGuidePlaybook() : null;
+  const macroAlloc = typeof createMacroAllocLab === 'function' ? createMacroAllocLab() : null;
+  const reportMasters = typeof createReportMastersLab === 'function' ? createReportMastersLab({
+    onImportToStockCheck: payload => {
+      if (companion?.loadStock) {
+        companion.loadStock(payload);
+        showToast(`🏥 已把年报样本「${payload.name}」导入单股体检台并生成五维雷达！`);
+        open('stockcheck');
+      }
+    }
+  }) : null;
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {daily:'⚡ 每日5分钟', blindbox:'⏳ 去名盲盒', industries:'🧭 行业图鉴', roundtable:'🪑 宗师圆桌', dossiers:'🧬 十年病例', elderlog:'📓 情绪日志', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const tabs = {guide:'🗺️ 使用指南', etflab:'📊 ETF配置台', macrolab:'🌊 宏观利率', reportlab:'🔍 年报逐行拆', masters:'🏛️ 8大宗师馆', daily:'⚡ 每日5分钟', blindbox:'⏳ 去名盲盒', industries:'🧭 行业图鉴', roundtable:'🪑 宗师圆桌', dossiers:'🧬 十年病例', elderlog:'📓 情绪日志', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -820,6 +831,11 @@ function createStudy() {
       case 'roundtable': mount.innerHTML = mastersDossiers ? mastersDossiers.renderRoundtable(header, section, wrap, button) : ''; break;
       case 'dossiers': mount.innerHTML = mastersDossiers ? mastersDossiers.renderDossiers(header, section, wrap, button, primary) : ''; break;
       case 'elderlog': mount.innerHTML = elderLog ? elderLog.renderElderLog(header, section, wrap, button, primary) : ''; break;
+      case 'guide': mount.innerHTML = guidePlaybook ? guidePlaybook.renderGuide(header, section, wrap, button, primary) : ''; break;
+      case 'etflab': mount.innerHTML = macroAlloc ? macroAlloc.renderEtfLab(header, section, wrap, button, primary) : ''; break;
+      case 'macrolab': mount.innerHTML = macroAlloc ? macroAlloc.renderMacroLab(header, section, wrap, button, primary) : ''; break;
+      case 'reportlab': mount.innerHTML = reportMasters ? reportMasters.renderReportLab(header, section, wrap, button, primary) : ''; break;
+      case 'masters': mount.innerHTML = reportMasters ? reportMasters.renderMasters(header, section, wrap, button, primary, id) : ''; break;
       case 'plan':
         mount.innerHTML = plan(id);
         allocation.update();
@@ -925,6 +941,7 @@ function createStudy() {
     if (companion?.handleInput(el)) return;
     if (playbook?.handleInput(el, render)) return;
     if (elderLog?.handleInput(el)) return;
+    if (macroAlloc?.handleInput(el)) return;
     if (el.id === 'study-subject') {
       showReading(record(route.split('/')[1]),{key:el.value,first:null},'study-dialogue');
     } else if (el.id === 'study-search') {
@@ -979,6 +996,9 @@ function createStudy() {
     if (playbook?.handleClick(action, id, sub, render)) return;
     if (mastersDossiers?.handleClick(action, id, sub, render)) return;
     if (elderLog?.handleClick(action, id, sub, render)) return;
+    if (guidePlaybook?.handleClick(action, id, sub, render)) return;
+    if (macroAlloc?.handleClick(action, id, sub, render)) return;
+    if (reportMasters?.handleClick(action, id, sub, render)) return;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {
       case 'dgroup':
@@ -1132,11 +1152,13 @@ function createStudy() {
   function getSearchPool() {
     const pb = playbook ? playbook.getSearchItems() : { industries: [], blindboxes: [] };
     const md = mastersDossiers ? mastersDossiers.getSearchItems() : { roundtable: [], dossiers: [] };
+    const rm = reportMasters ? reportMasters.getSearchItems() : { reportlab: [], masters: [] };
     return {
       industries: pb.industries,
       blindboxes: pb.blindboxes,
       roundtable: md.roundtable,
       dossiers: md.dossiers,
+      masters: rm.masters,
       blowups: sandbox ? sandbox.getSearchItems() : [],
       cases: cases.map(c => ({ id: c.id, title: c.title, group: c.group, text: `${c.lead} ${c.ask} ${c.evidence || ''}` })),
       trails: trails.map(w => ({ id: w.id, title: w.title, group: w.group, text: w.lead + ' ' + w.bridge })),
