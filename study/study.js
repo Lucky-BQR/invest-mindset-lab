@@ -36,6 +36,7 @@ function createStudy() {
   const elderLog = typeof createElderLog === 'function' ? createElderLog() : null;
   const guidePlaybook = typeof createGuidePlaybook === 'function' ? createGuidePlaybook() : null;
   const macroAlloc = typeof createMacroAllocLab === 'function' ? createMacroAllocLab() : null;
+  const valuationTrade = typeof createValuationTradeLab === 'function' ? createValuationTradeLab() : null;
   const reportMasters = typeof createReportMastersLab === 'function' ? createReportMastersLab({
     onImportToStockCheck: payload => {
       if (companion?.loadStock) {
@@ -48,7 +49,7 @@ function createStudy() {
   const allocation = allocationExercise();
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
-  const tabs = {guide:'🗺️ 使用指南', etflab:'📊 ETF配置台', macrolab:'🌊 宏观利率', reportlab:'🔍 年报逐行拆', masters:'🏛️ 8大宗师馆', daily:'⚡ 每日5分钟', blindbox:'⏳ 去名盲盒', industries:'🧭 行业图鉴', roundtable:'🪑 宗师圆桌', dossiers:'🧬 十年病例', elderlog:'📓 情绪日志', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const tabs = {guide:'🗺️ 使用指南', valuation:'⚖️ 估值与买卖', etflab:'📊 ETF配置台', macrolab:'🌊 宏观利率', reportlab:'🔍 年报逐行拆', masters:'🏛️ 8大宗师馆', daily:'⚡ 每日5分钟', blindbox:'⏳ 去名盲盒', industries:'🧭 行业图鉴', roundtable:'🪑 宗师圆桌', dossiers:'🧬 十年病例', elderlog:'📓 情绪日志', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -832,6 +833,7 @@ function createStudy() {
       case 'dossiers': mount.innerHTML = mastersDossiers ? mastersDossiers.renderDossiers(header, section, wrap, button, primary) : ''; break;
       case 'elderlog': mount.innerHTML = elderLog ? elderLog.renderElderLog(header, section, wrap, button, primary) : ''; break;
       case 'guide': mount.innerHTML = guidePlaybook ? guidePlaybook.renderGuide(header, section, wrap, button, primary) : ''; break;
+      case 'valuation': mount.innerHTML = valuationTrade ? valuationTrade.renderValuationTrade(header, section, wrap, button, primary) : ''; break;
       case 'etflab': mount.innerHTML = macroAlloc ? macroAlloc.renderEtfLab(header, section, wrap, button, primary) : ''; break;
       case 'macrolab': mount.innerHTML = macroAlloc ? macroAlloc.renderMacroLab(header, section, wrap, button, primary) : ''; break;
       case 'reportlab': mount.innerHTML = reportMasters ? reportMasters.renderReportLab(header, section, wrap, button, primary) : ''; break;
@@ -942,6 +944,7 @@ function createStudy() {
     if (playbook?.handleInput(el, render)) return;
     if (elderLog?.handleInput(el)) return;
     if (macroAlloc?.handleInput(el)) return;
+    if (valuationTrade?.handleInput(el)) return;
     if (el.id === 'study-subject') {
       showReading(record(route.split('/')[1]),{key:el.value,first:null},'study-dialogue');
     } else if (el.id === 'study-search') {
@@ -998,6 +1001,7 @@ function createStudy() {
     if (elderLog?.handleClick(action, id, sub, render)) return;
     if (guidePlaybook?.handleClick(action, id, sub, render)) return;
     if (macroAlloc?.handleClick(action, id, sub, render)) return;
+    if (valuationTrade?.handleClick(action, id, sub, render)) return;
     if (reportMasters?.handleClick(action, id, sub, render)) return;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {

@@ -1,8 +1,9 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['使用指南', 'ETF', '宏观利率', '年报拆解', '段永平', '去名盲盒', '情绪日志', '行业图鉴', '十年病例', 'EPV'];
+  const HOT_QUERIES = ['使用指南', '低估高估', '止盈止损', 'ETF', '宏观利率', '年报拆解', '段永平', '去名盲盒', '情绪日志', '十年病例'];
   const QUANT_TOOLS = [
     { id: 'guide', title: '🗺️ 全站新手使用指南 & 30 天手把手通关路线图', sub: '30 秒看懂五大板块怎么配合 · 3 套场景 SOP · 30 天可勾选打卡主线 · 手机 PWA 安装与备份教程', badge: '使用指南' },
+    { id: 'valuation', title: '⚖️ 估值温度计 & 买卖纪律实战台（低估/高估 · 止盈止损 · 分批建仓）', sub: '先分物种选尺子(PE/PB/PEG/百分位) · 排 4 大假低估陷阱 · 三把卖出硬钥匙决策树 · 金字塔分批建仓止盈表', badge: '估值买卖' },
     { id: 'etflab', title: '📊 资产配置 & ETF 实操手把手特训台', sub: '家庭三笔钱防火墙 · 永久/全天候/股债平衡 SVG 环形图与股灾压测 · 6 条挑基铁律与再平衡算账', badge: 'ETF配置' },
     { id: 'macrolab', title: '🌊 宏观周期、利率重力与资产定价仪表盘', sub: '美林投资时钟 4 象限互动罗盘 · 10 年国债利率杀估值模拟器 · 5 个免费宏观先行指标速查', badge: '宏观利率' },
     { id: 'reportlab', title: '🔍 真实年报逐行手把手拆解实训营（7 步通关）', sub: '茅台/苹果 10-K/康美三份真实年报切片对照 · 审计/扣非/存贷双高/应收存货/净现比/FCF 验真小测', badge: '年报拆解' },
@@ -321,6 +322,10 @@
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('guide')">
               <span>🗺️</span>
               <div><strong>全站新手使用指南 &amp; 30 天路线图</strong><small>不知道怎么用？3 分钟看懂并开始打卡</small></div>
+            </button>
+            <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('valuation')">
+              <span>⚖️</span>
+              <div><strong>估值温度计 &amp; 买卖纪律实战台</strong><small>一眼判低估高估 · 排假低估 · 什么时候卖</small></div>
             </button>
             <button type="button" class="gsearch-quick-card" onclick="closeGlobalSearch(); window.Study?.open('reportlab')">
               <span>🔍</span>

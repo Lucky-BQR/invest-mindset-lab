@@ -1208,3 +1208,30 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==================== v26.0 估值温度计 & 买卖纪律实战台 ==================== */
+.vt-sell-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+.vt-sell-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.vt-sell-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.vt-sell-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
