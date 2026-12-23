@@ -1,8 +1,10 @@
 // ==================== 全站统一命令搜索 (v12.0 · Ctrl+K / /) ====================
 (function () {
-  const HOT_QUERIES = ['使用指南', '低估高估', '止盈止损', 'ETF', '宏观利率', '年报拆解', '段永平', '去名盲盒', '情绪日志', '十年病例'];
+  const HOT_QUERIES = ['使用指南', '交易规则', '反收割', '低估高估', '止盈止损', 'ETF', '宏观利率', '年报拆解', '段永平', '去名盲盒'];
   const QUANT_TOOLS = [
     { id: 'guide', title: '🗺️ 全站新手使用指南 & 30 天手把手通关路线图', sub: '30 秒看懂五大板块怎么配合 · 3 套场景 SOP · 30 天可勾选打卡主线 · 手机 PWA 安装与备份教程', badge: '使用指南' },
+    { id: 'rules', title: '📘 零基础交易规则 & 省钱避坑手册（佣金 · 除权红利税 · 限价单 · 逆回购）', sub: '场内 vs 场外 · 万一佣金与最低 5 元陷阱算账 · 持股红利税 20%/10%/0% · A/港/美三地交易制度速查', badge: '交易规则' },
+    { id: 'antiscam', title: '🚫 散户 10 大归零血泪坑 · 反收割避雷馆', sub: '两融杠杆强平 · QDII 高溢价 · 可转债强赎忘转股 · 冠军基魔咒 · 高息杀猪盘 · ST 退市 · 盲目做 T', badge: '反收割' },
     { id: 'valuation', title: '⚖️ 估值温度计 & 买卖纪律实战台（低估/高估 · 止盈止损 · 分批建仓）', sub: '先分物种选尺子(PE/PB/PEG/百分位) · 排 4 大假低估陷阱 · 三把卖出硬钥匙决策树 · 金字塔分批建仓止盈表', badge: '估值买卖' },
     { id: 'etflab', title: '📊 资产配置 & ETF 实操手把手特训台', sub: '家庭三笔钱防火墙 · 永久/全天候/股债平衡 SVG 环形图与股灾压测 · 6 条挑基铁律与再平衡算账', badge: 'ETF配置' },
     { id: 'macrolab', title: '🌊 宏观周期、利率重力与资产定价仪表盘', sub: '美林投资时钟 4 象限互动罗盘 · 10 年国债利率杀估值模拟器 · 5 个免费宏观先行指标速查', badge: '宏观利率' },
@@ -195,6 +197,16 @@
           icon: '🏛️',
           total: masterHits.length,
           items: masterHits.slice(0, 4).map(x => ({ type: 'master', id: x.id, title: x.title, sub: x.text, badge: x.group }))
+        });
+      }
+
+      const scamHits = (pool.antiscam || []).filter(x => matchText(`${x.title} ${x.group} ${x.text}`));
+      if (scamHits.length) {
+        groups.push({
+          title: '散户 10 大反收割避雷馆',
+          icon: '🚫',
+          total: scamHits.length,
+          items: scamHits.slice(0, 4).map(x => ({ type: 'antiscam', id: x.id, title: x.title, sub: x.text, badge: x.group }))
         });
       }
 
@@ -454,6 +466,9 @@
         break;
       case 'master':
         window.Study?.open('masters/' + item.id);
+        break;
+      case 'antiscam':
+        window.Study?.open('antiscam/' + item.id);
         break;
     }
   }

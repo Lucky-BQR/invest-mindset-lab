@@ -1,6 +1,6 @@
-// ==================== 知行认知 · PWA 离线缓存引擎 (v26.0) ====================
-// 策略：HTML/JS/CSS 采用 Network-First（在线永拿最新版，断网无缝回退离线缓存）；图片采用 Cache-First
-const CACHE_NAME = 'zhixing-invest-pwa-v26-0';
+// ==================== 知行认知 · PWA 离线缓存与秒刷新引擎 (v27.0) ====================
+// 策略：HTML 导航采用 no-cache 强校验网络优先（彻底消除 GitHub Pages 10 分钟旧缓存），断网无缝回退离线缓存；图片采用 Cache-First
+const CACHE_NAME = 'zhixing-invest-pwa-v27-0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -59,6 +59,7 @@ const CORE_ASSETS = [
   './study/guide-playbook.js',
   './study/macro-alloc.js',
   './study/valuation-trade.js',
+  './study/rules-antiscam.js',
   './study/report-masters.js',
   './study/plan.js',
   './study/materials.js',
@@ -70,7 +71,7 @@ self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
-      Promise.allSettled(CORE_ASSETS.map(url => cache.add(url)))
+      Promise.allSettled(CORE_ASSETS.map(url => cache.add(new Request(url, { cache: 'reload' }))))
     )
   );
 });
@@ -103,9 +104,11 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML / JS / CSS：网络优先，断网或超时自动无缝回退离线缓存
+  // HTML 导航使用 no-cache 绕开 GitHub Pages 10 分钟 HTTP 磁盘缓存，确保刷新即见最新版；断网自动回退离线缓存
+  const isNav = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+  const netReq = isNav ? new Request(req, { cache: 'no-cache' }) : req;
   event.respondWith(
-    fetch(req)
+    fetch(netReq)
       .then(res => {
         if (res && res.ok) {
           const copy = res.clone();
