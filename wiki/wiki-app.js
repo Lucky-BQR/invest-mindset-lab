@@ -317,7 +317,6 @@ function renderWikiContent() {
 
   stage.innerHTML =
     singleDomHeader +
-    renderWikiPagerHtml(totalItems, curPage, totalPages, false) +
     cardsGridHtml +
     renderWikiPagerHtml(totalItems, curPage, totalPages, true);
 }

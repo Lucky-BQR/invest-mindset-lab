@@ -940,7 +940,7 @@ function createInvestSandbox() {
     ) +
     sectionFn(`02 · 法医解剖档案（当前命中 ${list.length} 宗）`, '先看事前红灯，再展开复盘当时抄底者的致命幻觉',
       list.length
-        ? `${buPager}<div class="blowup-grid">${cardsHtml}</div>${buPager}`
+        ? `<div class="blowup-grid">${cardsHtml}</div>${buPager}`
         : `<p class="study-text">当前筛选组合暂无档案，点击上方「全部市场 / 全部雷型」即可查看全部 ${BLOWUPS.length} 宗经典暴雷全案。</p>`
     );
   }

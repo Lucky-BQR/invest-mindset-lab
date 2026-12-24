@@ -375,7 +375,7 @@ function createStudy() {
     const cur = Math.max(1, pages.debates || 1);
     const pager = renderStudyPager('debates', filtered.length, pageSize);
     const slice = filtered.slice((cur - 1) * pageSize, cur * pageSize);
-    return pager + grid(slice.map(k => {
+    return grid(slice.map(k => {
       const p = readings[k];
       const tag = coreSet.has(k) ? '核心经典对读' : '专题研读对读';
       const seen = debateSession[k]?.revealed ? ' · 本次已交锋' : '';
@@ -602,7 +602,6 @@ function createStudy() {
         <div class="ui-seg-bar" role="tablist">${tags.map(tag => `<button type="button" class="ui-seg-item ${tag === filters[tab] ? 'is-active' : ''}" data-study="filter/${tag}">${h(tag || '全部')}</button>`).join('')}</div>
         ${isWorld ? '' : `<button type="button" class="ui-text-action" data-study="plan">🧮 资产配置方案推演 →</button>`}
       </div>` +
-      pager +
       grid(slice.map(x => {
         if (isWorld) {
           const subjects = x.steps.map(([id]) => terms.get(id).domainName.split(/[（·/]/)[0]).join(' → ');

@@ -321,7 +321,7 @@ function renderHeroCockpit() {
         <!-- 中途腰斩断崖虚线 -->
         <path d="M 34,146 C 95,144 140,136 178,125 L 194,142 C 258,136 325,118 388,88" fill="none" stroke="var(--danger)" stroke-width="2.1" stroke-dasharray="5 4"/>
         <circle cx="186" cy="134" r="3.8" fill="var(--danger)"/>
-        <text x="386" y="130" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--danger)">一次 -50% 大亏 · 收益蒸发过半</text>
+        <text x="388" y="143" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--danger)">一次 -50% 大亏 · 收益蒸发过半</text>
         <text x="34" y="172" font-size="10.5" fill="var(--text-light)">第 0 年</text>
         <text x="178" y="172" text-anchor="middle" font-size="10.5" fill="var(--gold-text)">前10年平淡蓄力</text>
         <text x="392" y="172" text-anchor="end" font-size="10.5" fill="var(--text-light)">第 20 年</text>
@@ -484,7 +484,6 @@ function renderCoursesHall() {
     </div>
   `;
 
-  if (topEl) topEl.innerHTML = buildPager(false);
   if (botEl) botEl.innerHTML = buildPager(true);
   grid.innerHTML = visibleVols.map(renderVolumeCardHtml).join('');
 }

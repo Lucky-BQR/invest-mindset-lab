@@ -1,6 +1,6 @@
 // ==================== 知行认知 · PWA 离线缓存与秒刷新引擎 (v27.0) ====================
 // 策略：HTML 导航采用 no-cache 强校验网络优先（彻底消除 GitHub Pages 10 分钟旧缓存），断网无缝回退离线缓存；图片采用 Cache-First
-const CACHE_NAME = 'zhixing-invest-pwa-v35-0';
+const CACHE_NAME = 'zhixing-invest-pwa-v35-1';
 const CORE_ASSETS = [
   './',
   './index.html',
