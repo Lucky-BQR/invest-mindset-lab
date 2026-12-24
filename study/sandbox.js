@@ -403,9 +403,10 @@ function createInvestSandbox() {
       ? `✅ 当前配置合计正好 100%（权益暴露 ${btState.w[0] + btState.w[1]}% ／ 固收现金防守 ${btState.w[2] + btState.w[3]}%）`
       : `⚠️ 当前配置合计 ${wSum}%（建议微调至 100%，引擎已自动按比例归一化模拟）`;
 
-    const scenarioBtns = SCENARIOS.map(s =>
-      `<button type="button" class="kg-link-chip ${s.id === btState.scenarioId ? 'study-current' : ''}" data-study="bt-sc/${s.id}">${h(s.name)}</button>`
+    const scOpts = SCENARIOS.map(s =>
+      `<option value="${s.id}" ${s.id === btState.scenarioId ? 'selected' : ''}>${h(s.name)}</option>`
     ).join('');
+    const scenarioBtns = `<div class="deck-select-wrap" style="margin-bottom:10px;"><select class="deck-select" data-study-jump="bt-sc" aria-label="选择历史极端压力剧本">${scOpts}</select></div>`;
 
     const presetBtns = PRESETS.map(p =>
       `<button type="button" class="kg-link-chip" data-study="bt-preset/${p.id}">${h(p.label)}</button>`
@@ -433,7 +434,7 @@ function createInvestSandbox() {
     const profitPct = (totalProfit / sim.invested) * 100;
 
     return headerFn(
-      '交互式模拟仓位回测沙盘',
+      'backtest',
       '📈 穿越牛熊仓位回测演练场',
       '别等真金白银亏掉 40% 才测试自己的风险承受力！在这里自选 5 大历史极端剧本、自由配置股债红利现金比例与定投，同屏直击「机械纪律再平衡」与「人性追涨杀跌」的残酷收益剪刀差。',
       `5 大极端牛熊剧本 · 3 条曲线同屏对比 · 实时计算最大回撤与水下煎熬月数`
@@ -842,6 +843,8 @@ function createInvestSandbox() {
     try { localStorage.setItem(BLOWUP_KEY, JSON.stringify([...studiedBlowups])); } catch {}
   }
 
+  let blowupPage = 1;
+
   function renderBlowups(headerFn, sectionFn, wrapFn, btnFn) {
     const markets = ['ALL', 'A股', '港股', '美股'];
     const types = ['ALL', '财务造假', '债务杠杆', '商业泡沫', '治理失控'];
@@ -859,14 +862,34 @@ function createInvestSandbox() {
       (blowupFilter.type === 'ALL' || b.type === blowupFilter.type)
     );
 
-    const mBtns = markets.map(m =>
-      `<button type="button" class="kg-link-chip ${blowupFilter.market === m ? 'study-current' : ''}" data-study="bu-m/${m}">${marketLabels[m]}</button>`
-    ).join('');
-    const tBtns = types.map(t =>
-      `<button type="button" class="kg-link-chip ${blowupFilter.type === t ? 'study-current' : ''}" data-study="bu-t/${t}">${typeLabels[t]}</button>`
-    ).join('');
+    const mBtns = `<div class="ui-seg-bar" role="tablist" aria-label="暴雷市场筛选">${markets.map(m =>
+      `<button type="button" class="ui-seg-item ${blowupFilter.market === m ? 'is-active' : ''}" data-study="bu-m/${m}">${marketLabels[m]}</button>`
+    ).join('')}</div>`;
+    const tBtns = `<div class="ui-seg-bar" role="tablist" aria-label="暴雷类型筛选">${types.map(t =>
+      `<button type="button" class="ui-seg-item ${blowupFilter.type === t ? 'is-active' : ''}" data-study="bu-t/${t}">${typeLabels[t]}</button>`
+    ).join('')}</div>`;
 
-    const cardsHtml = list.map(b => {
+    const pageSize = 4;
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (blowupPage > totalPages) blowupPage = totalPages;
+    const curPage = Math.max(1, blowupPage);
+    const pageList = list.slice((curPage - 1) * pageSize, curPage * pageSize);
+
+    const buPager = totalPages > 1 ? `
+      <div class="wiki-pager-bar">
+        <div class="wpager-info">共 <strong>${list.length}</strong> 宗暴雷案 · 第 <strong>${curPage} / ${totalPages}</strong> 页</div>
+        <div class="wpager-controls">
+          <button type="button" class="wpager-btn" ${curPage <= 1 ? 'disabled' : ''} data-study="bu-page/${curPage - 1}">← 上一页</button>
+          <div class="wpager-nums">
+            ${Array.from({ length: totalPages }, (_, i) => i + 1).map(p =>
+              `<button type="button" class="wpager-num ${p === curPage ? 'active' : ''}" data-study="bu-page/${p}">${p}</button>`
+            ).join('')}
+          </div>
+          <button type="button" class="wpager-btn" ${curPage >= totalPages ? 'disabled' : ''} data-study="bu-page/${curPage + 1}">下一页 →</button>
+        </div>
+      </div>` : '';
+
+    const cardsHtml = pageList.map(b => {
       const done = studiedBlowups.has(b.id);
       return `
         <article class="info-card blowup-card ${done ? 'is-studied' : ''}">
@@ -895,26 +918,29 @@ function createInvestSandbox() {
           </details>
 
           <div class="blowup-rule"><strong>🛡️ 一句话排雷铁律：</strong>${h(b.rule)}</div>
-          <div class="kg-links-wrap" style="margin-top:12px;">
-            <button type="button" class="kg-link-chip ${done ? 'study-current' : ''}" data-study="bu-toggle/${b.id}">${done ? '✅ 已刻入排雷雷达（点击撤销）' : '⬜ 标记已掌握排雷法则'}</button>
-            ${btnFn('lesson/lesson' + b.lesson, `📖 第 ${b.lesson} 课深读`)}
-            ${btnFn('tools', '📐 打开排雷量化工具')}
+          <div class="ui-footnote-bar" style="margin-top:12px;">
+            <button type="button" class="ui-check-link ${done ? 'is-done' : ''}" data-study="bu-toggle/${b.id}">${done ? '✅ 已刻入雷达' : '○ 标记已掌握'}</button>
+            <div class="ufb-right">
+              <button type="button" class="ui-inline-ref" data-study="lesson/lesson${b.lesson}">📖 第 ${b.lesson} 课</button>
+              <span class="ui-dot">·</span>
+              <button type="button" class="ui-text-action" data-study="tools">量化排雷 →</button>
+            </div>
           </div>
         </article>`;
     }).join('');
 
     return headerFn(
-      'A/港/美股历史经典暴雷博物馆',
+      'blowups',
       `💣 资本市场法医解剖室（${BLOWUPS.length} 宗世纪暴雷全案）`,
       `别人用数千亿真金白银换来的血泪学费，我们在这里免费解剖！每一宗千亿白马或明星银行崩盘事前都在资产负债表与现金流量表里拉响过刺耳警报——把这 ${BLOWUPS.length} 张法医档案刻进大脑，终身绕开九成致命地雷。`,
       `已刻入排雷雷达：${studiedBlowups.size} / ${BLOWUPS.length} 宗 · 横跨 A 股 / 港股 / 美股`
     ) +
     sectionFn('01 · 双维检索暴雷档案', '按市场与雷型快速筛查同类型历史惨案',
-      `<div style="margin-bottom:8px;">${wrapFn(mBtns)}</div><div>${wrapFn(tBtns)}</div>`
+      `<div style="display:flex; flex-direction:column; gap:8px;">${mBtns}${tBtns}</div>`
     ) +
     sectionFn(`02 · 法医解剖档案（当前命中 ${list.length} 宗）`, '先看事前红灯，再展开复盘当时抄底者的致命幻觉',
       list.length
-        ? `<div class="blowup-grid">${cardsHtml}</div>`
+        ? `${buPager}<div class="blowup-grid">${cardsHtml}</div>${buPager}`
         : `<p class="study-text">当前筛选组合暂无档案，点击上方「全部市场 / 全部雷型」即可查看全部 ${BLOWUPS.length} 宗经典暴雷全案。</p>`
     );
   }
@@ -940,13 +966,20 @@ function createInvestSandbox() {
       renderFn();
       return true;
     }
+    if (action === 'bu-page') {
+      blowupPage = Number(id) || 1;
+      renderFn();
+      return true;
+    }
     if (action === 'bu-m') {
       blowupFilter.market = id || 'ALL';
+      blowupPage = 1;
       renderFn();
       return true;
     }
     if (action === 'bu-t') {
       blowupFilter.type = id || 'ALL';
+      blowupPage = 1;
       renderFn();
       return true;
     }

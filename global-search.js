@@ -118,23 +118,29 @@
       }
     }
 
-    // 2. 全领域词条 (478)
+    // 2. 全领域词条 (574 · 含跨界金融同构映射检索)
     if (typeof getAllWikiTerms === 'function') {
-      const wikiHits = getAllWikiTerms().filter(t =>
-        matchText(`${t.name} ${t.group} ${t.domainName} ${t.source} ${t.summary} ${t.detail || ''}`)
-      );
+      const wikiHits = getAllWikiTerms().filter(t => {
+        const br = window.WikiFinanceBridge?.getTermBridge(t.id);
+        const brTxt = br ? `${br.lens} ${br.themes.map(x => x.name).join(' ')}` : '';
+        return matchText(`${t.name} ${t.group} ${t.domainName} ${t.source} ${t.summary} ${t.detail || ''} ${brTxt}`);
+      });
       if (wikiHits.length) {
         groups.push({
-          title: '全领域词条库',
+          title: '全领域词条库（含跨界金融同构）',
           icon: '📚',
           total: wikiHits.length,
-          items: wikiHits.slice(0, 6).map(t => ({
-            type: 'wiki',
-            id: t.id,
-            title: t.name,
-            sub: `${t.domainName} · ${t.summary}`,
-            badge: t.group
-          }))
+          items: wikiHits.slice(0, 6).map(t => {
+            const br = window.WikiFinanceBridge?.getTermBridge(t.id);
+            const finHint = br && !br.isInvest ? ` ｜ 💰 ${br.lens}` : '';
+            return {
+              type: 'wiki',
+              id: t.id,
+              title: t.name,
+              sub: `${t.domainName} · ${t.summary}${finHint}`,
+              badge: br ? `${br.primaryTheme.icon} ${br.primaryTheme.short}` : t.group
+            };
+          })
         });
       }
     }

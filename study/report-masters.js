@@ -298,15 +298,18 @@ function createReportMastersLab(opts = {}) {
     const st = STEPS[activeStep] || STEPS[0];
     const doneSteps = STEPS.filter(s => quizStore['s' + s.step] === 'ok').length;
 
-    const sampleTabs = `<div class="kg-links-wrap" style="margin-bottom:10px;">${Object.values(SAMPLES).map(sp => {
-      const cls = sp.id === sample.id ? 'kg-link-chip study-current' : 'kg-link-chip';
+    const sampleTabs = `<div class="rep-sample-seg">${Object.values(SAMPLES).map(sp => {
+      const cls = sp.id === sample.id ? 'rep-seg-btn is-active' : 'rep-seg-btn';
       return `<button type="button" class="${cls}" data-study="rep-sample/${sp.id}">${h(sp.short)}</button>`;
     }).join('')}</div>`;
 
-    const stepTabs = `<div class="kg-links-wrap">${STEPS.map((s, idx) => {
+    const stepTabs = `<div class="rep-step-rail">${STEPS.map((s, idx) => {
       const passed = quizStore['s' + s.step] === 'ok';
-      const cls = idx === activeStep ? 'kg-link-chip study-current' : 'kg-link-chip';
-      return `<button type="button" class="${cls}" data-study="rep-step/${idx}">${passed ? '✅ ' : ''}Step ${s.step}</button>`;
+      const cls = ['rep-rail-node', idx === activeStep ? 'is-active' : '', passed ? 'is-done' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-study="rep-step/${idx}">
+        <span class="rrn-dot">${passed ? '✓' : s.step}</span>
+        <span class="rrn-lbl">Step ${s.step}</span>
+      </button>`;
     }).join('')}</div>`;
 
     const rows = st.rows[sample.id] || [];
@@ -513,10 +516,22 @@ function createReportMastersLab(opts = {}) {
   function renderMasters(headerFn, sectionFn, wrapFn, btnFn, primaryFn, targetId) {
     if (targetId && MASTERS.some(m => m.id === targetId)) activeMaster = targetId;
     const cur = MASTERS.find(m => m.id === activeMaster) || MASTERS[0];
-    const tabsHtml = `<div class="kg-links-wrap">${MASTERS.map(m => {
-      const cls = m.id === cur.id ? 'kg-link-chip study-current' : 'kg-link-chip';
-      return `<button type="button" class="${cls}" data-study="mas-pick/${m.id}">${h(m.name)}</button>`;
-    }).join('')}</div>`;
+    const mIdx = MASTERS.findIndex(m => m.id === cur.id);
+    const prevM = MASTERS[(mIdx - 1 + MASTERS.length) % MASTERS.length];
+    const nextM = MASTERS[(mIdx + 1) % MASTERS.length];
+    const mOpts = MASTERS.map((m, i) =>
+      `<option value="${m.id}" ${m.id === cur.id ? 'selected' : ''}>0${i + 1} · ${h(m.name)}（${h(m.badge)}）</option>`
+    ).join('');
+    const tabsHtml = `
+      <div class="deck-switcher">
+        <div class="deck-bar">
+          <button type="button" class="deck-step-btn" data-study="mas-pick/${prevM.id}">← 上一位</button>
+          <div class="deck-select-wrap">
+            <select class="deck-select" data-study-jump="mas-pick" aria-label="选择投资宗师档案">${mOpts}</select>
+          </div>
+          <button type="button" class="deck-step-btn" data-study="mas-pick/${nextM.id}">下一位 →</button>
+        </div>
+      </div>`;
 
     const rulesHtml = `<ol class="guide-sop-list" style="margin-top:8px;">${cur.rules.map(r => `<li>${h(r)}</li>`).join('')}</ol>`;
     const lessonBtns = cur.lessons.map(n => btnFn('lesson/lesson' + n, `📖 精读第 ${n} 课`)).join('');

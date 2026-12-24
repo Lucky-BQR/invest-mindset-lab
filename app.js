@@ -194,7 +194,7 @@ function switchView(viewName) {
   if (target) target.classList.add('active');
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    const isCourseTab = btn.dataset.view === 'courses' && (viewName.startsWith('lesson') || viewName === 'volume');
+    const isCourseTab = btn.dataset.view === 'courses' && (viewName === 'courses' || viewName.startsWith('lesson') || viewName === 'volume');
     btn.classList.toggle('active', btn.dataset.view === viewName || isCourseTab);
   });
 
@@ -212,7 +212,7 @@ function switchView(viewName) {
   const tabNotes = document.getElementById('tab-notes');
   if (tabHome && tabCourses && tabNotes) {
     tabHome.classList.toggle('active', viewName === 'home');
-    tabCourses.classList.toggle('active', viewName.startsWith('lesson') || viewName === 'volume');
+    tabCourses.classList.toggle('active', viewName === 'courses' || viewName.startsWith('lesson') || viewName === 'volume');
     if (tabStudy) tabStudy.classList.toggle('active', viewName === 'study');
     if (tabGraph) tabGraph.classList.toggle('active', viewName === 'graph');
     tabNotes.classList.toggle('active', viewName === 'notes');
@@ -226,9 +226,12 @@ function switchView(viewName) {
     if (typeof renderBackupCenter === 'function') renderBackupCenter();
   } else if (viewName === 'graph' && typeof initKnowledgeGraph === 'function') {
     initKnowledgeGraph();
+  } else if (viewName === 'courses') {
+    renderCoursesHall();
   }
   if (viewName === 'home') {
     renderBookshelf();
+    renderHeroCockpit();
     syncDashboardKPIs();
   }
   window.Study?.onView(viewName, target);
@@ -272,40 +275,229 @@ function renderMobileSheetList() {
   }).join('');
 }
 
-// ==================== 藏书楼六卷大厅 & 独立卷宗目录页 ====================
+// ==================== 首页 Hero 原生黑金三大铁律交互图谱舱 + 首页单行精选4卷 & 独立40卷藏书楼大厅 ====================
 let activeVolumeNum = 1;
+let heroLensIdx = 0;
 
+function pickHeroLens(idx) {
+  heroLensIdx = Number(idx) || 0;
+  renderHeroCockpit();
+}
+
+function renderHeroCockpit() {
+  const box = document.getElementById('heroInteractiveStage');
+  if (!box) return;
+
+  const tabs = [
+    { label: '① 十年复利雪坡', lesson: 'lesson1', cta: '去第 1 课拉复利滑块 →' },
+    { label: '② 6 折安全边际', lesson: 'lesson4', cta: '去第 4 课测黑天鹅承重 →' },
+    { label: '③ 大亏回本陷阱', lesson: 'lesson1', cta: '去测回撤杀伤力计算器 →' }
+  ];
+  const cur = tabs[heroLensIdx] || tabs[0];
+
+  let svgStage = '';
+  let caption = '';
+
+  if (heroLensIdx === 0) {
+    svgStage = `
+      <svg viewBox="0 0 420 192" role="img" aria-label="长坡厚雪复利曲线 vs 中途大亏50%断崖对照图">
+        <defs>
+          <linearGradient id="hcGreenArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        <line x1="34" y1="42" x2="392" y2="42" stroke="var(--border)" stroke-dasharray="3 4"/>
+        <line x1="34" y1="96" x2="392" y2="96" stroke="var(--border)" stroke-dasharray="3 4"/>
+        <line x1="34" y1="152" x2="392" y2="152" stroke="var(--border-strong)"/>
+        <!-- 第10年分水岭 -->
+        <line x1="178" y1="24" x2="178" y2="152" stroke="var(--gold)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <text x="184" y="34" font-size="10.5" font-weight="700" fill="var(--gold-text)">第 10 年起飞分水岭</text>
+        <!-- 稳健复利主曲线 -->
+        <path d="M 34,146 C 125,143 245,118 388,26 L 388,152 L 34,152 Z" fill="url(#hcGreenArea)"/>
+        <path d="M 34,146 C 125,143 245,118 388,26" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="388" cy="26" r="4.5" fill="var(--primary)"/>
+        <text x="380" y="19" text-anchor="end" font-size="11" font-weight="800" fill="var(--primary)">稳健复利 · 16.4 倍</text>
+        <!-- 中途腰斩断崖虚线 -->
+        <path d="M 34,146 C 95,144 140,136 178,125 L 194,142 C 258,136 325,118 388,88" fill="none" stroke="var(--danger)" stroke-width="2.1" stroke-dasharray="5 4"/>
+        <circle cx="186" cy="134" r="3.8" fill="var(--danger)"/>
+        <text x="386" y="130" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--danger)">一次 -50% 大亏 · 收益蒸发过半</text>
+        <text x="34" y="172" font-size="10.5" fill="var(--text-light)">第 0 年</text>
+        <text x="178" y="172" text-anchor="middle" font-size="10.5" fill="var(--gold-text)">前10年平淡蓄力</text>
+        <text x="392" y="172" text-anchor="end" font-size="10.5" fill="var(--text-light)">第 20 年</text>
+      </svg>`;
+    caption = '复利真正的秘密不在暴利，而在熬过前 10 年的平淡，并终身避开那一次腰斩悬崖。';
+  } else if (heroLensIdx === 1) {
+    svgStage = `
+      <svg viewBox="0 0 420 192" role="img" aria-label="内在价值斜线与市场先生情绪钟摆安全边际图">
+        <line x1="32" y1="142" x2="388" y2="46" stroke="var(--primary)" stroke-width="2.6" stroke-dasharray="7 5"/>
+        <text x="386" y="36" text-anchor="end" font-size="11" font-weight="800" fill="var(--primary)">企业内在价值（随现金流稳步抬升）</text>
+        <path d="M 32,130 Q 104,28 174,118 T 300,140 T 388,38" fill="none" stroke="var(--gold)" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="104" cy="70" r="5" fill="var(--danger)"/>
+        <rect x="46" y="36" width="116" height="21" rx="10.5" fill="var(--danger-soft)" stroke="var(--danger-border)"/>
+        <text x="104" y="50" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--danger)">狂热泡沫区 · 坚决不追</text>
+        <circle cx="288" cy="138" r="6" fill="var(--primary)"/>
+        <rect x="210" y="151" width="156" height="23" rx="11.5" fill="var(--primary-soft)" stroke="var(--primary-soft-border)"/>
+        <text x="288" y="166" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--primary)">★ 6 折恐慌错杀区（厚安全垫）</text>
+      </svg>`;
+    caption = '盯住“市场先生”的皮夹子而非脑瓜子：用 60 万买价值 100 万的好生意，就算算错 30% 依然不亏。';
+  } else {
+    svgStage = `
+      <svg viewBox="0 0 420 192" role="img" aria-label="亏损幅度与回本所需涨幅非线性放大对照图">
+        ${[
+          { y: 34, loss: '跌 -20%', need: '需涨 +25%', w1: 56, w2: 70, col: 'var(--primary)' },
+          { y: 84, loss: '跌 -50%', need: '需涨 +100%（翻1倍）', w1: 110, w2: 175, col: 'var(--gold)' },
+          { y: 134, loss: '跌 -75%', need: '需涨 +300%（翻3倍！）', w1: 150, w2: 285, col: 'var(--danger)' }
+        ].map(r => `
+          <text x="24" y="${r.y + 13}" font-size="11.5" font-weight="800" fill="var(--text)">${r.loss}</text>
+          <rect x="86" y="${r.y}" width="${r.w2}" height="20" rx="6" fill="${r.col}" opacity="0.22" stroke="${r.col}" stroke-width="1.2"/>
+          <rect x="86" y="${r.y}" width="${r.w1}" height="20" rx="6" fill="${r.col}" opacity="0.82"/>
+          <text x="${94 + r.w2}" y="${r.y + 14}" font-size="11" font-weight="800" fill="${r.col}">${r.need}</text>
+        `).join('')}
+        <text x="24" y="177" font-size="10.5" fill="var(--text-light)">巴菲特第一铁律：永远不要亏大钱；第二铁律：永远记住第一条。</text>
+      </svg>`;
+    caption = '亏损与回本极度不对称：亏 50% 要涨 100% 才能回原点，防住一次归零胜过抓十只牛股。';
+  }
+
+  box.innerHTML = `
+    <div class="hcc-top">
+      <span class="hcc-kicker">✦ 认知直觉沙盘 · 点选切换铁律</span>
+      <div class="hcc-tabs" role="tablist">
+        ${tabs.map((t, i) => `<button type="button" class="hcc-tab ${i === heroLensIdx ? 'is-active' : ''}" onclick="pickHeroLens(${i})">${t.label}</button>`).join('')}
+      </div>
+    </div>
+    <div class="hcc-stage">${svgStage}</div>
+    <div class="hcc-foot">
+      <p>${escapeHtml(caption)}</p>
+      <button type="button" class="hcc-link" onclick="switchView('${cur.lesson}')">${cur.cta}</button>
+    </div>
+  `;
+}
+
+function renderVolumeCardHtml(vm) {
+  const volLessons = LESSONS.filter(l => l.vol === vm.vol);
+  const doneCnt = volLessons.filter(l => Boolean(appState.completed[l.id])).length;
+  const pct = volLessons.length ? Math.round((doneCnt / volLessons.length) * 100) : 0;
+  return `
+    <article class="volume-card ${vm.featured ? 'volume-card-featured' : ''}" onclick="openVolumePage(${vm.vol})">
+      <span class="volume-roman" aria-hidden="true">${vm.roman}</span>
+      <div>
+        <div class="volume-card-top">
+          <span class="volume-tag">${vm.tag} · ${volLessons.length} 课</span>
+        </div>
+        <h3>${escapeHtml(vm.shortTitle)}</h3>
+        <p>${escapeHtml(vm.sub)}</p>
+      </div>
+      <div class="volume-progress-wrap">
+        <div class="volume-progress-row">
+          <span>已修习 ${doneCnt} / ${volLessons.length} 课</span>
+          <strong>${doneCnt === volLessons.length ? '已通关 ✓' : '翻阅本卷 →'}</strong>
+        </div>
+        <div class="volume-bar-track">
+          <div class="volume-bar-fill" style="width: ${pct}%;"></div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+// 首页仅渲染精选第一行（前 4 卷基石）
 function renderBookshelf() {
   const grid = document.getElementById('bookshelfGrid');
   if (!grid) return;
+  grid.innerHTML = VOLUMES_META.slice(0, 4).map(renderVolumeCardHtml).join('');
+}
 
-  grid.innerHTML = VOLUMES_META.map(vm => {
+// 独立一级模块：🏛️ 藏书楼 40 卷大厅（支持秒搜、阵营筛选与清爽每页 12 卷分页）
+let coursesHallFilter = 'all'; // 'all' | 'classic' | 'special' | 'progress'
+let coursesHallQuery = '';
+let coursesHallPage = 1;
+
+function setCoursesHallFilter(flt, btnEl) {
+  coursesHallFilter = flt || 'all';
+  coursesHallPage = 1;
+  document.querySelectorAll('.courses-filter-seg .rep-seg-btn').forEach(b => b.classList.toggle('is-active', b === btnEl));
+  renderCoursesHall();
+}
+
+function onCoursesHallSearch(val) {
+  coursesHallQuery = String(val || '');
+  coursesHallPage = 1;
+  renderCoursesHall();
+}
+
+function setCoursesHallPage(p, scroll = false) {
+  coursesHallPage = Number(p) || 1;
+  renderCoursesHall();
+  if (scroll) {
+    document.getElementById('view-courses')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function renderCoursesHall() {
+  const grid = document.getElementById('coursesHallGrid');
+  if (!grid) return;
+
+  const q = coursesHallQuery.trim().toLowerCase();
+  const filtered = VOLUMES_META.filter(vm => {
     const volLessons = LESSONS.filter(l => l.vol === vm.vol);
     const doneCnt = volLessons.filter(l => Boolean(appState.completed[l.id])).length;
-    const pct = volLessons.length ? Math.round((doneCnt / volLessons.length) * 100) : 0;
-    return `
-      <article class="volume-card ${vm.featured ? 'volume-card-featured' : ''}" onclick="openVolumePage(${vm.vol})">
-        <span class="volume-roman" aria-hidden="true">${vm.roman}</span>
-        <div>
-          <div class="volume-card-top">
-            <span class="volume-tag">${vm.tag} · ${volLessons.length} 课</span>
-          </div>
-          <h3>${escapeHtml(vm.shortTitle)}</h3>
-          <p>${escapeHtml(vm.sub)}</p>
+    if (coursesHallFilter === 'classic' && vm.vol > 16) return false;
+    if (coursesHallFilter === 'special' && vm.vol <= 16) return false;
+    if (coursesHallFilter === 'progress' && doneCnt === 0) return false;
+    if (!q) return true;
+    const lessonText = volLessons.map(l => `${l.title} ${l.source} ${l.desc}`).join(' ');
+    const hay = `${vm.tag} ${vm.shortTitle} ${vm.title} ${vm.sub} ${lessonText}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  const topEl = document.getElementById('coursesHallPagerTop');
+  const botEl = document.getElementById('coursesHallPagerBottom');
+
+  if (!filtered.length) {
+    if (topEl) topEl.innerHTML = '';
+    if (botEl) botEl.innerHTML = '';
+    grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:48px 20px; color:var(--text-muted); background:var(--surface); border:1px dashed var(--border-strong); border-radius:16px;">未找到匹配的卷宗，换个搜索词或切换上方分类试试吧～</div>`;
+    return;
+  }
+
+  const pageSize = 12;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  if (coursesHallPage > totalPages) coursesHallPage = totalPages;
+  const curPage = Math.max(1, coursesHallPage);
+  const visibleVols = filtered.slice((curPage - 1) * pageSize, curPage * pageSize);
+
+  const buildPager = isBottom => totalPages <= 1 ? '' : `
+    <div class="wiki-pager-bar" style="margin-bottom:${isBottom ? '0' : '16px'};">
+      <div class="wpager-info">
+        匹配 <strong>${filtered.length}</strong> 卷 · 第 <strong>${curPage} / ${totalPages}</strong> 页
+      </div>
+      <div class="wpager-controls">
+        <button type="button" class="wpager-btn" ${curPage <= 1 ? 'disabled' : ''} onclick="setCoursesHallPage(${curPage - 1}, ${isBottom})">← 上一页</button>
+        <div class="wpager-nums">
+          ${Array.from({ length: totalPages }, (_, i) => i + 1).map(p =>
+            `<button type="button" class="wpager-num ${p === curPage ? 'active' : ''}" onclick="setCoursesHallPage(${p}, ${isBottom})">${p}</button>`
+          ).join('')}
         </div>
-        <div class="volume-progress-wrap">
-          <div class="volume-progress-row">
-            <span>已修习 ${doneCnt} / ${volLessons.length} 课</span>
-            <strong>${doneCnt === volLessons.length ? '已通关 ✓' : '翻阅本卷 →'}</strong>
-          </div>
-          <div class="volume-bar-track">
-            <div class="volume-bar-fill" style="width: ${pct}%;"></div>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
+        <button type="button" class="wpager-btn" ${curPage >= totalPages ? 'disabled' : ''} onclick="setCoursesHallPage(${curPage + 1}, ${isBottom})">下一页 →</button>
+      </div>
+    </div>
+  `;
+
+  if (topEl) topEl.innerHTML = buildPager(false);
+  if (botEl) botEl.innerHTML = buildPager(true);
+  grid.innerHTML = visibleVols.map(renderVolumeCardHtml).join('');
 }
+
+function switchWingTab(wing, idx, btnEl) {
+  const box = document.querySelector(`.wing-directory[data-wing="${wing}"]`);
+  if (!box) return;
+  box.querySelectorAll('.wing-tab').forEach(b => b.classList.toggle('is-active', b === btnEl));
+  box.querySelectorAll('.wing-dir-panel').forEach(p => {
+    p.classList.toggle('is-active', Number(p.dataset.wingPanel) === idx);
+  });
+}
+window.switchWingTab = switchWingTab;
 
 function openVolumePage(volNum) {
   activeVolumeNum = volNum;
@@ -342,7 +534,7 @@ function openVolumePage(volNum) {
   mount.innerHTML = `
     <div class="volume-page-head">
       <div class="volume-page-top">
-        <button class="back-link" style="margin-bottom:0;" onclick="switchView('home')">← 返回藏书楼大厅</button>
+        <button class="back-link" style="margin-bottom:0;" onclick="switchView('courses')">← 返回 40 卷藏书楼大厅</button>
         <div class="volume-page-nav">
           ${prevVol ? `<button class="btn btn-secondary" style="padding:7px 14px; font-size:13px;" onclick="openVolumePage(${prevVol})">← 上一卷</button>` : ''}
           ${nextVol ? `<button class="btn btn-primary" style="padding:7px 14px; font-size:13px;" onclick="openVolumePage(${nextVol})">下一卷 →</button>` : ''}
@@ -554,6 +746,7 @@ function syncProgressUI() {
   }
   renderMobileSheetList();
   renderBookshelf();
+  renderCoursesHall();
   syncDashboardKPIs();
 
   LESSONS.forEach(l => {
@@ -615,16 +808,73 @@ function copyNote(lessonId) {
   }
 }
 
+let notesFilterOnlyWritten = true;
+let notesDraftPage = 1;
+
+function switchNotesSubTab(key, btnEl) {
+  document.querySelectorAll('.notes-four-tabs .rep-seg-btn').forEach(b => b.classList.toggle('is-active', b === btnEl));
+  document.querySelectorAll('#view-notes .notes-subpanel').forEach(p => {
+    p.classList.toggle('is-active', p.id === 'notesPanel-' + key);
+  });
+}
+
+function setNotesDraftFilter(onlyWritten) {
+  notesFilterOnlyWritten = Boolean(onlyWritten);
+  notesDraftPage = 1;
+  renderNotesSummary();
+}
+
+function setNotesDraftPage(p) {
+  notesDraftPage = Number(p) || 1;
+  renderNotesSummary();
+}
+
 function renderNotesSummary() {
   const box = document.getElementById('notesSummary');
   if (!box) return;
 
-  box.innerHTML = LESSONS.map(item => {
+  const writtenList = LESSONS.filter(item => Boolean((appState.notes[item.id] || '').trim()) || Boolean(appState.completed[item.id]));
+  const sourceList = notesFilterOnlyWritten ? writtenList : LESSONS;
+  const pageSize = 10;
+  const totalPages = Math.max(1, Math.ceil(sourceList.length / pageSize));
+  if (notesDraftPage > totalPages) notesDraftPage = totalPages;
+  const curPage = Math.max(1, notesDraftPage);
+  const slice = sourceList.slice((curPage - 1) * pageSize, curPage * pageSize);
+
+  const filterHeader = `
+    <div class="wiki-pager-bar" style="margin-bottom:4px;">
+      <div class="wpager-info">
+        已记录/打卡 <strong>${writtenList.length}</strong> 课（全站共 ${LESSONS.length} 课）
+      </div>
+      <div class="wpager-controls">
+        <button type="button" class="wpager-btn ${notesFilterOnlyWritten ? 'is-selected' : ''}" onclick="setNotesDraftFilter(true)">只看已写/已修习 (${writtenList.length})</button>
+        <button type="button" class="wpager-btn ${!notesFilterOnlyWritten ? 'is-selected' : ''}" onclick="setNotesDraftFilter(false)">浏览全部 200 课 (分页)</button>
+      </div>
+    </div>
+  `;
+
+  const pagerHtml = totalPages > 1 ? `
+    <div class="wiki-pager-bar">
+      <div class="wpager-info">第 <strong>${curPage} / ${totalPages}</strong> 页</div>
+      <div class="wpager-controls">
+        <button type="button" class="wpager-btn" ${curPage <= 1 ? 'disabled' : ''} onclick="setNotesDraftPage(${curPage - 1})">← 上一页</button>
+        <button type="button" class="wpager-btn" ${curPage >= totalPages ? 'disabled' : ''} onclick="setNotesDraftPage(${curPage + 1})">下一页 →</button>
+      </div>
+    </div>
+  ` : '';
+
+  const emptyHint = !slice.length ? `
+    <div style="background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 12px; padding: 20px; text-align: center; color: var(--text-muted); font-size: 14px;">
+      目前暂未写下新草稿（你之前沉淀的 6 份深度思考笔记在「🎓 导师复盘档案」分栏里）。也可点右上角「浏览全部 200 课」按页查看。
+    </div>
+  ` : '';
+
+  const cardsHtml = slice.map(item => {
     const content = (appState.notes[item.id] || '').trim();
     const isDone = appState.completed[item.id] ? '已完成 ✓' : '学习中';
     const bodyText = content ? escapeHtml(content) : '还没有写下思考笔记，去课程末尾记录一下你的感悟吧。';
     return `
-      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;">
+      <div onclick="switchView('${item.id}')" style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; cursor: pointer;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px; flex-wrap:nowrap;">
           <strong style="color: var(--primary); font-family: var(--font-serif); font-size: 15.5px; min-width: 0;">${item.title}</strong>
           <span class="badge ${appState.completed[item.id] ? 'badge-done' : 'badge-live'}" style="flex-shrink:0;">${isDone}</span>
@@ -633,6 +883,8 @@ function renderNotesSummary() {
       </div>
     `;
   }).join('');
+
+  box.innerHTML = filterHeader + emptyHint + cardsHtml + pagerHtml;
 }
 
 // ==================== 导师复盘档案数据（持续迭代沉淀） ====================
@@ -876,6 +1128,13 @@ function renderMentorArchiveCard(item) {
   `;
 }
 
+let activeArchiveIdx = 0;
+
+function pickMentorArchiveIdx(idx) {
+  activeArchiveIdx = Number(idx) || 0;
+  renderMentorArchives();
+}
+
 function renderMentorArchives() {
   LESSONS.forEach(l => {
     const slot = document.getElementById(`mentor-archive-${l.id}`);
@@ -886,9 +1145,28 @@ function renderMentorArchives() {
 
   const allSlot = document.getElementById('allMentorArchives');
   if (allSlot) {
-    allSlot.innerHTML = mentorArchives.length
-      ? mentorArchives.map(renderMentorArchiveCard).join('')
-      : '<p style="font-size:14px; color:var(--text-light);">暂无已归档的导师复盘记录。</p>';
+    if (!mentorArchives.length) {
+      allSlot.innerHTML = '<p style="font-size:14px; color:var(--text-light);">暂无已归档的导师复盘记录。</p>';
+      return;
+    }
+    const curIdx = Math.min(Math.max(0, activeArchiveIdx), mentorArchives.length - 1);
+    const prevIdx = (curIdx - 1 + mentorArchives.length) % mentorArchives.length;
+    const nextIdx = (curIdx + 1) % mentorArchives.length;
+    const opts = mentorArchives.map((a, i) =>
+      `<option value="${i}" ${i === curIdx ? 'selected' : ''}>0${i + 1} / 0${mentorArchives.length} · ${escapeHtml(a.lessonTitle)}</option>`
+    ).join('');
+    allSlot.innerHTML = `
+      <div class="deck-switcher" style="margin: 0 0 14px;">
+        <div class="deck-bar">
+          <button type="button" class="deck-step-btn" onclick="pickMentorArchiveIdx(${prevIdx})">← 上一篇复盘</button>
+          <div class="deck-select-wrap">
+            <select class="deck-select" onchange="pickMentorArchiveIdx(this.value)" aria-label="选择已归档的导师复盘">${opts}</select>
+          </div>
+          <button type="button" class="deck-step-btn" onclick="pickMentorArchiveIdx(${nextIdx})">下一篇复盘 →</button>
+        </div>
+      </div>
+      ${renderMentorArchiveCard(mentorArchives[curIdx])}
+    `;
   }
 }
 
@@ -1588,7 +1866,9 @@ function renderInflationLab() {
 // ==================== 初始化 ====================
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  renderHeroCockpit();
   renderBookshelf();
+  renderCoursesHall();
   syncProgressUI();
   initNotes();
   renderMentorArchives();

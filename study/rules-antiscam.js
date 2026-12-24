@@ -318,21 +318,40 @@ function createRulesAntiscamLab() {
     }
     const passedCount = PITS.filter(p => scamStore[p.id] === 'ok').length;
     const pct = Math.round((passedCount / PITS.length) * 100);
-    const cats = ['', '杠杆与衍生品', '基金与理财坑', '交易心魔坑'];
-    const filtered = pitFilter ? PITS.filter(p => p.cat === pitFilter) : PITS;
-    const cur = filtered.find(p => p.id === activePitId) || filtered[0] || PITS[0];
+    const cur = PITS.find(p => p.id === activePitId) || PITS[0];
     if (cur.id !== activePitId) activePitId = cur.id;
 
-    const catBtns = cats.map(c => {
-      const cls = pitFilter === c ? 'kg-link-chip study-current' : 'kg-link-chip';
-      return `<button type="button" class="${cls}" data-study="scam-cat/${c}">${c || '全部 10 大坑'}</button>`;
+    const idx = PITS.findIndex(p => p.id === cur.id);
+    const prevPit = PITS[(idx - 1 + PITS.length) % PITS.length];
+    const nextPit = PITS[(idx + 1) % PITS.length];
+
+    const groups = ['杠杆与衍生品', '基金与理财坑', '交易心魔坑'];
+    const selectOpts = groups.map(grp => {
+      const items = PITS.filter(p => p.cat === grp).map(p => {
+        const ok = scamStore[p.id] === 'ok';
+        return `<option value="${p.id}" ${p.id === cur.id ? 'selected' : ''}>${ok ? '✅ ' : '○ '}坑 #${p.num} · ${h(p.title)}</option>`;
+      }).join('');
+      return `<optgroup label="── ${h(grp)} ──">${items}</optgroup>`;
     }).join('');
 
-    const pitTabs = filtered.map(p => {
+    const quickDots = PITS.map(p => {
       const ok = scamStore[p.id] === 'ok';
-      const cls = p.id === cur.id ? 'kg-link-chip study-current' : 'kg-link-chip';
-      return `<button type="button" class="${cls}" data-study="scam-pick/${p.id}">${ok ? '✅ ' : ''}#${p.num} ${h(p.title.slice(0, 10))}${p.title.length > 10 ? '…' : ''}</button>`;
+      const isCur = p.id === cur.id;
+      const cls = ['deck-dot', isCur ? 'is-active' : '', ok ? 'is-done' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-study="scam-pick/${p.id}" title="#${p.num} ${h(p.title)}">${ok ? '✓' : p.num}</button>`;
     }).join('');
+
+    const deckHtml = `
+      <div class="deck-switcher">
+        <div class="deck-bar">
+          <button type="button" class="deck-step-btn" data-study="scam-pick/${prevPit.id}">← 上一坑</button>
+          <div class="deck-select-wrap">
+            <select class="deck-select" data-study-jump="scam-pick" aria-label="选择要拆解的血泪坑">${selectOpts}</select>
+          </div>
+          <button type="button" class="deck-step-btn" data-study="scam-pick/${nextPit.id}">下一坑 →</button>
+        </div>
+        <div class="deck-dots-row" aria-label="10大坑快速跳转">${quickDots}</div>
+      </div>`;
 
     const userPick = scamStore['pick_' + cur.id];
     const optHtml = cur.quiz.opts.map((o, oi) => {
@@ -351,9 +370,6 @@ function createRulesAntiscamLab() {
         </div>`
       : '';
 
-    const idx = PITS.findIndex(p => p.id === cur.id);
-    const nextPit = PITS[(idx + 1) % PITS.length];
-
     return headerFn(
       'antiscam',
       '🚫 散户 10 大归零血泪坑 · 反收割避雷馆',
@@ -370,8 +386,7 @@ function createRulesAntiscamLab() {
         </div>
         <div class="guide-bar-track"><div class="guide-bar-fill" style="width:${pct}%"></div></div>
       </div>
-      <div class="kg-links-wrap" style="margin-bottom:10px;">${catBtns}</div>
-      <div class="kg-links-wrap">${pitTabs}</div>`
+      ${deckHtml}`
     ) +
     sectionFn(
       `02 · 坑 #${cur.num} 真实收割拆解：${cur.title}`,

@@ -504,9 +504,22 @@ function createMastersDossiers({ onImportToStockCheck }) {
 
   function renderRoundtable(headerFn, sectionFn, wrapFn, btnFn) {
     const cur = DILEMMAS.find(d => d.id === activeDilemmaId) || DILEMMAS[0];
-    const pills = `<div class="kg-links-wrap">${DILEMMAS.map(d =>
-      `<button type="button" class="${d.id === cur.id ? 'kg-link-chip study-current' : 'kg-link-chip'}" data-study="rt-pick/${d.id}">${h(d.short)}</button>`
-    ).join('')}</div>`;
+    const dIdx = DILEMMAS.findIndex(d => d.id === cur.id);
+    const prevD = DILEMMAS[(dIdx - 1 + DILEMMAS.length) % DILEMMAS.length];
+    const nextD = DILEMMAS[(dIdx + 1) % DILEMMAS.length];
+    const dOpts = DILEMMAS.map((d, i) =>
+      `<option value="${d.id}" ${d.id === cur.id ? 'selected' : ''}>心魔 #${String(i + 1).padStart(2, '0')} · ${h(d.title)}</option>`
+    ).join('');
+    const pills = `
+      <div class="deck-switcher">
+        <div class="deck-bar">
+          <button type="button" class="deck-step-btn" data-study="rt-pick/${prevD.id}">← 上一问</button>
+          <div class="deck-select-wrap">
+            <select class="deck-select" data-study-jump="rt-pick" aria-label="选择心魔圆桌议题">${dOpts}</select>
+          </div>
+          <button type="button" class="deck-step-btn" data-study="rt-pick/${nextD.id}">下一问 →</button>
+        </div>
+      </div>`;
 
     const cards = `<div class="info-grid cols-2">${cur.answers.map(([mk, quote]) => {
       const m = MASTERS_META[mk];
@@ -534,9 +547,22 @@ function createMastersDossiers({ onImportToStockCheck }) {
 
   function renderDossiers(headerFn, sectionFn, wrapFn, btnFn, primaryFn) {
     const cur = DOSSIERS.find(d => d.id === activeDossierId) || DOSSIERS[0];
-    const pills = `<div class="kg-links-wrap">${DOSSIERS.map(d =>
-      `<button type="button" class="${d.id === cur.id ? 'kg-link-chip study-current' : 'kg-link-chip'}" data-study="dos-pick/${d.id}">${h(d.name)}</button>`
-    ).join('')}</div>`;
+    const dosIdx = DOSSIERS.findIndex(d => d.id === cur.id);
+    const prevDos = DOSSIERS[(dosIdx - 1 + DOSSIERS.length) % DOSSIERS.length];
+    const nextDos = DOSSIERS[(dosIdx + 1) % DOSSIERS.length];
+    const dosOpts = DOSSIERS.map((d, i) =>
+      `<option value="${d.id}" ${d.id === cur.id ? 'selected' : ''}>档案 #${String(i + 1).padStart(2, '0')} · ${h(d.name)}（${h(d.code)} · ${h(d.tag)}）</option>`
+    ).join('');
+    const pills = `
+      <div class="deck-switcher">
+        <div class="deck-bar">
+          <button type="button" class="deck-step-btn" data-study="dos-pick/${prevDos.id}">← 上一案</button>
+          <div class="deck-select-wrap">
+            <select class="deck-select" data-study-jump="dos-pick" aria-label="选择跨十年深度病例档案">${dosOpts}</select>
+          </div>
+          <button type="button" class="deck-step-btn" data-study="dos-pick/${nextDos.id}">下一案 →</button>
+        </div>
+      </div>`;
 
     const timelineHtml = `<div class="dossier-timeline">${cur.timeline.map(([stage, desc], idx) => `
       <div class="dossier-stage">

@@ -290,7 +290,7 @@ function createInvestCompanion({ dojo, sandbox, coreReadings, investTerms, openD
     }
   ];
 
-  function loadStock() {
+  function readStoredStock() {
     try {
       const raw = localStorage.getItem(STOCK_KEY);
       if (raw) return { ...STOCK_SAMPLES[0].data, ...JSON.parse(raw) };
@@ -301,7 +301,7 @@ function createInvestCompanion({ dojo, sandbox, coreReadings, investTerms, openD
     try { localStorage.setItem(STOCK_KEY, JSON.stringify(s)); } catch {}
   }
 
-  let stock = loadStock();
+  let stock = readStoredStock();
 
   function evaluateStock(s) {
     const mcap = Math.max(1, Number(s.mcap) || 0);
@@ -534,10 +534,14 @@ function createInvestCompanion({ dojo, sandbox, coreReadings, investTerms, openD
   }
 
   function renderStockCheck(headerFn, sectionFn, wrapFn, btnFn, primaryFn) {
+    if (!stock || typeof stock !== 'object') stock = readStoredStock();
     const ev = evaluateStock(stock);
-    const sampleBtns = STOCK_SAMPLES.map(sp =>
-      `<button type="button" class="kg-link-chip" data-study="sc-sample/${sp.id}">${sp.label}</button>`
-    ).join('');
+    const sampleBtns = `<div class="ui-seg-bar" role="group" aria-label="载入教学财报样本">
+      <span class="ui-seg-prefix">快速载入样本：</span>
+      ${STOCK_SAMPLES.map(sp =>
+        `<button type="button" class="ui-seg-item ${stock.name === sp.data.name ? 'is-active' : ''}" data-study="sc-sample/${sp.id}">${sp.label}</button>`
+      ).join('')}
+    </div>`;
 
     const fields = [
       ['mcap', '当前总市值', '亿元', '0.1'],
@@ -563,7 +567,7 @@ function createInvestCompanion({ dojo, sandbox, coreReadings, investTerms, openD
       `14 项硬核年报指标 · 五维 SVG 雷达 · 4 项致命红灯一票否决`
     ) +
     sectionFn('01 · 一键载入教学样本，或录入你正在研究的公司', '点一下对比“现金牛龙头”与“存贷双高+商誉雷区”的五维雷达剧烈反差',
-      wrapFn(sampleBtns) +
+      sampleBtns +
       `<div class="sc-name-row">
         <label for="sc-in-name" class="study-label">标的 / 公司名称</label>
         <input id="sc-in-name" class="kg-search" type="text" data-sc="name" value="${h(stock.name)}" placeholder="输入公司名称，例如：福耀玻璃 / 招商银行" />
@@ -576,13 +580,17 @@ function createInvestCompanion({ dojo, sandbox, coreReadings, investTerms, openD
       </div>`
     ) +
     sectionFn('02 · 五维全科诊断书（实时联动更新）', '先排查 4 项致命一票否决红灯，再看三年估值安全垫与股东真实回报',
-      `<div id="sc-result-mount">${renderStockResult(stock, ev)}</div>` +
-      wrapFn(
-        primaryFn('sc-export', '📥 导出体检报告 (.md)') +
-        btnFn('sc-copy', '📋 复制 Markdown 报告') +
-        btnFn('sc-to-journal', '📝 记入“我的猜想”长期跟踪 →') +
-        btnFn('checklist', '📋 继续过十条买前检查清单')
-      )
+      `<div id="sc-result-mount">${renderStockResult(stock, ev)}</div>
+      <div class="ui-action-bar">
+        ${primaryFn('sc-to-journal', '📝 记入“我的猜想”长期跟踪 →')}
+        <div class="ui-quiet-links">
+          <button type="button" class="ui-text-action" data-study="sc-export">导出报告 (.md)</button>
+          <span class="ui-dot">·</span>
+          <button type="button" class="ui-text-action" data-study="sc-copy">复制全文</button>
+          <span class="ui-dot">·</span>
+          <button type="button" class="ui-text-action" data-study="checklist">继续过十条买前清单 →</button>
+        </div>
+      </div>`
     );
   }
 

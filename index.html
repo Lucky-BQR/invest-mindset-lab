@@ -11,8 +11,8 @@
   <link rel="manifest" href="manifest.json?v=27.0" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=18.0" />
-  <link rel="stylesheet" href="study/study.css?v=26.0" />
+  <link rel="stylesheet" href="styles.css?v=32.1" />
+  <link rel="stylesheet" href="study/study.css?v=35.0" />
 </head>
 <body>
   <!-- 顶部极细翡翠金阅读进度条 -->
@@ -27,14 +27,14 @@
         <div class="brand-mark">知</div>
         <div class="brand-text">
           <span class="brand-title">知行 · 投资认知实验室</span>
-          <span class="brand-sub">200 课 · 40 卷 · PWA · v27.0</span>
+          <span class="brand-sub">200 课 · 40 卷 · PWA · v28.0</span>
         </div>
       </div>
 
       <nav class="nav-links" aria-label="主导航">
         <button class="nav-btn active" data-view="home" onclick="switchView('home')">认知殿堂</button>
-        <button class="nav-btn" id="desktopCoursesBtn" data-view="courses" onclick="openCourseSheet()">核心课程 ▾</button>
-        <button class="nav-btn" id="desktopStudyBtn" data-view="study" onclick="window.Study?.open('debates')">⚔️ 实战对读</button>
+        <button class="nav-btn" id="desktopCoursesBtn" data-view="courses" onclick="switchView('courses')">🏛️ 核心课程</button>
+        <button class="nav-btn" id="desktopStudyBtn" data-view="study" onclick="window.Study?.open('hub')">⚔️ 实战大厅</button>
         <button class="nav-btn" data-view="graph" onclick="switchView('graph')">📚 词条库</button>
         <button class="nav-btn" data-view="notes" onclick="switchView('notes')">笔记档案</button>
       </nav>
@@ -54,25 +54,25 @@
     <!-- ==================== 视图 1：首页 / 认知路线图 ==================== -->
     <section id="view-home" class="view active">
       <div class="hero-card">
-        <div>
+        <div class="hero-copy">
           <div class="eyebrow">不急着下场交易 · 先把底层认知长在骨子里</div>
           <h1 class="hero-title">用生动的图文与实验，<br />把投资理念练成本能</h1>
           <p class="hero-desc">
             这里不是教你追热点、看 K 线赚快钱的地方。所有内容均精读提炼自<strong>经典投资原著</strong>（《大道：段永平投资问答录》《复利的智慧》《穷查理宝典》《投资至简》等），把抽象的大师思想拆解成<strong>直觉故事、交互实验、正反案例与深度思考</strong>，并随着你的成长持续迭代。
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="window.Study?.open('guide')">🗺️ 新手使用指南 · 30 天通关路线图 →</button>
-            <button class="btn btn-secondary" onclick="window.Study?.open('valuation')">⚖️ 估值判低估高估 · 🚪 什么时候卖 · 🔍 年报逐行拆</button>
+            <button class="btn btn-primary" onclick="window.Study?.open('guide')">🗺️ 30 天通关路线图 →</button>
+            <button class="btn btn-gold" onclick="switchView('courses')">🏛️ 40 卷藏书楼 →</button>
           </div>
         </div>
-        <div class="hero-visual">
-          <img src="assets/hero-growth.jpg" alt="长期主义与认知成长视野插画" />
-        </div>
+
+        <!-- 右侧原生黑金交互认知图谱舱（取代突兀的米色插画贴图，点选即切三大铁律图解） -->
+        <div class="hero-cockpit-card" id="heroInteractiveStage"></div>
       </div>
 
       <!-- 个人认知指挥舱 · 4 列全维实时数据仪表带 -->
       <div class="kpi-strip">
-        <div class="kpi-tile" onclick="openCourseSheet()">
+        <div class="kpi-tile" onclick="switchView('courses')">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 核心大课</span>
             <span class="kpi-num" id="kpiLessons">0 / 200 课</span>
@@ -90,7 +90,7 @@
           <div class="kpi-icon">📚</div>
         </div>
 
-        <div class="kpi-tile" onclick="window.Study?.open('backtest')">
+        <div class="kpi-tile" onclick="window.Study?.open('hub')">
           <div class="kpi-meta">
             <span class="kpi-label">SANDBOX &amp; ARENA · 实战沙盘</span>
             <span class="kpi-num" data-kpi="study">63 案例 · 154 对读</span>
@@ -109,120 +109,131 @@
         </div>
       </div>
 
-      <div class="info-grid cols-2 study-doors">
-        <div class="info-card tone-primary">
-          <div class="door-head">
+      <div class="section-head" style="margin-bottom: 18px;">
+        <div>
+          <h2 class="section-title">实战试炼舱 · 四大王牌交互工具</h2>
+          <p class="section-sub">先动脑判断、再动手拉滑块算账。完整 28 项买方排雷工具与思辨剧场已收纳至实战大厅。</p>
+        </div>
+        <button type="button" class="btn btn-secondary" data-study="hub">⚔️ 进入实战大厅 · 全部 28 项工具 →</button>
+      </div>
+
+      <div class="info-grid cols-2 study-doors bento-cockpit-doors" style="margin-top: 0;">
+        <div class="info-card tone-primary bento-wing-card">
+          <div class="door-head bento-wing-head">
             <div class="door-head-text">
               <div class="info-kicker">实操工具台 · 先学方法，再建交易防线</div>
               <h4 id="practice-pick">基金的科技仓位下降，经理卖出了吗？</h4>
             </div>
             <button class="btn btn-primary door-cta" id="practice-start" data-study="case/weight">开始练习 →</button>
           </div>
-          <div class="door-groups">
-            <div class="door-group">
-              <span class="door-group-label">起手入门</span>
-              <div class="door-group-grid">
-                <button class="door-tile" data-study="guide">🗺️ 使用指南</button>
-                <button class="door-tile" data-study="rules">📘 交易规则</button>
-                <button class="door-tile" data-study="etflab">📊 ETF配置台</button>
-                <button class="door-tile" data-study="macrolab">🌊 宏观利率</button>
+
+          <div class="bento-hero-pair">
+            <button type="button" class="bento-hero-tile emerald-aura" data-study="valuation">
+              <div class="bht-top">
+                <span class="bht-badge">⚖️ 王牌实操</span>
+                <svg class="bht-mini-svg" viewBox="0 0 68 38" aria-hidden="true">
+                  <path d="M 6 33 A 28 28 0 0 1 62 33" fill="none" stroke="var(--border-strong)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M 6 33 A 28 28 0 0 1 28 6.5" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M 28 6.5 A 28 28 0 0 1 46 9" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="34" y1="33" x2="21" y2="14" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="34" cy="33" r="3.2" fill="var(--primary)"/>
+                </svg>
               </div>
-            </div>
-            <div class="door-group">
-              <span class="door-group-label">年报估值</span>
-              <div class="door-group-grid">
-                <button class="door-tile" data-study="reportlab">🔍 年报逐行拆</button>
-                <button class="door-tile" data-study="valuation">⚖️ 估值与买卖</button>
-                <button class="door-tile" data-study="stockcheck">🏥 单股体检</button>
-                <button class="door-tile" data-study="blowups">💣 暴雷博物馆</button>
+              <strong class="bht-title">估值与买卖</strong>
+              <span class="bht-sub">五物种温度计 · 三把卖出钥匙</span>
+            </button>
+
+            <button type="button" class="bento-hero-tile emerald-aura" data-study="reportlab">
+              <div class="bht-top">
+                <span class="bht-badge">🔍 财报排雷</span>
+                <svg class="bht-mini-svg" viewBox="0 0 68 38" aria-hidden="true">
+                  <rect x="8" y="18" width="11" height="16" rx="2.5" fill="var(--primary)" opacity="0.45"/>
+                  <rect x="23" y="9" width="11" height="25" rx="2.5" fill="var(--primary)"/>
+                  <rect x="38" y="13" width="11" height="21" rx="2.5" fill="var(--gold)"/>
+                  <rect x="53" y="24" width="9" height="10" rx="2.5" fill="var(--danger)"/>
+                </svg>
               </div>
-            </div>
-            <div class="door-group">
-              <span class="door-group-label">交易护栏</span>
-              <div class="door-group-grid">
-                <button class="door-tile" data-study="antiscam">🚫 10大反收割</button>
-                <button class="door-tile" data-study="checklist">📋 买前清单</button>
-                <button class="door-tile" data-study="elderlog">📓 情绪日志</button>
-                <button class="door-tile" data-study="tools">📐 11大工具</button>
-              </div>
-            </div>
+              <strong class="bht-title">年报逐行拆</strong>
+              <span class="bht-sub">茅台·苹果·康美 7 步真假对账</span>
+            </button>
           </div>
         </div>
 
-        <div class="info-card tone-gold">
-          <div class="door-head">
+        <div class="info-card tone-gold bento-wing-card">
+          <div class="door-head bento-wing-head">
             <div class="door-head-text">
               <div class="info-kicker">实战剧场与宗师 · 打破事后诸葛亮</div>
               <h4 id="world-pick">为什么十篇文章可能只有一个消息源？</h4>
             </div>
             <button class="btn btn-gold door-cta" id="world-start" data-study="trail/echo">沿问题探索 →</button>
           </div>
-          <div class="door-groups">
-            <div class="door-group">
-              <span class="door-group-label">沉浸剧场</span>
-              <div class="door-group-grid">
-                <button class="door-tile" data-study="daily">⚡ 每日5分钟</button>
-                <button class="door-tile" data-study="blindbox">⏳ 15去名盲盒</button>
-                <button class="door-tile" data-study="dossiers">🧬 15十年病例</button>
-                <button class="door-tile" data-study="industries">🧭 12行业图鉴</button>
+
+          <div class="bento-hero-pair">
+            <button type="button" class="bento-hero-tile gold-aura" data-study="blindbox">
+              <div class="bht-top">
+                <span class="bht-badge gold">⏳ 迷雾试炼</span>
+                <svg class="bht-mini-svg" viewBox="0 0 68 38" aria-hidden="true">
+                  <polyline points="4,28 18,22 30,29 44,14 62,8" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="44" cy="14" r="3" fill="var(--gold)"/>
+                  <rect x="48" y="16" width="16" height="16" rx="4" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.2"/>
+                  <text x="56" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="var(--gold-text)">?</text>
+                </svg>
               </div>
-            </div>
-            <div class="door-group">
-              <span class="door-group-label">宗师思辨</span>
-              <div class="door-group-grid">
-                <button class="door-tile" data-study="masters">🏛️ 8大宗师馆</button>
-                <button class="door-tile" data-study="roundtable">🪑 宗师圆桌</button>
-                <button class="door-tile" data-study="debates">⚖️ 154 对读</button>
-                <button class="door-tile" data-study="quiz">🎯 模拟考场</button>
+              <strong class="bht-title">15去名盲盒</strong>
+              <span class="bht-sub">隐去巨头真名 · 逐年实战决策</span>
+            </button>
+
+            <button type="button" class="bento-hero-tile gold-aura" data-study="backtest">
+              <div class="bht-top">
+                <span class="bht-badge gold">📈 牛熊压测</span>
+                <svg class="bht-mini-svg" viewBox="0 0 68 38" aria-hidden="true">
+                  <path d="M 4 30 Q 20 26, 30 19 T 64 7" fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M 4 30 Q 18 10, 32 33 T 64 24" fill="none" stroke="var(--danger)" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+                </svg>
               </div>
-            </div>
-            <div class="door-group">
-              <span class="door-group-label">沙盘档案</span>
-              <div class="door-group-grid">
-                <button class="door-tile" data-study="backtest">📈 回测沙盘</button>
-                <button class="door-tile" data-study="charter">📜 投资宪法</button>
-                <button class="door-tile" data-study="cases">⚔️ 63 案例</button>
-                <button class="door-tile" data-study="library">🗂️ 1739资料</button>
-              </div>
-            </div>
+              <strong class="bht-title">回测沙盘</strong>
+              <span class="bht-sub">5大崩盘剧本 · 验证机械再平衡</span>
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- 藏书楼 · 四十大卷宗大厅（10×4 完美对称矩阵：16 典藏卷 + 24 实战特辑卷 · 200 课殿堂满级版） -->
+      <!-- 首页仅清爽展示 1 行精选四卷基石，其余全量收纳进独立「核心课程 · 藏书楼」模块 -->
       <div class="section-head">
         <div>
-          <h2 class="section-title">藏书楼 · 四十大投资认知卷宗（200 堂深度大课）</h2>
+          <h2 class="section-title">藏书楼 · 四大起步基石卷宗精选</h2>
+          <p class="section-sub">先读透这 4 卷底层基石（复利心法 · 宏观格局 · 财报排雷 · 估值风控），完整 40 卷 200 堂深度大课请进入专属藏书楼模块按需翻阅。</p>
+        </div>
+        <button class="btn btn-gold" onclick="switchView('courses')">🏛️ 进入藏书楼 · 查看全部 40 卷（200 课）→</button>
+      </div>
+
+      <div class="bookshelf-grid" id="bookshelfGrid" style="margin-bottom: 8px;"></div>
+    </section>
+
+    <!-- ==================== 独立一级模块：🏛️ 核心课程 · 四十大投资认知卷宗大厅 ==================== -->
+    <section id="view-courses" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">40 大纯血投资卷宗 · 200 堂交互精读大课 · 16 经典基石 + 24 实战特辑</div>
+          <h1 class="section-title" style="font-size: 29px;">藏书楼 · 四十大投资认知卷宗（200 堂深度大课）</h1>
           <p class="section-sub">10×4 完美对称纯血投资藏书矩阵：十六大经典基石卷宗 + 二十四大黑曜石金边实战特辑（全线打通高阶会计魔术排雷 · 大师实盘错题 · EPV 地板与护城河半衰期 · 套利备兑与做 T/网格/费率黑洞数学证伪 · 原奶周期标本 · 定价权迁徙与 200 课宗师满级大典）。点击任意卷宗翻阅目录。</p>
         </div>
+        <button type="button" class="btn btn-secondary" onclick="openCourseSheet()">📑 200 课单课速查抽屉</button>
       </div>
 
-      <div class="bookshelf-grid" id="bookshelfGrid"></div>
-
-      <!-- 持续迭代日志 -->
-      <div class="changelog-box">
-        <div>
-          <span class="eyebrow">活的知识花园 · 持续进化</span>
-          <h3>为什么我们要不断迭代它？</h3>
-          <p style="font-size: 14.5px; color: var(--text-muted);">
-            真正的认知成长像滚雪球一样，不是一次性灌输，而是<strong>“阅读 → 可视化实验 → 写下思考 → 辩论复盘 → 沉淀新版本”</strong>的循环。每次我们读完一本新书、拆解一个新案例，都会把精华长进这个网站里。
-          </p>
+      <div class="courses-hall-toolbar">
+        <input type="search" id="coursesSearchInput" class="kg-search" style="margin-bottom:0; max-width:380px;" placeholder="🔍 搜索卷名、课程或主题（如：段永平、财报排雷、可转债、ETF、暴雷）..." oninput="onCoursesHallSearch(this.value)" />
+        <div class="rep-sample-seg courses-filter-seg" style="margin-bottom:0;">
+          <button type="button" class="rep-seg-btn is-active" onclick="setCoursesHallFilter('all', this)">全部 (40卷)</button>
+          <button type="button" class="rep-seg-btn" onclick="setCoursesHallFilter('classic', this)">经典基石 (1–16)</button>
+          <button type="button" class="rep-seg-btn" onclick="setCoursesHallFilter('special', this)">实战特辑 (17–40)</button>
+          <button type="button" class="rep-seg-btn" onclick="setCoursesHallFilter('progress', this)">已学 / 通关</button>
         </div>
-        <ul class="changelog-list">
-          <li>
-            <span class="ver-tag">v27.0</span>
-            <span>「终极封顶收官版 · 零基础交易规则手册 + 散户 10 大反收割避雷馆 + 秒刷新防缓存引擎」：打通“从学理念到未来真下场”最后一公里！上线 📘 零基础交易规则与省钱避坑手册（场内 vs 场外、佣金与最低 5 元门槛算盘、分红除权与红利税 20%/10%/0% 算账器、限价单/集合竞价/国债逆回购及 A/港/美制度速查）；🚫 散户 10 大归零血泪坑反收割馆（两融强平/QDII 高溢价/可转债强赎/冠军基魔咒/高息杀猪盘/ST 退市/窄基满仓/高频做 T/短期刚需钱/玄学指标 + 情景反杀排雷测验与免疫进度）；升级 sw.js no-cache 秒刷新防缓存，全站认知体系彻底 100% 封顶闭环！</span>
-          </li>
-          <li>
-            <span class="ver-tag">v26.0</span>
-            <span>「⚖️ 估值温度计 &amp; 买卖纪律实战台」：五大物种选尺子半圆 SVG 温度计、4 大假低估陷阱排雷、三把卖出硬钥匙决策树与金字塔分批建仓/止盈算账表。</span>
-          </li>
-          <li>
-            <span class="ver-tag">v25.0</span>
-            <span>「全站新手使用指南 &amp; 手把手四大实战特训营」：上线 30 天买方通关打卡表、ETF 资产配置台、宏观周期利率罗盘、真实年报 7 步逐行拆解营与 8 大宗师档案馆。</span>
-          </li>
-        </ul>
       </div>
+
+      <div id="coursesHallPagerTop"></div>
+      <div class="bookshelf-grid" id="coursesHallGrid"></div>
+      <div id="coursesHallPagerBottom" style="margin-top:-28px; margin-bottom:24px;"></div>
     </section>
 
     <section id="view-study" class="view">
@@ -1631,28 +1642,31 @@
       <div class="lesson-wrapper" id="dynamicLessonMount"></div>
     </section>
 
-    <!-- ==================== 视图：📚 全领域人类核心词条百科 (v5.0) ==================== -->
+    <!-- ==================== 视图：📚 全领域人类核心词条百科 (v6.0 跨界金融同构版) ==================== -->
     <section id="view-graph" class="view">
       <div class="kg-header-bar">
         <div>
-          <div class="eyebrow">574 个核心词条 · 重点强化纯投资与金融（130 词条：会计魔术 / 大师错题 / EPV 半衰期 / 费率红利税 / 网格备兑与周期标本）</div>
-          <h2 class="section-title">全领域核心词条百科（快速拿钥匙 · 随时点深挖）</h2>
-          <p class="section-sub" id="wikiStatsText">已掌握 0 / 574 个核心词条 · 重点覆盖硬核纯投资与金融体系 · 点击任意词条即可一键复制给 AI 深挖</p>
-        </div>
-        <div class="kg-links-wrap">
-          <button class="btn btn-secondary" style="padding: 9px 18px; font-size: 13.5px;" data-study="world">跨学科探索 →</button>
-          <button class="btn btn-gold" style="padding: 9px 18px; font-size: 13.5px;" onclick="wikiRandomTerm()">⚡ 随机抽一个词条盲盒</button>
+          <div class="eyebrow">574 个核心词条 · 全量打通 40 卷 200 堂金融大课 · 24 大人类领域 ↔ 六大金融经济母题同构</div>
+          <h2 class="section-title">全领域核心词条百科（快速拿钥匙 · 跨界通金融）</h2>
+          <p class="section-sub" id="wikiStatsText">已掌握 0 / 574 个核心词条 · 覆盖 24 大人类全领域 · 已全量打通 40 卷 200 堂金融大课与跨界投研映射</p>
         </div>
       </div>
 
       <div class="wiki-topbar">
-        <input type="text" id="wikiSearchInput" class="kg-search" style="max-width: 440px;" placeholder="🔍 秒搜任意词条/人物/流派（如：拉康、六经辨证、阿赖耶识、遍历性、杰文斯）..." />
-        <div class="wiki-status-group">
-          <button class="wiki-status-btn active" onclick="setWikiStatusFilter('all', this)">全部</button>
-          <button class="wiki-status-btn" onclick="setWikiStatusFilter('todo', this)">未掌握</button>
-          <button class="wiki-status-btn" onclick="setWikiStatusFilter('done', this)">✨ 已掌握</button>
+        <input type="text" id="wikiSearchInput" class="kg-search" style="max-width: 440px;" placeholder="🔍 秒搜词条 / 金融概念 / 课程号（如：君臣佐使、拉康、流动性陷阱、第176课）..." />
+        <div class="wiki-toolbar-right">
+          <div class="wiki-status-group" role="tablist" aria-label="掌握状态筛选">
+            <button class="wiki-status-btn active" onclick="setWikiStatusFilter('all', this)">全部</button>
+            <button class="wiki-status-btn" onclick="setWikiStatusFilter('todo', this)">未掌握</button>
+            <button class="wiki-status-btn" onclick="setWikiStatusFilter('done', this)">✨ 已掌握</button>
+          </div>
+          <span class="ui-toolbar-sep" aria-hidden="true"></span>
+          <button type="button" class="ui-quiet-tool-link" onclick="wikiRandomTerm()">⚡ 随机抽词</button>
+          <button type="button" class="ui-quiet-tool-link" data-study="world">跨学科问题链 ↗</button>
         </div>
       </div>
+
+      <div class="wiki-fin-bar" id="wikiFinanceFilterBar" aria-label="金融与经济母题桥接筛选"></div>
 
       <div class="wiki-layout">
         <aside class="wiki-sidebar">
@@ -1668,7 +1682,7 @@
     <section id="view-notes" class="view">
       <!-- 个人认知指挥舱 · 4 列全维实时数据仪表带 -->
       <div class="kpi-strip">
-        <div class="kpi-tile" onclick="openCourseSheet()">
+        <div class="kpi-tile" onclick="switchView('courses')">
           <div class="kpi-meta">
             <span class="kpi-label">CORE PILLARS · 核心大课</span>
             <span class="kpi-num" id="kpiLessons">0 / 200 课</span>
@@ -1686,7 +1700,7 @@
           <div class="kpi-icon">📚</div>
         </div>
 
-        <div class="kpi-tile" onclick="window.Study?.open('backtest')">
+        <div class="kpi-tile" onclick="window.Study?.open('hub')">
           <div class="kpi-meta">
             <span class="kpi-label">SANDBOX &amp; ARENA · 实战沙盘</span>
             <span class="kpi-num" data-kpi="study">63 案例 · 154 对读</span>
@@ -1713,25 +1727,40 @@
         <button class="btn btn-primary" onclick="exportAllNotes()">一键导出全部笔记 (.md)</button>
       </div>
 
-      <div id="backupCenterMount"></div>
-      <div id="study-log"></div>
-      <div class="step-block">
-        <div class="step-label">MY REFLECTIONS</div>
-        <h2>已记录的课程思考（本机实时草稿）</h2>
-        <div id="notesSummary" style="display: grid; gap: 14px;"></div>
+      <div class="rep-sample-seg notes-four-tabs" role="tablist" aria-label="笔记与书单分栏切换">
+        <button type="button" class="rep-seg-btn is-active" onclick="switchNotesSubTab('archives', this)">🎓 导师复盘档案 (6)</button>
+        <button type="button" class="rep-seg-btn" onclick="switchNotesSubTab('drafts', this)">✍️ 课程思考与猜想</button>
+        <button type="button" class="rep-seg-btn" onclick="switchNotesSubTab('books', this)">📚 投资精读书单</button>
+        <button type="button" class="rep-seg-btn" onclick="switchNotesSubTab('backup', this)">📦 全站数据备份</button>
       </div>
 
-      <div class="step-block">
-        <div class="step-label">MENTOR REVIEW ARCHIVE · 认知演化档案</div>
-        <h2>已归档的思考笔记与导师点评</h2>
-        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">
-          每一次深度思考、盲点拆解与迭代修订，都会永久沉淀在这里，见证认知一步步长进骨子里。
-        </p>
-        <div id="allMentorArchives"></div>
+      <div id="notesPanel-backup" class="notes-subpanel">
+        <div id="backupCenterMount"></div>
       </div>
 
-      <div class="step-block">
-        <div class="step-label">READING LIST · 核心书目</div>
+      <div id="notesPanel-drafts" class="notes-subpanel">
+        <div id="study-log"></div>
+        <div class="step-block">
+          <div class="step-label">MY REFLECTIONS</div>
+          <h2>已记录的课程思考（本机实时草稿）</h2>
+          <div id="notesSummary" style="display: grid; gap: 14px;"></div>
+        </div>
+      </div>
+
+      <div id="notesPanel-archives" class="notes-subpanel is-active">
+        <div class="step-block">
+          <div class="step-label">MENTOR REVIEW ARCHIVE · 认知演化档案</div>
+          <h2>已归档的思考笔记与导师点评</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">
+            每一次深度思考、盲点拆解与迭代修订，都会永久沉淀在这里，见证认知一步步长进骨子里。
+          </p>
+          <div id="allMentorArchives"></div>
+        </div>
+      </div>
+
+      <div id="notesPanel-books" class="notes-subpanel">
+        <div class="step-block">
+          <div class="step-label">READING LIST · 核心书目</div>
         <h2>投资理念精读书单与迭代规划</h2>
         <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
           精选最契合“投资理念与底层认知”的核心原著，按版本持续精读并融入课程体系：
@@ -1859,6 +1888,7 @@
           </table>
         </div>
       </div>
+      </div>
     </section>
   </main>
 
@@ -1868,11 +1898,11 @@
       <span class="tab-icon">🗺️</span>
       <span>殿堂</span>
     </button>
-    <button class="tab-item" id="tab-courses" onclick="openCourseSheet()">
+    <button class="tab-item" id="tab-courses" onclick="switchView('courses')">
       <span class="tab-icon">📖</span>
       <span>课程</span>
     </button>
-    <button class="tab-item" id="tab-study" onclick="window.Study?.open('debates')">
+    <button class="tab-item" id="tab-study" onclick="window.Study?.open('hub')">
       <span class="tab-icon">⚔️</span>
       <span>实战</span>
     </button>
@@ -1947,8 +1977,9 @@
   <script src="wiki/data-v19-invest.js?v=19.0"></script>
   <script src="wiki/data-v20-invest.js?v=20.0"></script>
   <script src="wiki/data-v21-invest.js?v=21.0"></script>
-  <script src="wiki/wiki-app.js?v=11.1"></script>
-  <script src="app.js?v=21.0"></script>
+  <script src="wiki/finance-bridge.js?v=30.0"></script>
+  <script src="wiki/wiki-app.js?v=33.0"></script>
+  <script src="app.js?v=34.1"></script>
   <script src="study/diagrams-backup.js?v=27.0"></script>
   <script src="study/sources.js?v=2"></script>
   <script src="study/readings.js?v=21.0"></script>
@@ -1957,21 +1988,21 @@
   <script src="study/thinkers.js?v=1"></script>
   <script src="study/labs.js?v=21.0"></script>
   <script src="study/dojo.js?v=21.0"></script>
-  <script src="study/sandbox.js?v=19.0"></script>
-  <script src="study/companion.js?v=22.0"></script>
-  <script src="study/playbook-theater.js?v=24.0"></script>
-  <script src="study/masters-dossiers.js?v=24.0"></script>
+  <script src="study/sandbox.js?v=33.0"></script>
+  <script src="study/companion.js?v=32.0"></script>
+  <script src="study/playbook-theater.js?v=32.0"></script>
+  <script src="study/masters-dossiers.js?v=31.0"></script>
   <script src="study/elder-log.js?v=23.0"></script>
-  <script src="study/guide-playbook.js?v=26.0"></script>
+  <script src="study/guide-playbook.js?v=33.0"></script>
   <script src="study/macro-alloc.js?v=25.0"></script>
   <script src="study/valuation-trade.js?v=26.0"></script>
-  <script src="study/rules-antiscam.js?v=27.0"></script>
-  <script src="study/report-masters.js?v=25.0"></script>
+  <script src="study/rules-antiscam.js?v=31.0"></script>
+  <script src="study/report-masters.js?v=31.0"></script>
   <script src="study/plan.js?v=1"></script>
   <script src="study/materials.js?v=24.0"></script>
   <script src="study/local-library.js?v=7"></script>
-  <script src="study/study.js?v=27.0"></script>
-  <script src="global-search.js?v=27.0"></script>
+  <script src="study/study.js?v=35.0"></script>
+  <script src="global-search.js?v=32.0"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => {

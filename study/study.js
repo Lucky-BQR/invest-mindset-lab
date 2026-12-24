@@ -51,6 +51,81 @@ function createStudy() {
   const terms = new Map(getAllWikiTerms().map(t => [t.id,t]));
   const lessons = new Map(LESSONS.map(l => [l.id,l]));
   const tabs = {guide:'🗺️ 使用指南', rules:'📘 交易规则', antiscam:'🚫 10大反收割', valuation:'⚖️ 估值与买卖', etflab:'📊 ETF配置台', macrolab:'🌊 宏观利率', reportlab:'🔍 年报逐行拆', masters:'🏛️ 8大宗师馆', daily:'⚡ 每日5分钟', blindbox:'⏳ 去名盲盒', industries:'🧭 行业图鉴', roundtable:'🪑 宗师圆桌', dossiers:'🧬 十年病例', elderlog:'📓 情绪日志', stockcheck:'🏥 单股体检', backtest:'📈 回测沙盘', blowups:'💣 暴雷博物馆', tools:'📐 11 大量化工具', quiz:'🎯 模拟考场', charter:'📜 投资宪法', roadmap:'🧭 进阶路线图', checklist:'📋 买前清单', cases:'投资实战', debates:'百组对读', thinkers:'思想与流派', journal:'我的猜想', library:'资料索引', world:'世界探索'};
+  const TAB_BENTO_META = {
+    guide:      { icon: '🗺️', name: '使用指南', sub: '30天通关路线图' },
+    daily:      { icon: '⚡', name: '每日5分钟', sub: '1测1雷微训练' },
+    rules:      { icon: '📘', name: '交易规则', sub: '佣金·红利税手册' },
+    antiscam:   { icon: '🚫', name: '10大反收割', sub: '散户归零避雷馆' },
+    roadmap:    { icon: '🧭', name: '进阶路线图', sub: '200课四阶总图' },
+    reportlab:  { icon: '🔍', name: '年报逐行拆', sub: '真假财报7步对账' },
+    industries: { icon: '🧭', name: '行业图鉴', sub: '12大商业模式' },
+    dossiers:   { icon: '🧬', name: '十年病例', sub: '15家巨头周期史' },
+    stockcheck: { icon: '🏥', name: '单股体检', sub: '14项五维雷达' },
+    blowups:    { icon: '💣', name: '暴雷博物馆', sub: '16宗法医解剖' },
+    etflab:     { icon: '📊', name: 'ETF配置台', sub: '三笔钱与抗跌仓' },
+    valuation:  { icon: '⚖️', name: '估值与买卖', sub: '五物种温度计' },
+    macrolab:   { icon: '🌊', name: '宏观利率', sub: '时钟与利率重力' },
+    backtest:   { icon: '📈', name: '回测沙盘', sub: '5大牛熊压测' },
+    tools:      { icon: '📐', name: '11大量化工具', sub: 'FCF·凯利·费率差' },
+    blindbox:   { icon: '⏳', name: '去名盲盒', sub: '15家隐名决策' },
+    cases:      { icon: '⚔️', name: '投资实战', sub: '63组情景推演' },
+    debates:    { icon: '⚖️', name: '百组对读', sub: '154组正反交锋' },
+    masters:    { icon: '🏛️', name: '8大宗师馆', sub: '封神战与翻车录' },
+    roundtable: { icon: '🪑', name: '宗师圆桌', sub: '12大心魔直答' },
+    quiz:       { icon: '🎯', name: '模拟考场', sub: '四维能力测评' },
+    thinkers:   { icon: '🧠', name: '思想与流派', sub: '跨流派适用边界' },
+    checklist:  { icon: '📋', name: '买前清单', sub: '十道防错硬闸门' },
+    elderlog:   { icon: '📓', name: '情绪日志', sub: '左右页A-E评分' },
+    charter:    { icon: '📜', name: '投资宪法', sub: '能力圈与熔断线' },
+    journal:    { icon: '✍️', name: '我的猜想', sub: '独立判断与复盘' },
+    library:    { icon: '🗂️', name: '资料索引', sub: '26专题材料库' },
+    world:      { icon: '🌐', name: '世界探索', sub: '跨学科问题链' }
+  };
+  const STUDY_NAV_GROUPS = [
+    { id: 'start', num: '01', label: '起步与防坑', keys: ['guide', 'daily', 'rules', 'antiscam', 'roadmap'] },
+    { id: 'business', num: '02', label: '年报与排雷', keys: ['reportlab', 'industries', 'dossiers', 'stockcheck', 'blowups'] },
+    { id: 'valuation', num: '03', label: '估值与配仓', keys: ['etflab', 'valuation', 'macrolab', 'backtest', 'tools'] },
+    { id: 'arena', num: '04', label: '剧场与宗师', keys: ['blindbox', 'cases', 'debates', 'masters', 'roundtable', 'quiz', 'thinkers'] },
+    { id: 'guard', num: '05', label: '护栏与档案', keys: ['checklist', 'elderlog', 'charter', 'journal', 'library', 'world'] }
+  ];
+  let openDropdownId = null;
+  function findNavGroupId(secKey) {
+    const found = STUDY_NAV_GROUPS.find(g => g.keys.includes(secKey));
+    return found ? found.id : 'start';
+  }
+  function renderStageNavInner(sectionKey) {
+    const homeGroupId = findNavGroupId(sectionKey);
+    const curMeta = TAB_BENTO_META[sectionKey] || { icon: '✦', name: tabs[sectionKey] || '' };
+    const triggers = STUDY_NAV_GROUPS.map(g => {
+      const isOpen = openDropdownId === g.id;
+      const isHome = g.id === homeGroupId;
+      const cls = ['slim-nav-group', isOpen ? 'is-open' : '', isHome ? 'is-current-group' : ''].filter(Boolean).join(' ');
+      const menuItems = g.keys.map(k => {
+        const m = TAB_BENTO_META[k] || { icon: '✦', name: tabs[k], sub: '' };
+        return `<button type="button" class="slim-pop-item ${k === sectionKey ? 'is-current' : ''}" data-study="${k}">
+          <span class="spi-ic">${m.icon}</span>
+          <span class="spi-tx"><strong>${escapeHtml(m.name)}</strong><small>${escapeHtml(m.sub)}</small></span>
+        </button>`;
+      }).join('');
+      return `
+        <div class="${cls}">
+          <button type="button" class="slim-nav-trigger" data-study="navdrop/${g.id}" aria-expanded="${isOpen}">
+            <span class="snt-num">${g.num}</span>
+            <span>${escapeHtml(g.label)}</span>
+            <span class="snt-caret">▾</span>
+          </button>
+          ${isOpen ? `<div class="slim-nav-popover" role="menu">${menuItems}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="slim-nav-bar">
+        <div class="slim-nav-groups">${triggers}</div>
+        <div class="slim-nav-now" title="当前所在模块">${curMeta.icon} ${escapeHtml(curMeta.name)}</div>
+      </div>
+    `;
+  }
   const mount = document.getElementById('study-mount');
   const h = escapeHtml;
   const getCase = id => cases.find(c => c.id === id);
@@ -95,11 +170,88 @@ function createStudy() {
     }
     const hint = document.getElementById('study-storage');
     if (hint) hint.textContent = storageWarning;
+    if (typeof window.syncInternalizationUI === 'function') window.syncInternalizationUI();
   }
   let route;
   let stack = [];
   let courseReturn = null;
   const filters = {cases:'',world:'',library:'',debates:'',debateGroup:''};
+  const pages = {cases:1,world:1,debates:1};
+  let activeToolIdx = 0;
+  let hubStageId = 'start';
+  const HUB_STAGE_DESCS = {
+    start: '先建立买方底层规则与安全防火墙，避开普通人最容易踩的 10 个倾家荡产死穴。',
+    business: '穿透财报数字看商业本质：逐行拆解真假年报、对照 12 行业图鉴与 16 宗历史暴雷全案。',
+    valuation: '分清商业物种选对估值温度计，理解利率重力，并在历史极端股灾中压测你的资产配置。',
+    arena: '隐去公司名字回到十年前迷雾实战，与 8 大投资宗师及 154 组正反思想正面交锋。',
+    guard: '真金白银扣扳机前的五道纪律护栏：十条检查清单、情绪日志、个人投资宪法与思考留档。'
+  };
+  function hubView() {
+    const curGrp = STUDY_NAV_GROUPS.find(g => g.id === hubStageId) || STUDY_NAV_GROUPS[0];
+    const segTabs = STUDY_NAV_GROUPS.map(g => `
+      <button type="button" class="rep-seg-btn ${g.id === curGrp.id ? 'is-active' : ''}" data-study="hubstage/${g.id}">
+        ${g.num} · ${h(g.label)} (${g.keys.length})
+      </button>
+    `).join('');
+
+    const cardsHtml = curGrp.keys.map(k => {
+      const m = TAB_BENTO_META[k] || { icon: '✦', name: tabs[k], sub: '' };
+      return `
+        <button type="button" class="hub-tool-card" data-study="${k}">
+          <span class="htc-orb" aria-hidden="true">${m.icon}</span>
+          <span class="htc-body">
+            <strong>${h(m.name)}</strong>
+            <small>${h(m.sub)}</small>
+          </span>
+          <span class="htc-go">进入 →</span>
+        </button>
+      `;
+    }).join('');
+
+    return `<div class="lesson-header">
+      ${button('back', stack.length ? '← 返回上一页' : '← 返回认知殿堂', 'back-link')}
+      <div class="eyebrow">BUY-SIDE ARENA · 五阶递进 · 共 28 项买方实战工具与剧场</div>
+      <h1 class="lesson-title">⚔️ 买方实战大厅</h1>
+      <p class="lesson-lead">从防坑筑底、拆解真年报、测算估值配仓，到去名盲盒试炼与买前防错清单——按五个买方进阶阶段清晰归类，点选阶段即刻进入对应工作台。</p>
+    </div>
+    <div class="rep-sample-seg hub-five-tabs" role="tablist" aria-label="实战大厅五阶切换">${segTabs}</div>
+    <section class="step-block">
+      <div class="step-label">STAGE ${curGrp.num} · ${h(curGrp.label)}（本阶共 ${curGrp.keys.length} 项工作台）</div>
+      <h2>${h(HUB_STAGE_DESCS[curGrp.id] || '')}</h2>
+      <div class="hub-cards-grid">${cardsHtml}</div>
+    </section>`;
+  }
+  function buildPageNums(cur, total) {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    const res = [1];
+    const s = Math.max(2, cur - 1);
+    const e = Math.min(total - 1, cur + 1);
+    if (s > 2) res.push('…');
+    for (let p = s; p <= e; p++) res.push(p);
+    if (e < total - 1) res.push('…');
+    res.push(total);
+    return res;
+  }
+  function renderStudyPager(pKey, totalItems, pageSize = 8) {
+    const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+    if (totalPages <= 1) return '';
+    const cur = Math.min(Math.max(1, pages[pKey] || 1), totalPages);
+    pages[pKey] = cur;
+    const nums = buildPageNums(cur, totalPages).map(p =>
+      p === '…'
+        ? `<span class="wpager-ellipsis">…</span>`
+        : `<button type="button" class="wpager-num ${p === cur ? 'active' : ''}" data-study="spage/${pKey}/${p}">${p}</button>`
+    ).join('');
+    return `
+      <div class="wiki-pager-bar">
+        <div class="wpager-info">共 <strong>${totalItems}</strong> 项 · 第 <strong>${cur} / ${totalPages}</strong> 页</div>
+        <div class="wpager-controls">
+          <button type="button" class="wpager-btn" ${cur <= 1 ? 'disabled' : ''} data-study="spage/${pKey}/${cur - 1}">← 上一页</button>
+          <div class="wpager-nums">${nums}</div>
+          <button type="button" class="wpager-btn" ${cur >= totalPages ? 'disabled' : ''} data-study="spage/${pKey}/${cur + 1}">下一页 →</button>
+        </div>
+      </div>`;
+  }
   const debateSession = {};
   const currentDraft = () => data.drafts[route] || {};
   const record = id => data.records.find(r => r.id === id);
@@ -149,10 +301,22 @@ function createStudy() {
   const shelfCard = i => {
     const [title,find,prompt] = shelves[i];
     const items = local.shelfItems(i,route === 'library' ? filters.library : '');
-    return card(privateCopy ? (i < 24 ? '订阅知识库' : '共享知识库') : '学习专题', title, text(find) + text(prompt) +
-      items.slice(0,3).map(materialView).join('') +
-      (items.length>3 ? `<details><summary>再看 ${items.length-3} 条材料</summary>${items.slice(3).map(materialView).join('')}</details>` : ''),
-      cases.filter(c => c.shelves.includes(i)).map(caseButton).join(''));
+    const shelfCases = cases.filter(c => c.shelves.includes(i));
+    const renderCaseRow = c => `<button type="button" class="ui-dir-link-row" data-study="case/${c.id}"><span>⚔️ ${h(c.title)}</span><em>→</em></button>`;
+    const casesHtml = shelfCases.length
+      ? `<div class="ui-shelf-cases">
+          <div class="ui-dir-list">${shelfCases.slice(0, 2).map(renderCaseRow).join('')}</div>
+          ${shelfCases.length > 2 ? `<details class="ui-more-drawer"><summary>展开其余 ${shelfCases.length - 2} 个关联实战推演</summary><div class="ui-dir-list">${shelfCases.slice(2).map(renderCaseRow).join('')}</div></details>` : ''}
+        </div>`
+      : '';
+    return `<div class="info-card">
+      <div class="info-kicker">${h(privateCopy ? (i < 24 ? '订阅知识库' : '共享知识库') : '学习专题')}</div>
+      <h4>${h(title)}</h4>
+      ${text(find) + text(prompt)}
+      ${items.slice(0,3).map(materialView).join('')}
+      ${items.length>3 ? `<details><summary>再看 ${items.length-3} 条材料</summary>${items.slice(3).map(materialView).join('')}</details>` : ''}
+      ${casesHtml}
+    </div>`;
   };
   const shelfNote = (privateCopy ? '部分题名经过改写，可在 ima 中用关键词查找。' : '材料按主题整理，部分题名经过改写。') +
     '“原文片段”仅据可见段落整理。自动摘要中的数据与观点未经逐项核实。练习与反例由本站编写。';
@@ -162,8 +326,7 @@ function createStudy() {
       <div class="eyebrow">${h(kicker || '知行 · 学习与实践')}</div>
       <h1 class="lesson-title">${h(title)}</h1>
       <p class="lesson-lead">${h(lead)}</p>
-      <nav aria-label="学习路径" class="kg-links-wrap">${Object.entries(tabs).map(([k,v]) =>
-        button(k,v,k === sectionKey ? 'kg-link-chip study-current' : 'kg-link-chip')).join('')}</nav>
+      <nav aria-label="学习路径" class="study-stage-nav" data-cur-sec="${h(sectionKey)}">${renderStageNavInner(sectionKey)}</nav>
       <div id="study-storage" role="alert">${h(storageWarning)}</div>
     </div>`;
   }
@@ -171,12 +334,19 @@ function createStudy() {
     const pending = Object.keys(data.drafts).find(k => k.startsWith('case/'));
     const c = getCase(pending?.split('/')[1]) || cases.find(c => !mostRecent(c.id)) || cases[0];
     const w = trails.find(w => !data.seen.includes(w.id)) || trails[0];
-    document.getElementById('practice-pick').textContent = c.title;
+    const pickEl = document.getElementById('practice-pick');
     const start = document.getElementById('practice-start');
-    start.dataset.study = 'case/'+c.id;
-    start.textContent = pending ? '继续练习 →' : mostRecent(c.id) ? '回顾练习 →' : '开始练习 →';
-    document.getElementById('world-pick').textContent = w.title;
-    document.getElementById('world-start').dataset.study = 'trail/'+w.id;
+    if (pickEl && start) {
+      pickEl.textContent = c.title;
+      start.dataset.study = 'case/'+c.id;
+      start.textContent = pending ? '继续练习 →' : mostRecent(c.id) ? '回顾练习 →' : '开始练习 →';
+    }
+    const wPickEl = document.getElementById('world-pick');
+    const wStart = document.getElementById('world-start');
+    if (wPickEl && wStart) {
+      wPickEl.textContent = w.title;
+      wStart.dataset.study = 'trail/'+w.id;
+    }
     const debateCount = Object.keys(readings).length;
     document.querySelectorAll('[data-kpi="study"]').forEach(el => {
       el.textContent = `${cases.length} 案例 · ${debateCount} 对读`;
@@ -185,6 +355,7 @@ function createStudy() {
     document.querySelectorAll('[data-kpi="materials"]').forEach(el => {
       el.textContent = `${local.items.length} 材料 · ${archiveCount} 复盘`;
     });
+    if (typeof window.syncInternalizationUI === 'function') window.syncInternalizationUI();
   }
   function renderDebatesHits() {
     const allKeys = Object.keys(readings);
@@ -197,14 +368,21 @@ function createStudy() {
       const p = readings[k];
       return [p.title, p.test, ...p.sides.flatMap(s => [s.author, s.stance, s.source, s.apply])].join(' ').toLowerCase().includes(q);
     });
-    return filtered.length ? grid(filtered.slice(0, 40).map(k => {
+    if (!filtered.length) return text('没有找到匹配的对读题目，换个关键词试试（如“分红”“回撤”“银行”“AI”）。');
+    const pageSize = 8;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (pages.debates > totalPages) pages.debates = totalPages;
+    const cur = Math.max(1, pages.debates || 1);
+    const pager = renderStudyPager('debates', filtered.length, pageSize);
+    const slice = filtered.slice((cur - 1) * pageSize, cur * pageSize);
+    return pager + grid(slice.map(k => {
       const p = readings[k];
       const tag = coreSet.has(k) ? '核心经典对读' : '专题研读对读';
       const seen = debateSession[k]?.revealed ? ' · 本次已交锋' : '';
       return card(tag + seen, p.title,
         text(`正方 · ${p.sides[0].author}：${p.sides[0].stance}\n反方 · ${p.sides[1].author}：${p.sides[1].stance}`),
         button('debate/' + k, '进入正反交锋 →'));
-    })) + (filtered.length > 40 ? `<p class="study-hint">当前匹配 ${filtered.length} 组，已显示前 40 组；输入更具体的关键词可精准定位。</p>` : '') : text('没有找到匹配的对读题目，换个关键词试试（如“分红”“回撤”“银行”“AI”）。');
+    })) + pager;
   }
   function debatesCatalog() {
     const allKeys = Object.keys(readings);
@@ -216,9 +394,11 @@ function createStudy() {
     ];
     return header('debates', '百组双向对读大厅', '同一道难题，永远先读与你直觉相近的一方，再看最有力的反对意见，最后由你自己拿证据裁决。', `共 ${allKeys.length} 组正反思想交锋`) +
       section('思辨竞技场', '挑一道难题，或随机抽一张思辨盲盒',
-        `<div class="kg-links-wrap" style="margin-bottom:14px;">
-          ${primary('debate-random', '⚡ 随机抽一组今日思辨盲盒')}
-          ${chips.map(([val, label]) => button('dgroup/' + val, label, val === grp ? 'kg-link-chip study-current' : 'kg-link-chip')).join('')}
+        `<div class="ui-toolbar-row" style="margin-bottom:14px;">
+          <div class="ui-seg-bar" role="tablist" aria-label="对读题库筛选">
+            ${chips.map(([val, label]) => `<button type="button" class="ui-seg-item ${val === grp ? 'is-active' : ''}" data-study="dgroup/${val}">${h(label)}</button>`).join('')}
+          </div>
+          <button type="button" class="ui-text-action" data-study="debate-random">⚡ 随机抽一组今日盲盒 →</button>
         </div>
         <input id="debate-search" class="kg-search" type="search" value="${h(filters.debates)}" placeholder="🔍 搜索对读题目、作者或关键词（如：分红、回购、估值、周期、AI、银行、回撤）..." aria-label="搜索双向对读">
         <div id="debate-hits" aria-live="polite">${renderDebatesHits()}</div>`);
@@ -302,41 +482,58 @@ function createStudy() {
     }).join('');
     return header('roadmap', '四阶段纯投资进阶路线图', `面对 ${LESSONS.length} 堂大课、${cases.length} 组实战案例、${Object.keys(readings).length} 组对读、11 大量化工具、${sandbox ? sandbox.blowupCount : 16} 宗暴雷档案与 5 大牛熊回测沙盘不知从哪下手？按四阶段稳步通关。`, `${LESSONS.length} 课体系化通关导航 · 实时同步打卡进度`) + cardsHtml;
   }
+  function toolFoot(lessonNums, caseId, extraDest, extraLabel) {
+    const lRefs = lessonNums
+      .map(n => `<button type="button" class="ui-inline-ref" data-study="lesson/lesson${n}">第 ${n} 课</button>`)
+      .join('<span class="ui-dot">·</span>');
+    const cObj = caseId ? getCase(caseId) : null;
+    const cRef = cObj ? `<button type="button" class="ui-text-action" data-study="case/${cObj.id}">⚔️ 情景演练 →</button>` : '';
+    const xRef = extraDest ? `${cRef ? '<span class="ui-dot">·</span>' : ''}<button type="button" class="ui-text-action" data-study="${extraDest}">${h(extraLabel)}</button>` : '';
+    return `<div class="ui-footnote-bar">
+      <div class="ufb-left"><span class="ufb-label">📖 原理课程：</span>${lRefs}</div>
+      <div class="ufb-right">${cRef}${xRef}</div>
+    </div>`;
+  }
+  const QUANT_TOOLS_DECK = [
+    { num: '01', kicker: '01 · 三年自由现金流估值锚', title: '三大前提 + 50% 安全垫买点 + 50 倍上限卖点', lab: 'tang3yr', lessons: [103], cid: 'cash_debt', xDest: 'checklist', xLbl: '买前检查清单 →' },
+    { num: '02', kicker: '02 · 波动率回撤标度律与仓位上限', title: '回撤约束本质是波动率约束（挖坑 σ² vs 填坑 μ）', lab: 'volmdd', lessons: [106, 107], cid: 'vol_mdd' },
+    { num: '03', kicker: '03 · 真实要价（EV）与股息 10 年回本', title: '穿透净负债幻觉，算清长期股东真实回报', lab: 'evdiv', lessons: [104, 105], cid: 'ev_debt' },
+    { num: '04', kicker: '04 · 股债性价比（ERP / DRP）与拥挤度温度计', title: '跨资产赔率标尺 × 拒绝在 ≥95% 拥挤度追高', lab: 'erpcheck', lessons: [116, 149], cid: 'bubble_top_exit' },
+    { num: '05', kicker: '05 · 财报含金量与并购商誉七维排雷体检器', title: '一键触发高溢价画饼、残缺对赌与现金流背离红旗', lab: 'maaudit', lessons: [117, 140], cid: 'ma_goodwill', xDest: 'blowups', xLbl: '暴雷博物馆 →' },
+    { num: '06', kicker: '06 · 可转债双低 / 强赎杀伤 & 长债久期利率冲击', title: '量化测算强赎溢价归零跌幅与超长债利率反弹回撤', lab: 'bondcb', lessons: [119, 120], cid: 'cb_redemption' },
+    { num: '07', kicker: '07 · 跨境净回购（扣 SBC 稀释）& 港股通税后股息', title: '穿透名义回购水分，精确核对 20%/28% 红利税与汇率综合回报', lab: 'sbcrep', lessons: [127, 128], cid: 'hk_scam_tax' },
+    { num: '08', kicker: '08 · 凯利公式、半凯利单票上限 & 连亏残余本金测算器', title: '用半凯利把净值方差狂砍 75%，提前测算连错 5–8 次的账户生存底线', lab: 'kelly', lessons: [145, 148], cid: 'kelly_overbet', xDest: 'backtest', xLbl: '回测沙盘 →' },
+    { num: '09', kicker: '09 · 基金 A/C 份额临界 & 30 年费率黑洞 + A 股红利税测算器', title: '算清 174 万 vs 95 万费率黑洞、1 折 A/C 10 倍临界差与 20%/10%/0% 红利税三档', lab: 'fundtax', lessons: [194, 195], cid: 'fund_ac_fee' },
+    { num: '10', kicker: '10 · 财报“坏账/隐藏利润”侦探 & EPV 护城河半衰期模拟器', title: '一键还原迁徙率少提坏账、倒推茅台母子隐藏营收，并模拟 ROIC 半衰期衰减曲线与 EPV 地板价', lab: 'epvmoat', lessons: [181, 182, 188, 189], cid: 'epv_half_life' },
+    { num: '11', kicker: '11 · 网格破网压力测试 & 50ETF 备兑开仓（Covered Call）收益沙盘', title: '测出单边暴跌何时打光子弹破网，并实时绘制 50ETF 备兑开仓 vs 纯持股到期盈亏曲线', lab: 'gridcc', lessons: [192, 193], cid: 'grid_dot_myth' }
+  ];
   function toolsWorkbench() {
-    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉排雷、可转债/久期、跨境 SBC 净回购、凯利半凯利、基金 A/C 30 年费率黑洞、坏账/EPV 护城河半衰期与网格/50ETF 备兑沙盘做成 11 大交互神器——先算清再动手！', '11 大纯投资量化工具 · 实时交互推演与动态图表') +
-      section('01 · 三年自由现金流估值锚', '三大前提 + 50% 安全垫买点 + 50 倍上限卖点',
-        labs.render('tang3yr') +
-        wrap(lessonButton(103) + caseButton(getCase('cash_debt')) + button('checklist', '📋 打开买入检查清单 →'))) +
-      section('02 · 波动率回撤标度律与仓位上限', '回撤约束本质是波动率约束（挖坑 σ² vs 填坑 μ）',
-        labs.render('volmdd') +
-        wrap(lessonButton(106) + lessonButton(107) + caseButton(getCase('vol_mdd')))) +
-      section('03 · 真实要价（EV）与股息 10 年回本', '穿透净负债幻觉，算清长期股东真实回报',
-        labs.render('evdiv') +
-        wrap(lessonButton(104) + lessonButton(105) + caseButton(getCase('ev_debt')))) +
-      section('04 · 股债性价比（ERP / DRP）与拥挤度温度计', '跨资产赔率标尺 × 拒绝在 ≥95% 拥挤度追高',
-        labs.render('erpcheck') +
-        wrap(lessonButton(116) + lessonButton(149) + caseButton(getCase('bubble_top_exit')))) +
-      section('05 · 财报含金量与并购商誉七维排雷体检器', '一键触发高溢价画饼、残缺对赌与现金流背离红旗',
-        labs.render('maaudit') +
-        wrap(lessonButton(117) + lessonButton(140) + caseButton(getCase('ma_goodwill')) + button('blowups', '💣 进入暴雷博物馆 →'))) +
-      section('06 · 可转债双低 / 强赎杀伤 & 长债久期利率冲击', '量化测算强赎溢价归零跌幅与超长债利率反弹回撤',
-        labs.render('bondcb') +
-        wrap(lessonButton(119) + lessonButton(120) + caseButton(getCase('cb_redemption')))) +
-      section('07 · 跨境净回购（扣 SBC 稀释）& 港股通税后股息', '穿透名义回购水分，精确核对 20%/28% 红利税与汇率综合回报',
-        labs.render('sbcrep') +
-        wrap(lessonButton(127) + lessonButton(128) + caseButton(getCase('hk_scam_tax')))) +
-      section('08 · 凯利公式、半凯利单票上限 & 连亏残余本金测算器', '用半凯利把净值方差狂砍 75%，提前测算连错 5–8 次的账户生存底线',
-        labs.render('kelly') +
-        wrap(lessonButton(145) + lessonButton(148) + caseButton(getCase('kelly_overbet')) + button('backtest', '📈 进入模拟仓位回测沙盘 →'))) +
-      section('09 · 基金 A/C 份额临界 & 30 年费率黑洞 + A 股红利税测算器', '算清 174 万 vs 95 万费率黑洞、1 折 A/C 10 倍临界差与 20%/10%/0% 红利税三档',
-        labs.render('fundtax') +
-        wrap(lessonButton(194) + lessonButton(195) + caseButton(getCase('fund_ac_fee')))) +
-      section('10 · 财报“坏账/隐藏利润”侦探 & EPV 护城河半衰期模拟器', '一键还原迁徙率少提坏账、倒推茅台母子隐藏营收，并模拟 ROIC 半衰期衰减曲线与 EPV 地板价',
-        labs.render('epvmoat') +
-        wrap(lessonButton(181) + lessonButton(182) + lessonButton(188) + lessonButton(189) + caseButton(getCase('epv_half_life')))) +
-      section('11 · 网格破网压力测试 & 50ETF 备兑开仓（Covered Call）收益沙盘', '测出单边暴跌何时打光子弹破网，并实时绘制 50ETF 备兑开仓 vs 纯持股到期盈亏曲线',
-        labs.render('gridcc') +
-        wrap(lessonButton(192) + lessonButton(193) + caseButton(getCase('grid_dot_myth'))));
+    const curIdx = Math.min(Math.max(0, activeToolIdx), QUANT_TOOLS_DECK.length - 1);
+    const cur = QUANT_TOOLS_DECK[curIdx];
+    const prevIdx = (curIdx - 1 + QUANT_TOOLS_DECK.length) % QUANT_TOOLS_DECK.length;
+    const nextIdx = (curIdx + 1) % QUANT_TOOLS_DECK.length;
+    const opts = QUANT_TOOLS_DECK.map((t, i) =>
+      `<option value="${i}" ${i === curIdx ? 'selected' : ''}>${h(t.kicker)}</option>`
+    ).join('');
+    const dots = QUANT_TOOLS_DECK.map((t, i) =>
+      `<button type="button" class="deck-dot ${i === curIdx ? 'is-active' : ''}" data-study="tool-pick/${i}" title="${h(t.kicker)}">${t.num}</button>`
+    ).join('');
+    const switcher = `
+      <div class="step-block" style="padding:16px 20px; margin-bottom:16px;">
+        <div class="deck-switcher" style="margin-top:0;">
+          <div class="deck-bar">
+            <button type="button" class="deck-step-btn" data-study="tool-pick/${prevIdx}">← 上一工具</button>
+            <div class="deck-select-wrap">
+              <select class="deck-select" data-study-jump="tool-pick" aria-label="选择量化与排雷工具">${opts}</select>
+            </div>
+            <button type="button" class="deck-step-btn" data-study="tool-pick/${nextIdx}">下一工具 →</button>
+          </div>
+          <div class="deck-dots-row" aria-label="11大量化工具快速切换">${dots}</div>
+        </div>
+      </div>`;
+    return header('tools', '投资量化与排雷工具台', '把三年自由现金流估值、波动率回撤标度律、真实要价（EV）与股息十年回本、股债性价比 ERP/DRP、并购商誉排雷、可转债/久期、跨境 SBC 净回购、凯利半凯利、基金 A/C 30 年费率黑洞、坏账/EPV 护城河半衰期与网格/50ETF 备兑沙盘做成 11 大交互神器——先算清再动手！', `11 大纯投资量化工具 · 当前第 ${cur.num} / 11 项`) +
+      switcher +
+      section(cur.kicker, cur.title, labs.render(cur.lab) + toolFoot(cur.lessons, cur.cid, cur.xDest, cur.xLbl));
   }
   function checklistView() {
     const cl = data.checklist || (data.checklist = {target:'',checks:{}});
@@ -375,7 +572,16 @@ function createStudy() {
           <p class="study-text" style="margin-top:6px;">${verdict}</p>
         </div>
         ${bodyHtml}
-        ${wrap(primary('checklist-save', '生成体检档案，记入我的猜想 →') + askAI + button('tools', '📐 打开量化工具台') + button('checklist-reset', '清空勾选重测'))}`);
+        <div class="ui-action-bar">
+          ${primary('checklist-save', '生成体检档案，记入我的猜想 →')}
+          <div class="ui-quiet-links">
+            <button type="button" class="ui-text-action" data-study="copy">复制 AI 深挖指令</button>
+            <span class="ui-dot">·</span>
+            <button type="button" class="ui-text-action" data-study="tools">打开量化工具台</button>
+            <span class="ui-dot">·</span>
+            <button type="button" class="ui-text-action" data-study="checklist-reset">清空重测</button>
+          </div>
+        </div>`);
   }
   function catalog(isWorld) {
     const items = isWorld ? trails : cases;
@@ -384,10 +590,20 @@ function createStudy() {
     const tags = ['', ...new Set(items.map(x => x.group))];
     const lead = isWorld ? '选一个感兴趣的问题，顺着三个概念看它们如何关联。读到好奇的地方再展开词条，或把解释带到一个投资案例中试试。'
       : '先记录你的判断和理由，再看证据、反例与两种不同的思路。练习使用教学情景，历史案例另附原文。';
+    const filtered = items.filter(x => !filters[tab] || x.group === filters[tab]);
+    const pageSize = 8;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (pages[tab] > totalPages) pages[tab] = totalPages;
+    const cur = Math.max(1, pages[tab] || 1);
+    const pager = renderStudyPager(tab, filtered.length, pageSize);
+    const slice = filtered.slice((cur - 1) * pageSize, cur * pageSize);
     return header(tab, tabs[tab], lead, `${isWorld ? '已探索' : '已判断'} ${count} / ${items.length}`) +
-      (isWorld ? '' : wrap(primary('plan','资产配置 · 推演我的方案 →'))) +
-      `<div class="kg-links-wrap">${tags.map(tag => button('filter/'+tag,tag || '全部',tag === filters[tab] ? 'kg-link-chip study-current' : 'kg-link-chip')).join('')}</div>` +
-      grid(items.filter(x => !filters[tab] || x.group === filters[tab]).map(x => {
+      `<div class="ui-toolbar-row" style="margin-bottom:16px;">
+        <div class="ui-seg-bar" role="tablist">${tags.map(tag => `<button type="button" class="ui-seg-item ${tag === filters[tab] ? 'is-active' : ''}" data-study="filter/${tag}">${h(tag || '全部')}</button>`).join('')}</div>
+        ${isWorld ? '' : `<button type="button" class="ui-text-action" data-study="plan">🧮 资产配置方案推演 →</button>`}
+      </div>` +
+      pager +
+      grid(slice.map(x => {
         if (isWorld) {
           const subjects = x.steps.map(([id]) => terms.get(id).domainName.split(/[（·/]/)[0]).join(' → ');
           return card(x.group + (data.seen.includes(x.id) ? ' · 已探索' : ''), x.title, text(subjects), button('trail/'+x.id,'沿问题探索 →'));
@@ -397,7 +613,8 @@ function createStudy() {
         const label = draft ? '继续练习' : latest ? '回顾判断' : '开始练习';
         return card(x.group+(x.lab ? ' · 交互实验' : '')+(latest ? ' · 已判断' : ''),x.title,text(x.ask),
           button('case/'+x.id,label+' →')+(latest ? button('retry/'+x.id,'再练一次') : ''));
-      }));
+      })) +
+      pager;
   }
   function trail(w) {
     const seen = data.seen.includes(w.id);
@@ -795,27 +1012,52 @@ function createStudy() {
   function termLinks(id) {
     const paths = pathsForTerm(id);
     const related = cases.filter(c => c.terms.includes(id));
-    return `<div class="kg-detail-section">
-      <h4>${paths.some(w => w.steps.some(([t]) => t === id)) ? '用这个概念看世界' : '从本领域出发探索'}</h4>
-      ${wrap(paths.map(trailButton).join('') + related.map(caseButton).join('') + button('write/term/'+id,'记下我的猜想'))}</div>`;
+    const items = [
+      ...paths.map(w => `<button type="button" class="ui-inline-ref" data-study="trail/${w.id}">🌐 ${h(w.title)}</button>`),
+      ...related.map(c => `<button type="button" class="ui-inline-ref" data-study="case/${c.id}">⚔️ ${h(c.title)}</button>`)
+    ];
+    if (!items.length) return '';
+    return `<div class="wqd-row"><span class="wip-label">探索与演练：</span>${items.join('<span class="ui-dot">·</span>')}</div>`;
   }
   function onView(name,target) {
     if (name === 'home') pickHome();
     if (name === 'notes') document.getElementById('study-log').innerHTML = journal(true);
-    if (!name.startsWith('lesson') || !target) return;
+    if (!name.startsWith('lesson') || !target) {
+      if (name !== 'study') window.__wikiReturnContext = null;
+      return;
+    }
     target.querySelectorAll('.study-extra').forEach(el => el.remove());
-    if (courseReturn?.name === name) {
+    if (window.__wikiReturnContext?.termId) {
+      const retTerm = terms.get(window.__wikiReturnContext.termId);
+      const retTitle = retTerm ? retTerm.name.split('（')[0] : '刚才的词条';
+      target.querySelector('.lesson-header')?.insertAdjacentHTML('afterbegin',
+        `<div class="study-extra"><button type="button" class="back-link" onclick="window.WikiFinanceBridge?.returnToWikiTerm()">← 返回词条「${h(retTitle)}」</button></div>`);
+    } else if (courseReturn?.name === name) {
       target.querySelector('.lesson-header')?.insertAdjacentHTML('afterbegin',
         `<div class="study-extra">${button('return','← 继续刚才的学习','back-link')}</div>`);
     }
     const casesHere = cases.filter(c => c.lessons.includes(Number(name.slice(6))));
     const note = document.getElementById('note-'+name);
-    note?.closest('.step-block')?.insertAdjacentHTML('beforeend',
-      `<div class="study-extra">${wrap(button('write/lesson/'+name,'从笔记写一条猜想') + casesHere.map(caseButton).join(''))}</div>`);
+    const stepBlock = note?.closest('.step-block');
+    const wikiSectionHtml = window.WikiFinanceBridge?.renderLessonSection(name) || '';
+    if (stepBlock && wikiSectionHtml) {
+      stepBlock.insertAdjacentHTML('beforebegin', wikiSectionHtml);
+    }
+    const caseRows = casesHere.map(c =>
+      `<button type="button" class="ui-dir-link-row" data-study="case/${c.id}"><span>⚔️ 实战推演：${h(c.title)}</span><em>开始判断 →</em></button>`
+    ).join('');
+    stepBlock?.insertAdjacentHTML('beforeend',
+      `<div class="study-extra lesson-practice-footer">
+        ${caseRows ? `<div class="ui-dir-list">${caseRows}</div>` : ''}
+        <div class="lpf-quiet-row">
+          <button type="button" class="ui-text-action" data-study="write/lesson/${name}">✍️ 将本课思考提炼为一条长期跟踪的“投资猜想” →</button>
+        </div>
+      </div>`);
   }
   function render() {
     const [type,id] = route.split('/');
     switch(type) {
+      case 'hub': mount.innerHTML = hubView(); break;
       case 'cases': case 'world': mount.innerHTML = catalog(type === 'world'); break;
       case 'roadmap': mount.innerHTML = roadmapView(); break;
       case 'debates': mount.innerHTML = debatesCatalog(); break;
@@ -884,6 +1126,7 @@ function createStudy() {
     } else if (!replace && dest !== route) {
       stack.push({route, top:window.scrollY});
     }
+    openDropdownId = null;
     route = dest;
     render();
     if (currentViewName !== 'study') switchView('study');
@@ -966,6 +1209,7 @@ function createStudy() {
       search();
     } else if (el.id === 'debate-search') {
       filters.debates = el.value;
+      pages.debates = 1;
       const hitsEl = document.getElementById('debate-hits');
       if (hitsEl) hitsEl.innerHTML = renderDebatesHits();
     } else if (el.id === 'checklist-target') {
@@ -999,9 +1243,38 @@ function createStudy() {
       if (route !== 'tools') edit({values:vals});
     }
   });
+  mount.addEventListener('change', e => {
+    const sel = e.target.closest('select[data-study-jump]');
+    if (!sel) return;
+    const act = sel.dataset.studyJump;
+    const val = sel.value;
+    if (act === 'tool-pick') {
+      activeToolIdx = Number(val) || 0;
+      render();
+      return;
+    }
+    if (dojo?.handleClick(act, val, '', render)) return;
+    if (sandbox?.handleClick(act, val, '', render)) return;
+    if (companion?.handleClick(act, val, '', render)) return;
+    if (playbook?.handleClick(act, val, '', render)) return;
+    if (mastersDossiers?.handleClick(act, val, '', render)) return;
+    if (elderLog?.handleClick(act, val, '', render)) return;
+    if (guidePlaybook?.handleClick(act, val, '', render)) return;
+    if (macroAlloc?.handleClick(act, val, '', render)) return;
+    if (valuationTrade?.handleClick(act, val, '', render)) return;
+    if (rulesAntiscam?.handleClick(act, val, '', render)) return;
+    if (reportMasters?.handleClick(act, val, '', render)) return;
+  });
   document.addEventListener('click',e => {
-    const btn = e.target.closest('button[data-study]');
-    if (!btn) return;
+    const btn = e.target.closest('[data-study]');
+    if (!btn) {
+      if (openDropdownId) {
+        openDropdownId = null;
+        const navEl = mount.querySelector('.study-stage-nav');
+        if (navEl) navEl.innerHTML = renderStageNavInner(navEl.dataset.curSec || 'guide');
+      }
+      return;
+    }
     const dest = btn.dataset.study;
     const parts = dest.split('/');
     const action = parts[0];
@@ -1020,8 +1293,26 @@ function createStudy() {
     if (reportMasters?.handleClick(action, id, sub, render)) return;
     const activeRecord = route?.startsWith('record/') && record(route.split('/')[1]);
     switch(action) {
+      case 'navdrop': {
+        openDropdownId = openDropdownId === id ? null : (id || null);
+        const navEl = mount.querySelector('.study-stage-nav');
+        if (navEl) navEl.innerHTML = renderStageNavInner(navEl.dataset.curSec || 'guide');
+        return;
+      }
+      case 'hubstage':
+        hubStageId = id || 'start';
+        return render();
+      case 'tool-pick':
+        activeToolIdx = Number(id) || 0;
+        return render();
+      case 'spage':
+        if (id) pages[id] = Number(sub) || 1;
+        render();
+        mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
       case 'dgroup':
         filters.debateGroup = id || '';
+        pages.debates = 1;
         return render();
       case 'debate-random': {
         const keys = Object.keys(readings);
@@ -1120,6 +1411,7 @@ function createStudy() {
       }
       case 'filter':
         filters[route] = id;
+        pages[route] = 1;
         return render();
       case 'seen': {
         const seen = data.seen.includes(id);

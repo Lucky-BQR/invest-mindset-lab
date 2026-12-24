@@ -1079,7 +1079,9 @@ function createPlaybookTheater() {
       const flagLi = ind.redFlags.map(f => `<li>${h(f)}</li>`).join('');
       const thHtml = ind.duelCols.map(c => `<th>${h(c)}</th>`).join('');
       const trHtml = ind.duelRows.map(row => `<tr>${row.map((cell, ci) => ci === 0 ? `<td><strong>${h(cell)}</strong></td>` : `<td>${h(cell)}</td>`).join('')}</tr>`).join('');
-      const lessonBtns = ind.lessons.map(n => btnFn('lesson/lesson' + n, `📖 第 ${n} 课`)).join('');
+      const lessonRefs = ind.lessons
+        .map(n => `<button type="button" class="ui-inline-ref" data-study="lesson/lesson${n}">第 ${n} 课</button>`)
+        .join('<span class="ui-dot">·</span>');
       return `
         <article class="step-block ind-playbook-card">
           <div class="ind-card-head">
@@ -1110,7 +1112,14 @@ function createPlaybookTheater() {
               <tbody>${trHtml}</tbody>
             </table>
           </div>
-          ${wrapFn(lessonBtns + btnFn('stockcheck', '🏥 去单股体检台实测') + btnFn('blindbox', '⏳ 去盲盒剧场实战'))}
+          <div class="ui-footnote-bar">
+            <div class="ufb-left"><span class="ufb-label">📖 延伸课程：</span>${lessonRefs}</div>
+            <div class="ufb-right">
+              <button type="button" class="ui-text-action" data-study="stockcheck">🏥 单股体检实测 →</button>
+              <span class="ui-dot">·</span>
+              <button type="button" class="ui-text-action" data-study="blindbox">去名盲盒 →</button>
+            </div>
+          </div>
         </article>`;
     }).join('') : `<div class="step-block"><p class="study-text">没有匹配到相关行业图鉴，试试搜索“白酒”“海康”“储能”“定制家居”或“宠物”。</p></div>`;
   }
@@ -1121,8 +1130,8 @@ function createPlaybookTheater() {
     lastIndRenderers = { wrapFn, btnFn };
     const cats = ['', '超级现金牛', '周期与资源', '科技与制造', '避坑警示赛道'];
 
-    const catBar = `<div class="kg-links-wrap" style="margin-bottom:12px;">${cats.map(c =>
-      `<button type="button" class="${c === indFilter ? 'kg-link-chip study-current' : 'kg-link-chip'}" data-study="ind-cat/${c}">${c || `全部行业 (${INDUSTRIES.length})`}</button>`
+    const catBar = `<div class="ui-seg-bar" style="margin-bottom:12px;" role="tablist" aria-label="行业赛道分类">${cats.map(c =>
+      `<button type="button" class="ui-seg-item ${c === indFilter ? 'is-active' : ''}" data-study="ind-cat/${c}">${c || `全部行业 (${INDUSTRIES.length})`}</button>`
     ).join('')}</div>`;
 
     const searchInput = `<input id="ind-search-input" class="kg-search" type="search" value="${h(indQuery)}" placeholder="🔍 搜索行业、龙头或指标（如：海康、大华、定制家居、储能、乖宝、伊利、OWC、PCS）..." aria-label="搜索行业图鉴" style="margin-bottom:6px;" />`;
@@ -1142,14 +1151,34 @@ function createPlaybookTheater() {
     const curPicks = saved ? saved.picks : (activePicks[bb.id] || []);
     const revealed = curPicks.length >= bb.years.length;
 
-    const selectorHtml = `<div class="kg-links-wrap" style="margin-bottom:6px;">${BLINDBOXES.map(b => {
+    const bbIdx = BLINDBOXES.findIndex(b => b.id === bb.id);
+    const prevBb = BLINDBOXES[(bbIdx - 1 + BLINDBOXES.length) % BLINDBOXES.length];
+    const nextBb = BLINDBOXES[(bbIdx + 1) % BLINDBOXES.length];
+    const bbOpts = BLINDBOXES.map(b => {
+      const st = blindStore[b.id];
+      const label = st
+        ? `✅ ${b.code} · ${b.reveal.realName}（得分 ${Math.round(st.score / 3)} 分）`
+        : `○ ${b.code} · ${b.maskCat}（${b.maskName}）`;
+      return `<option value="${b.id}" ${b.id === bb.id ? 'selected' : ''}>${h(label)}</option>`;
+    }).join('');
+    const bbDots = BLINDBOXES.map((b, i) => {
       const st = blindStore[b.id];
       const isCur = b.id === bb.id;
-      const label = st
-        ? `✓ ${b.code}（${Math.round(st.score / 3)}分）`
-        : `${b.code} · ${b.maskCat}`;
-      return `<button type="button" class="${isCur ? 'kg-link-chip study-current' : 'kg-link-chip'}" data-study="bb-select/${b.id}">${h(label)}</button>`;
-    }).join('')}</div>`;
+      const num = String(i + 1).padStart(2, '0');
+      const cls = ['deck-dot', isCur ? 'is-active' : '', st ? 'is-done' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-study="bb-select/${b.id}" title="${h(b.code + ' · ' + b.maskCat)}">${st ? '✓' : num}</button>`;
+    }).join('');
+    const selectorHtml = `
+      <div class="deck-switcher">
+        <div class="deck-bar">
+          <button type="button" class="deck-step-btn" data-study="bb-select/${prevBb.id}">← 上一盒</button>
+          <div class="deck-select-wrap">
+            <select class="deck-select" data-study-jump="bb-select" aria-label="选择去名盲盒档案">${bbOpts}</select>
+          </div>
+          <button type="button" class="deck-step-btn" data-study="bb-select/${nextBb.id}">下一盒 →</button>
+        </div>
+        <div class="deck-dots-row" aria-label="15个去名盲盒快速跳转">${bbDots}</div>
+      </div>`;
 
     let yearsHtml = '';
     bb.years.forEach((y, yi) => {
